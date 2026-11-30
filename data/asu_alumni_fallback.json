@@ -10,10 +10,10 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "21",
+      "gp": "22",
       "g": "13",
-      "a": "28",
-      "tp": "41",
+      "a": "29",
+      "tp": "42",
       "pim": "2"
     },
     {
@@ -26,11 +26,11 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "21",
+      "gp": "22",
       "g": "17",
       "a": "23",
       "tp": "40",
-      "pim": "14"
+      "pim": "16"
     },
     {
       "name": "Dylan Krayer",
@@ -90,7 +90,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "16",
+      "gp": "17",
       "g": "9",
       "a": "7",
       "tp": "16",
@@ -106,10 +106,10 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "18",
-      "g": "7",
+      "gp": "19",
+      "g": "8",
       "a": "6",
-      "tp": "13",
+      "tp": "14",
       "pim": "18"
     },
     {
@@ -250,7 +250,7 @@
       "league": "AHL",
       "leagueUrl": "https://www.eliteprospects.com/league/ahl/stats",
       "isTotals": false,
-      "gp": "22",
+      "gp": "23",
       "g": "4",
       "a": "6",
       "tp": "10",
@@ -314,11 +314,11 @@
       "league": "AHL",
       "leagueUrl": "https://www.eliteprospects.com/league/ahl/stats",
       "isTotals": false,
-      "gp": "21",
+      "gp": "22",
       "g": "2",
       "a": "6",
       "tp": "8",
-      "pim": "15"
+      "pim": "17"
     },
     {
       "name": "Ty Murchison",
@@ -367,6 +367,22 @@
       "a": "4",
       "tp": "7",
       "pim": "2"
+    },
+    {
+      "name": "Ryan O'Reilly",
+      "position": "W/C",
+      "playerUrl": "https://www.eliteprospects.com/player/276199/ryan-o-reilly",
+      "playerId": "276199",
+      "team": "Greenville Swamp Rabbits",
+      "teamUrl": "https://www.eliteprospects.com/team/7301/greenville-swamp-rabbits",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
+      "gp": "18",
+      "g": "2",
+      "a": "5",
+      "tp": "7",
+      "pim": "19"
     },
     {
       "name": "Filips Buncis",
@@ -426,7 +442,7 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "16",
+      "gp": "17",
       "g": "1",
       "a": "5",
       "tp": "6",
@@ -458,7 +474,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "14",
+      "gp": "15",
       "g": "1",
       "a": "5",
       "tp": "6",
@@ -554,7 +570,7 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "14",
+      "gp": "15",
       "g": "1",
       "a": "4",
       "tp": "5",
@@ -586,7 +602,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "6",
+      "gp": "7",
       "g": "1",
       "a": "3",
       "tp": "4",
@@ -602,27 +618,11 @@
       "league": "EIHL",
       "leagueUrl": "https://www.eliteprospects.com/league/eihl/stats",
       "isTotals": false,
-      "gp": "14",
+      "gp": "15",
       "g": "1",
       "a": "4",
       "tp": "5",
       "pim": "8"
-    },
-    {
-      "name": "Ryan O'Reilly",
-      "position": "W/C",
-      "playerUrl": "https://www.eliteprospects.com/player/276199/ryan-o-reilly",
-      "playerId": "276199",
-      "team": "Greenville Swamp Rabbits",
-      "teamUrl": "https://www.eliteprospects.com/team/7301/greenville-swamp-rabbits",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
-      "isTotals": false,
-      "gp": "17",
-      "g": "1",
-      "a": "4",
-      "tp": "5",
-      "pim": "19"
     },
     {
       "name": "Joey Raats",
@@ -673,6 +673,22 @@
       "pim": "4"
     },
     {
+      "name": "Ethan Szmagaj",
+      "position": "D",
+      "playerUrl": "https://www.eliteprospects.com/player/359533/ethan-szmagaj",
+      "playerId": "359533",
+      "team": "Orlando Solar Bears",
+      "teamUrl": "https://www.eliteprospects.com/team/11331/orlando-solar-bears",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
+      "gp": "15",
+      "g": "1",
+      "a": "3",
+      "tp": "4",
+      "pim": "4"
+    },
+    {
       "name": "Noah Beck",
       "position": "D",
       "playerUrl": "https://www.eliteprospects.com/player/530038/noah-beck",
@@ -687,6 +703,22 @@
       "a": "4",
       "tp": "4",
       "pim": "8"
+    },
+    {
+      "name": "Justin Cloutier",
+      "position": "RW",
+      "playerUrl": "https://www.eliteprospects.com/player/649101/justin-cloutier",
+      "playerId": "649101",
+      "team": "Univ. of Ottawa",
+      "teamUrl": "https://www.eliteprospects.com/team/2127/univ-of-ottawa",
+      "league": "USports",
+      "leagueUrl": "https://www.eliteprospects.com/league/usports/stats",
+      "isTotals": false,
+      "gp": "7",
+      "g": "3",
+      "a": "0",
+      "tp": "3",
+      "pim": "4"
     },
     {
       "name": "Noah Powell",
@@ -705,22 +737,6 @@
       "pim": "36"
     },
     {
-      "name": "Cole Gordon",
-      "position": "F",
-      "playerUrl": "https://www.eliteprospects.com/player/558586/cole-gordon",
-      "playerId": "558586",
-      "team": "Canisius Univ.",
-      "teamUrl": "https://www.eliteprospects.com/team/1583/canisius-univ",
-      "league": "NCAA",
-      "leagueUrl": "https://www.eliteprospects.com/league/ncaa/stats",
-      "isTotals": false,
-      "gp": "11",
-      "g": "1",
-      "a": "2",
-      "tp": "3",
-      "pim": "19"
-    },
-    {
       "name": "Teddy Lagerback",
       "position": "RW",
       "playerUrl": "https://www.eliteprospects.com/player/587534/teddy-lagerback",
@@ -737,36 +753,20 @@
       "pim": "25"
     },
     {
-      "name": "Ethan Szmagaj",
-      "position": "D",
-      "playerUrl": "https://www.eliteprospects.com/player/359533/ethan-szmagaj",
-      "playerId": "359533",
-      "team": "Orlando Solar Bears",
-      "teamUrl": "https://www.eliteprospects.com/team/11331/orlando-solar-bears",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "name": "Cole Gordon",
+      "position": "F",
+      "playerUrl": "https://www.eliteprospects.com/player/558586/cole-gordon",
+      "playerId": "558586",
+      "team": "Canisius Univ.",
+      "teamUrl": "https://www.eliteprospects.com/team/1583/canisius-univ",
+      "league": "NCAA",
+      "leagueUrl": "https://www.eliteprospects.com/league/ncaa/stats",
       "isTotals": false,
-      "gp": "14",
+      "gp": "12",
       "g": "1",
       "a": "2",
       "tp": "3",
-      "pim": "2"
-    },
-    {
-      "name": "Justin Cloutier",
-      "position": "RW",
-      "playerUrl": "https://www.eliteprospects.com/player/649101/justin-cloutier",
-      "playerId": "649101",
-      "team": "Univ. of Ottawa",
-      "teamUrl": "https://www.eliteprospects.com/team/2127/univ-of-ottawa",
-      "league": "USports",
-      "leagueUrl": "https://www.eliteprospects.com/league/usports/stats",
-      "isTotals": false,
-      "gp": "6",
-      "g": "2",
-      "a": "0",
-      "tp": "2",
-      "pim": "2"
+      "pim": "19"
     },
     {
       "name": "Louie Rowe",
@@ -778,7 +778,7 @@
       "league": "MIHL",
       "leagueUrl": "https://www.eliteprospects.com/league/mihl/stats",
       "isTotals": false,
-      "gp": "3",
+      "gp": "4",
       "g": "1",
       "a": "1",
       "tp": "2",
@@ -810,7 +810,7 @@
       "league": "NCAA",
       "leagueUrl": "https://www.eliteprospects.com/league/ncaa/stats",
       "isTotals": false,
-      "gp": "11",
+      "gp": "12",
       "g": "0",
       "a": "2",
       "tp": "2",
@@ -931,20 +931,6 @@
   ],
   "goalies": [
     {
-      "name": "Ben Kraws",
-      "position": "G",
-      "playerUrl": "https://www.eliteprospects.com/player/276203/ben-kraws",
-      "playerId": "276203",
-      "team": "South Carolina Stingrays",
-      "teamUrl": "https://www.eliteprospects.com/team/252/south-carolina-stingrays",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
-      "isTotals": false,
-      "gp": "8",
-      "gaa": "2.14",
-      "svPct": ".923"
-    },
-    {
       "name": "T.J. Semptimphelter",
       "position": "G",
       "playerUrl": "https://www.eliteprospects.com/player/201792/t-j-semptimphelter",
@@ -954,9 +940,9 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "8",
-      "gaa": "2.75",
-      "svPct": ".917"
+      "gp": "9",
+      "gaa": "2.56",
+      "svPct": ".923"
     },
     {
       "name": "T.J. Semptimphelter",
@@ -982,9 +968,23 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
+      "gp": "9",
+      "gaa": "2.56",
+      "svPct": ".923"
+    },
+    {
+      "name": "Ben Kraws",
+      "position": "G",
+      "playerUrl": "https://www.eliteprospects.com/player/276203/ben-kraws",
+      "playerId": "276203",
+      "team": "South Carolina Stingrays",
+      "teamUrl": "https://www.eliteprospects.com/team/252/south-carolina-stingrays",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
       "gp": "8",
-      "gaa": "2.75",
-      "svPct": ".917"
+      "gaa": "2.14",
+      "svPct": ".923"
     },
     {
       "name": "Connor Hasley",
@@ -1085,5 +1085,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-11-29T13:01:13.910Z"
+  "lastUpdated": "2026-11-30T13:01:10.294Z"
 }
