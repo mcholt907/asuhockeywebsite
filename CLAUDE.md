@@ -124,6 +124,12 @@ replacing a fallback; an empty, malformed, or partial scrape exits non-zero and
 leaves the existing JSON untouched. Recruiting calls the direct all-season
 scraper, which never reads or recovers from cache/fallback data.
 
+Prerender builds and Playwright e2e runs (`IS_PRERENDER=true`) also skip live
+USCHO (`server/lib/uscho-mode.js`): standings serve
+`data/nchc_standings_fallback.json` and the schedule omits USCHO's team record,
+so they don't stall when USCHO refuses CI runners. Production runtime still
+scrapes USCHO live; set `USCHO_SCRAPE_LIVE=true` to force it in those modes.
+
 EliteProspects 403s the plain-axios TLS fingerprint even from residential
 IPs; the refresh scripts enable `SCRAPER_PUPPETEER_FALLBACK` by default so
 blocked requests retry through headless Chrome.

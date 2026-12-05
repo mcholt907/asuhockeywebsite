@@ -7,6 +7,7 @@ const {
   readStandingsFallback,
 } = require("../services/standings-snapshot");
 const { createCachedScraper } = require("./create-cached-scraper");
+const { shouldSkipLiveUSCHO } = require("../lib/uscho-mode");
 
 class StandingsNotPublishedError extends Error {
   constructor() {
@@ -57,6 +58,8 @@ const fetchStandings = createCachedScraper({
     snapshot?.season === config.CURRENT_SEASON &&
     validateStandingsSnapshot(snapshot),
   fallback: () => readStandingsFallback(),
+  // Prerender/e2e serve the committed snapshot instead of scraping USCHO.
+  fallbackOnly: () => shouldSkipLiveUSCHO(),
 });
 
 async function scrapeNCHCStandings(

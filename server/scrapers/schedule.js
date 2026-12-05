@@ -3,6 +3,7 @@ const cheerio = require("cheerio");
 const config = require("../../config/scraper-config");
 const { requestWithRetry } = require("../lib/request-helper");
 const { createCachedScraper } = require("./create-cached-scraper");
+const { shouldSkipLiveUSCHO } = require("../lib/uscho-mode");
 
 const JSON_REQUEST_OPTIONS = { headers: { Accept: "application/json" } };
 
@@ -185,6 +186,10 @@ async function scrapeCHNScheduleLinks() {
 }
 
 async function scrapeUSCHORecord() {
+  if (shouldSkipLiveUSCHO()) {
+    console.log("[USCHO Record] Skipping live USCHO in prerender/e2e mode");
+    return null;
+  }
   const url = config.urls.uscho;
   console.log(`[USCHO Record] Fetching from: ${url}`);
   try {

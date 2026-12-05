@@ -53,6 +53,7 @@ function standingsSnapshot({
     'Miami',
     'Omaha',
     'Arizona State',
+    'St. Thomas',
   ];
   return {
     season,
@@ -220,6 +221,24 @@ describe('getDataStatus', () => {
       const standings = datasetByName('standings', { rootDir });
       expect(standings.source).toBe('fallback');
       expect(standings.file).toBe('data/nchc_standings_fallback.json');
+    } finally {
+      fs.rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+
+  test('prerender/e2e mode reports standings from the bundled fallback over an expired cache', () => {
+    const config = require('../config/scraper-config');
+    const rootDir = createStandingsRoot(standingsSnapshot({ season: config.CURRENT_SEASON, teams: 10 }));
+    writeCacheEntry(
+      `nchc_standings_${config.CURRENT_SEASON}`,
+      2 * DAY_MS,
+      DAY_MS,
+      standingsSnapshot({ season: config.CURRENT_SEASON, teams: 10 }),
+    );
+
+    try {
+      expect(datasetByName('standings', { rootDir, environment: { IS_PRERENDER: 'true' } }).source).toBe('fallback');
+      expect(datasetByName('standings', { rootDir, environment: { NODE_ENV: 'production' } }).source).toBe('cache');
     } finally {
       fs.rmSync(rootDir, { recursive: true, force: true });
     }
