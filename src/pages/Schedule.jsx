@@ -19,7 +19,9 @@ function Schedule() {
     return [...data.data].sort((a, b) => new Date(a.date) - new Date(b.date));
   }, [data]);
 
-  const teamRecord = data?.team_record || null;
+  // team_record can carry only CHN's NPI/KRACH when the USCHO record scrape
+  // fails, so treat it as a record only when the overall line is present.
+  const teamRecord = data?.team_record?.overall ? data.team_record : null;
   // Until a game has a result, a non-empty scraped record is last season's
   // final. Once USCHO resets for the new season it reads 0-0 and is current.
   const seasonStarted = games.some((game) => game.result);
@@ -226,24 +228,30 @@ function Schedule() {
                 </span>
                 <span className="record-stat-label">Overall</span>
               </div>
-              <div className="record-stat sub">
-                <span className="record-stat-value">
-                  {formatRecord(teamRecord.conf)}
-                </span>
-                <span className="record-stat-label">NCHC</span>
-              </div>
-              <div className="record-stat sub">
-                <span className="record-stat-value">
-                  {formatRecord(teamRecord.home)}
-                </span>
-                <span className="record-stat-label">Home</span>
-              </div>
-              <div className="record-stat sub">
-                <span className="record-stat-value">
-                  {formatRecord(teamRecord.away)}
-                </span>
-                <span className="record-stat-label">Away</span>
-              </div>
+              {teamRecord.conf && (
+                <div className="record-stat sub">
+                  <span className="record-stat-value">
+                    {formatRecord(teamRecord.conf)}
+                  </span>
+                  <span className="record-stat-label">NCHC</span>
+                </div>
+              )}
+              {teamRecord.home && (
+                <div className="record-stat sub">
+                  <span className="record-stat-value">
+                    {formatRecord(teamRecord.home)}
+                  </span>
+                  <span className="record-stat-label">Home</span>
+                </div>
+              )}
+              {teamRecord.away && (
+                <div className="record-stat sub">
+                  <span className="record-stat-value">
+                    {formatRecord(teamRecord.away)}
+                  </span>
+                  <span className="record-stat-label">Away</span>
+                </div>
+              )}
             </div>
           ) : (
             <div className="record-grid">

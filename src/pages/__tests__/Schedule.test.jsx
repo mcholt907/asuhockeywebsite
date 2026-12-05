@@ -147,6 +147,34 @@ describe("Schedule Page", () => {
     expect(screen.getByText("6:07 PM")).toBeInTheDocument();
   });
 
+  it("falls back to the calculated record when USCHO fails and team_record has only NPI/KRACH", async () => {
+    // The server keeps CHN's NPI/KRACH when the USCHO record scrape fails,
+    // so team_record is truthy but has no overall/conf/home/away.
+    getSchedule.mockResolvedValue({
+      data: [
+        {
+          date: "2024-01-15",
+          opponent: "University of Arizona",
+          status: "Home",
+          location: "Mullett Arena",
+          result: "W 3-1",
+        },
+      ],
+      team_record: { npi: 30, krach: 28 },
+    });
+
+    renderSchedule();
+
+    await waitFor(() => {
+      expect(
+        screen.getByText("ASU Hockey Schedule & Results"),
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("Overall")).toBeInTheDocument();
+    expect(screen.getByText("1-0")).toBeInTheDocument();
+    expect(screen.queryByText("NCHC")).not.toBeInTheDocument();
+  });
+
   it("should render error message when API call fails", async () => {
     getSchedule.mockRejectedValue(new Error("Failed to fetch schedule"));
 
