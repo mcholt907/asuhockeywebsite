@@ -220,3 +220,29 @@ test("recovers from a cold-cache network failure with the bundled fallback", asy
   ).resolves.toEqual(fallbackSnapshot);
   expect(readStandingsFallback).toHaveBeenCalledTimes(1);
 });
+
+describe("prerender/e2e mode (IS_PRERENDER=true)", () => {
+  afterEach(() => {
+    delete process.env.IS_PRERENDER;
+    delete process.env.USCHO_SCRAPE_LIVE;
+  });
+
+  test("serves the bundled fallback without requesting USCHO", async () => {
+    process.env.IS_PRERENDER = "true";
+
+    await expect(scrapeNCHCStandings()).resolves.toEqual(fallbackSnapshot);
+    expect(requestWithRetry).not.toHaveBeenCalled();
+    expect(saveToCache).not.toHaveBeenCalled();
+  });
+
+  test("still scrapes USCHO live when USCHO_SCRAPE_LIVE=true", async () => {
+    process.env.IS_PRERENDER = "true";
+    process.env.USCHO_SCRAPE_LIVE = "true";
+    requestWithRetry.mockResolvedValue({ data: uschoHtml(validRows()) });
+
+    const result = await scrapeNCHCStandings();
+
+    expect(requestWithRetry).toHaveBeenCalledWith(config.urls.nchcStandings);
+    expect(result.season).toBe(config.CURRENT_SEASON);
+  });
+});

@@ -12,6 +12,7 @@ const {
   validateStandingsSnapshot,
 } = require('../services/standings-snapshot');
 const { validateRecruitingSnapshot, unwrapRecruitingSnapshot } = require('../services/recruiting-snapshot');
+const { shouldSkipLiveUSCHO } = require('../lib/uscho-mode');
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -182,7 +183,8 @@ function getDataStatus({
     const fallbackOnly = cloudMode && (
       dataset.name === 'recruiting' ||
       (dataset.name === 'transfers' && environment.TRANSFER_SCRAPE_LIVE !== 'true') ||
-      (dataset.name === 'alumni' && environment.ALUMNI_SCRAPE_LIVE !== 'true')
+      (dataset.name === 'alumni' && environment.ALUMNI_SCRAPE_LIVE !== 'true') ||
+      (dataset.name === 'standings' && shouldSkipLiveUSCHO(environment))
     );
     const freshCache = cacheMeta && (cacheMeta.ageMs === null || cacheMeta.ageMs <= cacheMeta.cacheDuration);
     const useCache = cacheMeta && (

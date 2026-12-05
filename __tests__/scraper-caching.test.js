@@ -338,4 +338,14 @@ describe("scrapeUSCHORecord", () => {
 
     expect(result).toBeNull();
   });
+
+  test("skips USCHO without a request in prerender/e2e mode", async () => {
+    process.env.IS_PRERENDER = "true";
+    try {
+      await expect(scrapeUSCHORecord()).resolves.toBeNull();
+      expect(requestWithRetry).not.toHaveBeenCalled();
+    } finally {
+      delete process.env.IS_PRERENDER;
+    }
+  });
 });
