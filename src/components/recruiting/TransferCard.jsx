@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { getDaysAgo } from '../../utils/dateHelpers';
 
 // MANUAL DATA — must be updated whenever incoming transfers change.
@@ -29,7 +29,9 @@ function TransferCard({ transfer, direction }) {
   // Scraper emits single-letter codes (F/D/G); first char also normalizes any
   // full-word position (e.g. "Forward" -> "F") defensively.
   const posCode = (transfer.position || '').trim().toUpperCase().charAt(0);
-  const birthYear = isIncoming ? (TRANSFER_BIRTH_YEARS[transfer.playerId] || '') : '';
+  const birthYear = isIncoming ? TRANSFER_BIRTH_YEARS[transfer.playerId] || '' : '';
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const showPhoto = isIncoming && transfer.playerPhoto && !photoFailed;
 
   return (
     <div className={`transfer-card-glass holo-shine ${direction}`}>
@@ -39,23 +41,41 @@ function TransferCard({ transfer, direction }) {
         )}
       </div>
 
-      <h3>
-        {transfer.playerUrl ? (
-          <a href={transfer.playerUrl} target="_blank" rel="noopener noreferrer">
-            {transfer.playerName}
-          </a>
-        ) : (
-          transfer.playerName
+      <div className={isIncoming ? 'transfer-identity' : undefined}>
+        {isIncoming && (
+          <div className="transfer-photo">
+            {showPhoto ? (
+              <img
+                src={transfer.playerPhoto}
+                alt={transfer.playerName}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                onError={() => setPhotoFailed(true)}
+              />
+            ) : (
+              <span className="transfer-photo-placeholder" aria-hidden="true">
+                {posCode || '?'}
+              </span>
+            )}
+          </div>
         )}
-      </h3>
 
-      <div className="transfer-meta">
-        {posCode && (
-          <span className="transfer-pos-badge">{posCode}</span>
-        )}
-        {birthYear && (
-          <span className="transfer-pos-badge">{birthYear}</span>
-        )}
+        <div className="transfer-identity-text">
+          <h3>
+            {transfer.playerUrl ? (
+              <a href={transfer.playerUrl} target="_blank" rel="noopener noreferrer">
+                {transfer.playerName}
+              </a>
+            ) : (
+              transfer.playerName
+            )}
+          </h3>
+
+          <div className="transfer-meta">
+            {posCode && <span className="transfer-pos-badge">{posCode}</span>}
+            {birthYear && <span className="transfer-pos-badge">{birthYear}</span>}
+          </div>
+        </div>
       </div>
 
       <div className="transfer-flow-simplified">

@@ -36,9 +36,14 @@ app.use(
         styleSrc: ["'self'", "'unsafe-inline'"], // Allow inline styles for React
         scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "blob:"], // Allow React inline scripts and blob workers
         workerSrc: ["'self'", "blob:"], // Allow blob workers
-        // Explicit allowlist — only host currently embedding images is files.eliteprospects.com
-        // (player photos in /roster and /recruiting). Add new hosts here if/when needed.
-        imgSrc: ["'self'", "data:", "https://files.eliteprospects.com"],
+        // Explicit allowlist — EliteProspects player photo hosts (photos in /roster
+        // and /recruiting). Add new hosts here if/when needed.
+        imgSrc: [
+          "'self'",
+          "data:",
+          "https://files.eliteprospects.com",
+          "https://cdn.eliteprospects-assets.com",
+        ],
         connectSrc: ["'self'", "https://*.sentry.io", "https://sentry.io"], // Allow Sentry ingest
       },
     },

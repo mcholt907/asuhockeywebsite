@@ -4,8 +4,17 @@ const cheerio = require("cheerio");
 const fs = require("fs");
 const path = require("path");
 const { reportScrapeHealth } = require("../cache/scrape-health");
-const { requestWithRetry } = require("../lib/request-helper");
+const {
+  requestWithRetry,
+  delayBetweenRequests,
+} = require("../lib/request-helper");
 const { createCachedScraper } = require("./create-cached-scraper");
+const { scrapePlayerProfile } = require("./recruiting");
+
+// Only incoming commits this recent get a profile photo lookup; the Recruiting
+// page hides older ones (keep in step with INCOMING_MAX_AGE_DAYS in
+// src/pages/Recruiting.jsx).
+const PHOTO_MAX_AGE_DAYS = 150;
 
 const TRANSFERS_URL =
   "https://www.eliteprospects.com/team/18066/arizona-state-univ/transfers";
@@ -122,6 +131,50 @@ function parseTransferRow($, $row, direction, incoming, outgoing) {
   if (!exists && entry.playerName) {
     targetArray.push(entry);
   }
+}
+
+function isRecentTransfer(transferDate, now = new Date()) {
+  if (!transferDate) return false;
+  const date = new Date(transferDate);
+  if (Number.isNaN(date.getTime())) return false;
+  return (now - date) / (1000 * 60 * 60 * 24) < PHOTO_MAX_AGE_DAYS;
+}
+
+/**
+ * Add `playerPhoto` to recent incoming transfers. Photos already in the
+ * previous snapshot are reused by playerId, so each profile page is visited
+ * once. A failed lookup never fails the transfer scrape: the card just renders
+ * without a photo and the next refresh retries.
+ */
+async function addIncomingPhotos(incoming, previous, now = new Date()) {
+  const knownPhotos = new Map(
+    (previous?.incoming || [])
+      .filter((t) => t && t.playerId && t.playerPhoto)
+      .map((t) => [t.playerId, t.playerPhoto]),
+  );
+
+  let fetched = 0;
+  for (const transfer of incoming) {
+    if (!isRecentTransfer(transfer.transferDate, now)) continue;
+    const known = knownPhotos.get(transfer.playerId);
+    if (known) {
+      transfer.playerPhoto = known;
+      continue;
+    }
+    if (fetched > 0) await delayBetweenRequests();
+    fetched += 1;
+    try {
+      const { player_photo } = await scrapePlayerProfile(transfer.playerUrl, {
+        expectedPlayerName: transfer.playerName,
+      });
+      if (player_photo) transfer.playerPhoto = player_photo;
+    } catch (error) {
+      console.warn(
+        `[Transfer Scraper] Photo lookup failed for playerId=${transfer.playerId}: ${error.message}`,
+      );
+    }
+  }
+  return incoming;
 }
 
 /**
@@ -281,6 +334,8 @@ async function scrapeTransfersLive() {
     }
   });
 
+  await addIncomingPhotos(incoming, getFallbackTransferData());
+
   const result = {
     incoming,
     outgoing,
@@ -323,4 +378,4 @@ async function scrapeTransferData() {
   return fetchTransfers();
 }
 
-module.exports = { scrapeTransferData, scrapeTransfersLive };
+module.exports = { scrapeTransferData, scrapeTransfersLive, addIncomingPhotos };
