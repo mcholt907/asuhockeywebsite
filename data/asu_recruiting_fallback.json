@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T13:03:00.543Z",
+  "lastUpdated": "2026-12-07T14:24:38.050Z",
   "recruiting": {
     "2027-2028": [
       {
@@ -57,6 +57,20 @@
         "player_link": "https://www.eliteprospects.com/player/597829/noah-lapointe",
         "player_photo": "https://files.eliteprospects.com/layout/players/22-lapointe-noah-72-ep.jpg",
         "current_team": "Brantford Bulldogs"
+      },
+      {
+        "number": "",
+        "name": "Luke Vlooswyk",
+        "position": "D",
+        "age": "19",
+        "birth_year": "2007",
+        "birthplace": "Calgary, AB, CAN",
+        "height": "6'5\"",
+        "weight": "209",
+        "shoots": "R",
+        "player_link": "https://www.eliteprospects.com/player/801843/luke-vlooswyk",
+        "player_photo": "https://files.eliteprospects.com/layout/players/n4-vlooswyk,-luke-(12)-ep.jpg",
+        "current_team": "Everett Silvertips"
       },
       {
         "number": "",
@@ -174,7 +188,7 @@
         "number": "",
         "name": "Bryce Mattern",
         "position": "F",
-        "age": "18",
+        "age": "19",
         "birth_year": "2007",
         "birthplace": "West Fargo, ND, USA",
         "height": "5'9\"",
