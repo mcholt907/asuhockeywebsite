@@ -5,7 +5,11 @@ import { useRecruits } from '../hooks/queries/useRecruits';
 import { useTransfers } from '../hooks/queries/useTransfers';
 import TransferCard from '../components/recruiting/TransferCard';
 import RecruitCard from '../components/recruiting/RecruitCard';
+import { isWithinDays } from '../utils/dateHelpers';
 import './Recruiting.css';
+
+// Incoming commits older than this are hidden from the transfer portal section.
+const INCOMING_MAX_AGE_DAYS = 150;
 
 const POSITION_SECTIONS = [
   { key: 'forwards', label: 'Forwards' },
@@ -54,9 +58,17 @@ function Recruiting() {
     [recruitsBySeason]
   );
 
-  const transfers = transfersData && (transfersData.incoming || transfersData.outgoing)
-    ? transfersData
-    : { incoming: [], outgoing: [] };
+  const transfers = useMemo(() => {
+    if (!transfersData || !(transfersData.incoming || transfersData.outgoing)) {
+      return { incoming: [], outgoing: [] };
+    }
+    return {
+      ...transfersData,
+      incoming: (transfersData.incoming || []).filter(t =>
+        isWithinDays(t.transferDate, INCOMING_MAX_AGE_DAYS)
+      ),
+    };
+  }, [transfersData]);
 
   useEffect(() => {
     if (!activeSeason && sortedSeasons.length > 0) {
