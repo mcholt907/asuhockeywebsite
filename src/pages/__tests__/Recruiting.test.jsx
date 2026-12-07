@@ -122,4 +122,36 @@ describe("Recruiting page", () => {
       await screen.findByText("No players listed for the 2027-2028 team yet."),
     ).toBeInTheDocument();
   });
+
+  it("hides incoming commits older than 150 days", async () => {
+    const daysAgo = (n) =>
+      new Date(Date.now() - n * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    getTransfers.mockResolvedValue({
+      incoming: [
+        { playerName: "Recent Commit", position: "D", team: "Everett Silvertips", transferDate: daysAgo(10) },
+        { playerName: "Stale Commit", position: "F", team: "Lindenwood Univ.", transferDate: daysAgo(200) },
+      ],
+      outgoing: [],
+    });
+
+    renderRecruiting();
+
+    expect(await screen.findByText("Recent Commit")).toBeInTheDocument();
+    expect(screen.queryByText("Stale Commit")).not.toBeInTheDocument();
+  });
+
+  it("hides the incoming section when every commit is older than 150 days", async () => {
+    getTransfers.mockResolvedValue({
+      incoming: [
+        { playerName: "Stale Commit", position: "F", team: "Lindenwood Univ.", transferDate: "2020-01-01" },
+      ],
+      outgoing: [],
+    });
+
+    renderRecruiting();
+
+    await screen.findByRole("heading", { name: "Projected Future Teams" });
+    expect(screen.queryByText("Incoming Commits")).not.toBeInTheDocument();
+    expect(screen.queryByText("Stale Commit")).not.toBeInTheDocument();
+  });
 });
