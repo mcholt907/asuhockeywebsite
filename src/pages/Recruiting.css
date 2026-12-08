@@ -305,11 +305,13 @@
   min-width: 0;
 }
 
+/* Portrait frame matches EliteProspects' 3:4 player photos, so full-body
+   action shots are shown whole instead of cropped by a circle. */
 .transfer-photo {
   flex: 0 0 auto;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
+  width: 72px;
+  height: 96px;
+  border-radius: 10px;
   overflow: hidden;
   border: 2px solid var(--color-gold);
   background: rgba(255, 198, 39, 0.08);
