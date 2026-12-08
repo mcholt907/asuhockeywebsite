@@ -151,7 +151,27 @@ describe("Recruiting page", () => {
     renderRecruiting();
 
     await screen.findByRole("heading", { name: "Projected Future Teams" });
-    expect(screen.queryByText("Incoming Commits")).not.toBeInTheDocument();
+    expect(screen.queryByText("Recent Incoming Commits")).not.toBeInTheDocument();
     expect(screen.queryByText("Stale Commit")).not.toBeInTheDocument();
+  });
+
+  it("places outgoing departures after the projected future teams", async () => {
+    getTransfers.mockResolvedValue({
+      incoming: [
+        { playerName: "Recent Commit", position: "D", team: "Everett Silvertips", transferDate: new Date().toISOString().slice(0, 10) },
+      ],
+      outgoing: [
+        { playerName: "Departed Player", position: "F", team: "Lindenwood Univ.", transferDate: "2026-05-12" },
+      ],
+    });
+
+    renderRecruiting();
+
+    const incoming = await screen.findByRole("heading", { name: "Recent Incoming Commits" });
+    const projected = screen.getByRole("heading", { name: "Projected Future Teams" });
+    const outgoing = screen.getByRole("heading", { name: "Outgoing Departures" });
+    const follows = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(follows(incoming, projected)).toBe(true);
+    expect(follows(projected, outgoing)).toBe(true);
   });
 });

@@ -103,7 +103,8 @@ function Recruiting() {
   if (loading) return <div className="recruiting-page recruiting-status"><p className="loading-message">Scouting the future...</p></div>;
   if (error) return <div className="recruiting-page recruiting-status"><p className="error-message">{error}</p></div>;
 
-  const hasTransfers = (transfers.incoming?.length > 0 || transfers.outgoing?.length > 0);
+  const hasIncoming = transfers.incoming?.length > 0;
+  const hasOutgoing = transfers.outgoing?.length > 0;
   const isFiltered = positionFilter !== 'all';
   const visibleSections = POSITION_SECTIONS.filter(s => {
     if (positionFilter !== 'all' && s.key !== positionFilter) return false;
@@ -139,34 +140,21 @@ function Recruiting() {
         <h1>ASU Hockey Recruiting & Future Commits</h1>
       </div>
 
-      {hasTransfers && (
+      {hasIncoming && (
         <>
           <section className="transfers-section">
             <div className="section-header">
               <h2>Transfer Portal Activity</h2>
             </div>
 
-            {transfers.incoming?.length > 0 && (
-              <div className="transfer-sub-section">
-                <h3 className="transfer-sub-title incoming-title">Incoming Commits</h3>
-                <div className="transfers-grid">
-                  {transfers.incoming.map((transfer, idx) => (
-                    <TransferCard key={`in-${idx}`} transfer={transfer} direction="incoming" />
-                  ))}
-                </div>
+            <div className="transfer-sub-section">
+              <h3 className="transfer-sub-title incoming-title">Recent Incoming Commits</h3>
+              <div className="transfers-grid">
+                {transfers.incoming.map((transfer, idx) => (
+                  <TransferCard key={`in-${idx}`} transfer={transfer} direction="incoming" />
+                ))}
               </div>
-            )}
-
-            {transfers.outgoing?.length > 0 && (
-              <div className="transfer-sub-section">
-                <h3 className="transfer-sub-title outgoing-title">Outgoing Departures</h3>
-                <div className="transfers-grid">
-                  {transfers.outgoing.map((transfer, idx) => (
-                    <TransferCard key={`out-${idx}`} transfer={transfer} direction="outgoing" />
-                  ))}
-                </div>
-              </div>
-            )}
+            </div>
           </section>
           <div className="section-divider" />
         </>
@@ -249,6 +237,22 @@ function Recruiting() {
           </div>
         )}
       </section>
+
+      {hasOutgoing && (
+        <>
+          <div className="section-divider" />
+          <section className="transfers-section">
+            <div className="transfer-sub-section">
+              <h3 className="transfer-sub-title outgoing-title">Outgoing Departures</h3>
+              <div className="transfers-grid">
+                {transfers.outgoing.map((transfer, idx) => (
+                  <TransferCard key={`out-${idx}`} transfer={transfer} direction="outgoing" />
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }
