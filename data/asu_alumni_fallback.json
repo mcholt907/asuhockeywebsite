@@ -1,6 +1,22 @@
 {
   "skaters": [
     {
+      "name": "Ty Jackson",
+      "position": "C",
+      "playerUrl": "https://www.eliteprospects.com/player/418527/ty-jackson",
+      "playerId": "418527",
+      "team": "Deggendorfer SC",
+      "teamUrl": "https://www.eliteprospects.com/team/703/deggendorfer-sc",
+      "league": "Germany3",
+      "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
+      "isTotals": false,
+      "gp": "24",
+      "g": "15",
+      "a": "29",
+      "tp": "44",
+      "pim": "4"
+    },
+    {
       "name": "Dylan Jackson",
       "position": "RW",
       "playerUrl": "https://www.eliteprospects.com/player/418528/dylan-jackson",
@@ -15,22 +31,6 @@
       "a": "25",
       "tp": "43",
       "pim": "18"
-    },
-    {
-      "name": "Ty Jackson",
-      "position": "C",
-      "playerUrl": "https://www.eliteprospects.com/player/418527/ty-jackson",
-      "playerId": "418527",
-      "team": "Deggendorfer SC",
-      "teamUrl": "https://www.eliteprospects.com/team/703/deggendorfer-sc",
-      "league": "Germany3",
-      "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
-      "isTotals": false,
-      "gp": "24",
-      "g": "15",
-      "a": "28",
-      "tp": "43",
-      "pim": "4"
     },
     {
       "name": "Dylan Krayer",
@@ -1018,7 +1018,7 @@
       "league": "AHL",
       "leagueUrl": "https://www.eliteprospects.com/league/ahl/stats",
       "isTotals": false,
-      "gp": "-",
+      "gp": "0",
       "gaa": "-",
       "svPct": "-"
     },
@@ -1146,7 +1146,7 @@
       "isTotals": false,
       "gp": "17",
       "gaa": "3.71",
-      "svPct": ".876"
+      "svPct": ".877"
     },
     {
       "name": "Gibson Homer",
@@ -1177,5 +1177,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-12-07T14:23:01.893Z"
+  "lastUpdated": "2026-12-08T13:01:06.871Z"
 }
