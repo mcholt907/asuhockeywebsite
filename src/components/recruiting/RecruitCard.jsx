@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 function RecruitCard({ recruit }) {
   // Determine watermark character
@@ -10,6 +10,8 @@ function RecruitCard({ recruit }) {
   };
 
   const watermark = getWatermark(recruit.position);
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const showPhoto = recruit.player_photo && !photoFailed;
 
   return (
     <div className="recruit-card-glass holo-shine">
@@ -18,10 +20,28 @@ function RecruitCard({ recruit }) {
         <div className="position-watermark">{watermark}</div>
 
         <div className="card-scouting-header">
-          <h4>{recruit.name}</h4>
-          {recruit.position && (
-            <span className="card-scouting-pos-badge">{recruit.position}</span>
-          )}
+          <div className="player-photo-frame">
+            {showPhoto ? (
+              <img
+                src={recruit.player_photo}
+                alt={recruit.name}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                onError={() => setPhotoFailed(true)}
+              />
+            ) : (
+              <span className="player-photo-placeholder" aria-hidden="true">
+                {watermark}
+              </span>
+            )}
+          </div>
+
+          <div className="card-scouting-title">
+            <h4>{recruit.name}</h4>
+            {recruit.position && (
+              <span className="card-scouting-pos-badge">{recruit.position}</span>
+            )}
+          </div>
         </div>
 
         <div className="recruit-details-grid">

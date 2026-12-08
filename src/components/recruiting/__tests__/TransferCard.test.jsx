@@ -22,7 +22,7 @@ test('incoming card falls back to a position placeholder without a photo or on l
   );
   fireEvent.error(screen.getByRole('img', { name: 'Luke Vlooswyk' }));
   expect(screen.queryByRole('img')).not.toBeInTheDocument();
-  expect(container.querySelector('.transfer-photo-placeholder')).toHaveTextContent('D');
+  expect(container.querySelector('.player-photo-placeholder')).toHaveTextContent('D');
 });
 
 test('outgoing card never shows a photo slot', () => {
@@ -30,5 +30,5 @@ test('outgoing card never shows a photo slot', () => {
     <TransferCard transfer={{ ...base, playerPhoto: PHOTO }} direction="outgoing" />,
   );
   expect(screen.queryByRole('img')).not.toBeInTheDocument();
-  expect(container.querySelector('.transfer-photo')).toBeNull();
+  expect(container.querySelector('.player-photo-frame')).toBeNull();
 });

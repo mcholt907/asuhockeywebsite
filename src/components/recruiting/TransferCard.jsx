@@ -43,7 +43,7 @@ function TransferCard({ transfer, direction }) {
 
       <div className={isIncoming ? 'transfer-identity' : undefined}>
         {isIncoming && (
-          <div className="transfer-photo">
+          <div className="player-photo-frame">
             {showPhoto ? (
               <img
                 src={transfer.playerPhoto}
@@ -53,7 +53,7 @@ function TransferCard({ transfer, direction }) {
                 onError={() => setPhotoFailed(true)}
               />
             ) : (
-              <span className="transfer-photo-placeholder" aria-hidden="true">
+              <span className="player-photo-placeholder" aria-hidden="true">
                 {posCode || '?'}
               </span>
             )}

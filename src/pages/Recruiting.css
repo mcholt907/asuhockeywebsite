@@ -306,8 +306,9 @@
 }
 
 /* Portrait frame matches EliteProspects' 3:4 player photos, so full-body
-   action shots are shown whole instead of cropped by a circle. */
-.transfer-photo {
+   action shots are shown whole instead of cropped by a circle. Shared by
+   transfer and recruit cards. */
+.player-photo-frame {
   flex: 0 0 auto;
   width: 72px;
   height: 96px;
@@ -320,7 +321,7 @@
   justify-content: center;
 }
 
-.transfer-photo img {
+.player-photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -328,7 +329,7 @@
   display: block;
 }
 
-.transfer-photo-placeholder {
+.player-photo-placeholder {
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 700;
@@ -591,9 +592,17 @@
 
 .card-scouting-header {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.card-scouting-title {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  margin-bottom: 12px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .card-scouting-header h4 {
@@ -603,7 +612,6 @@
   margin: 0;
   line-height: 1.1;
   color: var(--text-primary);
-  max-width: 70%;
 }
 
 .card-scouting-pos-badge {
