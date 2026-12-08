@@ -8,7 +8,8 @@
       "team": "Everett Silvertips",
       "teamUrl": "https://www.eliteprospects.com/team/1537/everett-silvertips",
       "transferDate": "2026-12-05",
-      "direction": "incoming"
+      "direction": "incoming",
+      "playerPhoto": "https://files.eliteprospects.com/layout/players/5-vlooswyk-luke-8-ep.jpg"
     },
     {
       "playerName": "Henry Lechner",
@@ -18,7 +19,8 @@
       "team": "Cedar Rapids RoughRiders",
       "teamUrl": "https://www.eliteprospects.com/team/783/cedar-rapids-roughriders",
       "transferDate": "2026-11-21",
-      "direction": "incoming"
+      "direction": "incoming",
+      "playerPhoto": "https://files.eliteprospects.com/layout/players/henry-lechner-793906-20261103200204.jpg"
     },
     {
       "playerName": "Peter Green",
@@ -28,7 +30,8 @@
       "team": "Brampton Steelheads",
       "teamUrl": "https://www.eliteprospects.com/team/12595/brampton-steelheads",
       "transferDate": "2026-11-05",
-      "direction": "incoming"
+      "direction": "incoming",
+      "playerPhoto": "https://files.eliteprospects.com/layout/players/n4-green-peter-86-ep.jpg"
     },
     {
       "playerName": "Cade Nystrom",
@@ -38,7 +41,8 @@
       "team": "Shattuck St. Mary's 16U AAA",
       "teamUrl": "https://www.eliteprospects.com/team/10705/shattuck-st-mary-s-16u-aaa",
       "transferDate": "2026-08-17",
-      "direction": "incoming"
+      "direction": "incoming",
+      "playerPhoto": "https://files.eliteprospects.com/layout/players/30-nystrom,-cade-(29)-ep.jpg"
     },
     {
       "playerName": "Jack O'Brien",
@@ -483,5 +487,5 @@
       "direction": "outgoing"
     }
   ],
-  "lastUpdated": "2026-12-07T14:23:07.029Z"
+  "lastUpdated": "2026-12-08T13:01:35.781Z"
 }
