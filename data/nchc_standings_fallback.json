@@ -1,6 +1,6 @@
 {
   "season": "2026-2027",
-  "lastUpdated": "2026-12-08T13:03:27.648Z",
+  "lastUpdated": "2026-12-09T13:02:50.919Z",
   "teams": [
     {
       "rank": "1",
@@ -28,18 +28,18 @@
     },
     {
       "rank": "4",
-      "team": "Miami",
-      "pts": "16",
-      "confRecord": "5-5-0",
-      "overallRecord": "12-6-0",
-      "isASU": false
-    },
-    {
-      "rank": "5",
       "team": "Denver",
       "pts": "16",
       "confRecord": "5-2-1",
       "overallRecord": "11-5-2",
+      "isASU": false
+    },
+    {
+      "rank": "5",
+      "team": "Miami",
+      "pts": "16",
+      "confRecord": "5-5-0",
+      "overallRecord": "12-6-0",
       "isASU": false
     },
     {
