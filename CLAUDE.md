@@ -4,10 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Environment
 
-- Development is on Windows; account for path translation in bash commands
-- The `.claude` folder is hidden by default on Windows (dot-prefix)
-- After installing CLI tools (e.g., gh), a new shell may be needed for PATH refresh
-- This project runs on Windows/PowerShell. Batch and pre-approve routine PowerShell commands where possible to minimize permission prompts
+- Local development is on Windows/PowerShell; production (Render), most CI jobs and cloud Claude Code sessions run Linux. On the Windows machine:
+  - Account for path translation in bash commands
+  - The `.claude` folder is hidden by default (dot-prefix)
+  - After installing CLI tools (e.g., gh), a new shell may be needed for PATH refresh
+  - Batch and pre-approve routine PowerShell commands where possible to minimize permission prompts
 
 ## Permissions & Autonomy
 
@@ -28,7 +29,7 @@ This is a **monorepo** combining a React frontend (Vite) and an Express backend 
 5. `src/services/api.ts` — frontend axios wrapper that calls the backend via `/api/*` (proxied via Vite `server.proxy` in dev)
 6. `src/pages/` — React pages, fetching via the React Query hooks in `src/hooks/queries/` (which call `src/services/api.ts`)
 
-**Key architectural decision:** The `/api/roster` endpoint merges data from two sources — `asu_hockey_data.json` (static file with photos and curated data) and a live CHN scrape — via `server/services/roster-service.js` at request time. `roster-service.js` also contains `determineNationality()`, which infers player country from hometown strings. `/api/recruits` serves the validated `data/asu_recruiting_fallback.json` snapshot; `asu_hockey_data.json.recruiting` remains available only for current-roster profile enrichment. Request coalescing lives inside `createCachedScraper` (no module-level promise variables anymore).
+**Key architectural decision:** The `/api/roster` endpoint merges data from two sources — `asu_hockey_data.json` (static file with photos and curated data) and a live CHN scrape — via `server/services/roster-service.js` at request time. `roster-service.js` also contains `determineNationality()`, which infers player country from hometown strings. `/api/recruits` serves the validated `data/asu_recruiting_fallback.json` snapshot; `asu_hockey_data.json.recruiting` remains available only for current-roster profile enrichment. Request coalescing lives inside `createCachedScraper`; individual scrapers do not add their own.
 
 **Scraper config is centralized** in `config/scraper-config.js` — all URLs, cache durations, retry settings, and season constants live there. Update `CURRENT_SEASON` there when the season changes.
 
