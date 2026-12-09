@@ -78,3 +78,6 @@ worktrees/
 
 # Nested agent tooling clone (never tracked; formerly a stray gitlink)
 .agent/superpowers-temp/
+
+# Claude Code personal settings (per-machine permission rules; shared rules live in .claude/settings.json)
+.claude/settings.local.json
