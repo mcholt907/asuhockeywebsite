@@ -90,10 +90,10 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "20",
+      "gp": "21",
       "g": "10",
-      "a": "8",
-      "tp": "18",
+      "a": "9",
+      "tp": "19",
       "pim": "8"
     },
     {
@@ -122,10 +122,10 @@
       "league": "AHL",
       "leagueUrl": "https://www.eliteprospects.com/league/ahl/stats",
       "isTotals": false,
-      "gp": "2",
+      "gp": "3",
       "g": "1",
-      "a": "0",
-      "tp": "1",
+      "a": "1",
+      "tp": "2",
       "pim": "0"
     },
     {
@@ -209,6 +209,22 @@
       "pim": "6"
     },
     {
+      "name": "Matthew Kopperud",
+      "position": "C/LW",
+      "playerUrl": "https://www.eliteprospects.com/player/324180/matthew-kopperud",
+      "playerId": "324180",
+      "team": "Rødovre Mighty Bulls",
+      "teamUrl": "https://www.eliteprospects.com/team/4571/rodovre-mighty-bulls",
+      "league": "Denmark",
+      "leagueUrl": "https://www.eliteprospects.com/league/denmark/stats",
+      "isTotals": false,
+      "gp": "24",
+      "g": "6",
+      "a": "7",
+      "tp": "13",
+      "pim": "10"
+    },
+    {
       "name": "Robert Mastrosimone",
       "position": "LW/C",
       "playerUrl": "https://www.eliteprospects.com/player/385680/robert-mastrosimone",
@@ -218,11 +234,11 @@
       "league": "AHL",
       "leagueUrl": "https://www.eliteprospects.com/league/ahl/stats",
       "isTotals": false,
-      "gp": "25",
+      "gp": "26",
       "g": "3",
-      "a": "9",
-      "tp": "12",
-      "pim": "16"
+      "a": "10",
+      "tp": "13",
+      "pim": "18"
     },
     {
       "name": "Joshua Niedermayer",
@@ -239,22 +255,6 @@
       "a": "10",
       "tp": "12",
       "pim": "4"
-    },
-    {
-      "name": "Matthew Kopperud",
-      "position": "C/LW",
-      "playerUrl": "https://www.eliteprospects.com/player/324180/matthew-kopperud",
-      "playerId": "324180",
-      "team": "Rødovre Mighty Bulls",
-      "teamUrl": "https://www.eliteprospects.com/team/4571/rodovre-mighty-bulls",
-      "league": "Denmark",
-      "leagueUrl": "https://www.eliteprospects.com/league/denmark/stats",
-      "isTotals": false,
-      "gp": "23",
-      "g": "5",
-      "a": "6",
-      "tp": "11",
-      "pim": "10"
     },
     {
       "name": "Artem Shlaine",
@@ -485,6 +485,22 @@
       "position": "C/LW",
       "playerUrl": "https://www.eliteprospects.com/player/577155/cullen-potter",
       "playerId": "577155",
+      "team": "",
+      "teamUrl": "",
+      "league": "totals",
+      "leagueUrl": "",
+      "isTotals": true,
+      "gp": "14",
+      "g": "3",
+      "a": "4",
+      "tp": "7",
+      "pim": "4"
+    },
+    {
+      "name": "Cullen Potter",
+      "position": "C/LW",
+      "playerUrl": "https://www.eliteprospects.com/player/577155/cullen-potter",
+      "playerId": "577155",
       "team": "Michigan State Univ.",
       "teamUrl": "https://www.eliteprospects.com/team/1157/michigan-state-univ",
       "league": "NCAA",
@@ -495,6 +511,22 @@
       "a": "4",
       "tp": "7",
       "pim": "4"
+    },
+    {
+      "name": "Cullen Potter",
+      "position": "C/LW",
+      "playerUrl": "https://www.eliteprospects.com/player/577155/cullen-potter",
+      "playerId": "577155",
+      "team": "USA U20",
+      "teamUrl": "https://www.eliteprospects.com/team/1624/usa-u20",
+      "league": "WJC-20",
+      "leagueUrl": "https://www.eliteprospects.com/league/wjc-20/stats",
+      "isTotals": false,
+      "gp": "-",
+      "g": "-",
+      "a": "-",
+      "tp": "-",
+      "pim": "-"
     },
     {
       "name": "Joey Raats",
@@ -714,7 +746,7 @@
       "league": "NCAA",
       "leagueUrl": "https://www.eliteprospects.com/league/ncaa/stats",
       "isTotals": false,
-      "gp": "17",
+      "gp": "18",
       "g": "4",
       "a": "1",
       "tp": "5",
@@ -1177,5 +1209,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-12-08T13:01:06.871Z"
+  "lastUpdated": "2026-12-09T13:01:03.992Z"
 }
