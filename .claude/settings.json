@@ -1,4 +1,42 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(git stash list)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(npm start:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run:*)",
+      "Bash(npx jest:*)",
+      "Bash(npx playwright:*)",
+      "Bash(npx tsc:*)",
+      "Bash(node --version:*)",
+      "Bash(node --check:*)",
+      "Bash(ls:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr view:*)",
+      "PowerShell(git status:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(git log:*)",
+      "PowerShell(git branch:*)",
+      "PowerShell(git stash list)",
+      "PowerShell(git add:*)",
+      "PowerShell(git commit:*)",
+      "PowerShell(npm start:*)",
+      "PowerShell(npm test:*)",
+      "PowerShell(npm run:*)",
+      "PowerShell(npx jest:*)",
+      "PowerShell(npx playwright:*)",
+      "PowerShell(npx tsc:*)",
+      "PowerShell(gh pr create:*)",
+      "PowerShell(gh pr view:*)",
+      "WebFetch(domain:www.uscho.com)"
+    ]
+  },
   "hooks": {
     "PostToolUse": [
       {
