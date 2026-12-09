@@ -217,6 +217,6 @@ Implemented as planned, one commit per task:
 
 ## Follow-ups (not in this change)
 
-- `.claude/settings.local.json` is tracked and missing from `.gitignore`. It holds personal one-off permission rules.
+- Resolved in #150: `.claude/settings.local.json` was tracked and missing from `.gitignore`. It is now ignored, and its routine permission rules moved to `.claude/settings.json`; personal one-off rules stay in each local copy.
 - Two code comments still name the old scraper files: `server/scrapers/create-cached-scraper.js:6` and `src/components/recruiting/TransferCard.jsx:5`.
 - Decide whether the static `recruiting` section and the root recruit scripts are still worth maintaining. The site reads only `player_link` and `shoots` from that section.
