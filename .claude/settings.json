@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"try { JSON.parse(require('fs').readFileSync('asu_hockey_data.json','utf8')); } catch(e) { console.error('INVALID JSON in asu_hockey_data.json:', e.message); process.exit(1); }\""
+            "command": "node -e \"const p=require('path'),fs=require('fs');const root=process.env.CLAUDE_PROJECT_DIR||process.cwd();const target=p.join(root,'asu_hockey_data.json');let f;try{f=JSON.parse(fs.readFileSync(0,'utf8')).tool_input.file_path}catch(e){process.exit(0)}if(!f||p.relative(target,p.resolve(root,f))!=='')process.exit(0);try{JSON.parse(fs.readFileSync(target,'utf8'))}catch(e){console.error('asu_hockey_data.json is not valid JSON after this edit: '+e.message);process.exit(2)}\""
           }
         ]
       },
