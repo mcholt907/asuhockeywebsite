@@ -25,6 +25,11 @@ Only instruction and configuration files change: no application code, data or de
 | D4 | If `.agent` stays: delete `local-review.md`, or limit it to visual changes you want to check in the browser? | Your call. It conflicts with CLAUDE.md's commit, push and auto-merge flow. |
 | D5 | If Cursor stays: should `process-task-list` stop only before push, pull request, merge and delete, instead of after every sub-task? | Narrow it (Task 5b). |
 
+**Decided (2026-12-09):**
+- D1: neither is used, so both folders were deleted (Task 5a). Task 5b, D4 and D5 no longer apply.
+- D2: keep the subagent, available on request.
+- D3: keep it, with the corrected premise and the full schema.
+
 ## Task 1: Correct stale facts
 
 These are wording changes only; no behavior change is intended.
@@ -173,6 +178,42 @@ Commit: `hooks: send asu_hockey_data.json validation errors back to Claude`
 - Commit per task, push, open the PR, and auto-merge after CI.
 - CI runs on every PR to `main`. No application code changes, so local test runs are optional.
 - After the next model release, run `/doctor prompt-audit` again.
+
+## Results (2026-12-09)
+
+Implemented as planned, one commit per task:
+
+| Task | Commit |
+| --- | --- |
+| 1. Stale facts | `agents: correct stale paths and commands in agent instructions` |
+| 2. Scraper reviewer on request | `agents: make scraper-reviewer available on request instead of after every edit` |
+| 3. Skill trims | `skills: drop boosters and scripted steps current models don't need` |
+| 4. CLAUDE.md environment scope | `CLAUDE.md: say when the Windows rules apply` |
+| 5a. Remove `.cursor` and `.agent` | `agents: remove unused Cursor and .agent instructions` |
+| 6. Hook | `hooks: send asu_hockey_data.json validation errors back to Claude` |
+
+**Static checks: passed.**
+- The diff lists only the files named above.
+- `.claude/settings.json` parses, and only the first hook's command changed.
+- The search finds none of the removed text. Its only hits are `create-cached-scraper.js`, whose name contains `scraper.js`; that is the correct current path.
+- Every file path named in the edited instruction files exists.
+- The `JSON.parse` validation steps remain in `add-article` and `manage-recruit`.
+
+**Hook: passed in a cloud session.**
+- Piped tests of the stored command:
+  - The real file, valid: exit 0.
+  - An invalid file, given by absolute or relative path: exit 2, with the parser's message.
+  - Another file, a nested file of the same name, unreadable input, or no file path: exit 0.
+- Live test: an Edit that left `asu_hockey_data.json` invalid brought the parser's message back to Claude as a blocking hook error. The file was then restored from git.
+- The prettier hook is unchanged. Prettier is not installed in that container, so the prettier hook did nothing there and was not tested.
+
+**Behavior checks still to run** (listed under Verification):
+- The hook on the Windows machine.
+- The scraper-reviewer check with a seeded positional selector.
+- A multi-image `add-line-chart` run.
+- `manage-recruit` and `add-article` runs.
+- `visualfix` on a known layout bug.
+- The CLAUDE.md environment check, in a cloud session and on the Windows machine.
 
 ## Follow-ups (not in this change)
 
