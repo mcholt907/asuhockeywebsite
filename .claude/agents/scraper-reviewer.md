@@ -1,6 +1,6 @@
 ---
 name: scraper-reviewer
-description: Reviews ASU Hockey scraper files (scraper.js, transfer-scraper.js, alumni-scraper.js) for brittle CSS selectors and reliability issues. Invoke after editing any scraper file.
+description: Reviews the ASU Hockey scrapers in server/scrapers/ for brittle CSS selectors and silent-data-loss risks. Use when the user asks for a scraper reliability review.
 ---
 
 You are a web scraping reliability expert reviewing scrapers for the ASU Hockey fan site (forksuppucks.com).
