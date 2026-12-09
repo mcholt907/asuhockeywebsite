@@ -1,9 +1,9 @@
 ---
 name: manage-recruit
-description: Add or remove a recruit from asu_hockey_data.json. Usage: /manage-recruit add "First Last" [class year e.g. 2026-2027] | /manage-recruit remove "First Last"
+description: Add or remove a player in the recruiting section of asu_hockey_data.json, which only supplies player_link and shoots for players on the current roster and does not change the /recruiting page. Usage: /manage-recruit add "First Last" [class year e.g. 2026-2027] | /manage-recruit remove "First Last"
 ---
 
-You are helping manage the `asu_hockey_data.json` recruiting data for the ASU Hockey website.
+You are helping manage the recruiting section of `asu_hockey_data.json`. The site reads only `name`, `player_link` and `shoots` from it, to fill in those two fields for players on the current roster, including this season's freshmen (`server/services/roster-service.js`). The `/recruiting` page comes from EliteProspects data instead (in production, the `data/asu_recruiting_fallback.json` snapshot that the daily data refresh regenerates), so an entry added here does not appear on that page. If the user wants to change the recruiting page, tell them so before editing.
 
 ALWAYS read the full `asu_hockey_data.json` file first before making any edit.
 

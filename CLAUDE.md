@@ -73,13 +73,13 @@ Copy `.env.example` to `.env`. Required for local dev:
 - `PORT=5000`
 - `CORS_ORIGINS=http://localhost:3000`
 
-Production env vars (`NODE_ENV`, `PORT`, `CORS_ORIGINS`) are set in Render dashboard. `VITE_SENTRY_DSN` enables browser-side Sentry error tracking. `SITE_BASE_URL` overrides the production origin used by the sitemap (`server.js`) and prerender (`scripts/prerender.js`); defaults to `https://forksuppucks.com`.
+Production env vars (`NODE_ENV`, `PORT`, `CORS_ORIGINS`) are set in Render dashboard. `VITE_SENTRY_DSN` enables browser-side Sentry error tracking. `SITE_BASE_URL` overrides the production origin used by the sitemap (`server/app.js`) and prerender (`scripts/prerender.js`); defaults to `https://forksuppucks.com`.
 
 To override the active season locally (defaults to `2026-2027`), set `CURRENT_SEASON` in `.env`. The canonical place to update it for production is `config/scraper-config.js`.
 
 ## Deployment
 
-Deployed on **Render.com** (`render.yaml`). Build: `npm install && npx puppeteer browsers install chrome && npm run build`. Start: `node server.js`. The Express server serves the React `build/` directory directly — there is no separate static hosting. Healthcheck hits `/healthz`.
+Deployed on **Render.com** (`render.yaml`). Build: `npm ci && npm run build` (npm's `postinstall` script installs Puppeteer's Chrome, and `postbuild` runs the prerender). Start: `node server.js`. The Express server serves the React `build/` directory directly — there is no separate static hosting. Healthcheck hits `/healthz`.
 
 ## Static Data File
 
