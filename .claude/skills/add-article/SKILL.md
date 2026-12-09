@@ -44,8 +44,7 @@ Field notes:
      "The Hockey News") and note the assumption.
 
 3. **Read `asu_hockey_data.json`**, then insert the new entry as the **first** item in the
-   `manual_news` array. The entry that was previously first gets a comma added after its `}`;
-   the new entry's `}` is followed by a comma (since it's no longer last).
+   `manual_news` array.
 
 4. **Validate** the JSON is still parseable:
    ```bash

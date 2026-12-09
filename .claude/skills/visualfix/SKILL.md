@@ -18,13 +18,6 @@ Diagnose the real layout culprit with a live browser before touching CSS. Guessi
 3. **Name the culprit.** State which element and which property actually causes the problem, with the measured numbers as evidence. If the numbers don't explain the symptom, keep measuring — don't edit yet.
 4. **Apply the minimal CSS edit,** re-screenshot at the same viewport(s), and compare against the baseline. If the change is not clearly visible in the comparison, the diagnosis was wrong — return to step 2.
 
-## Red Flags — STOP and Measure First
-
-- Editing CSS before running any `browser_evaluate`
-- "It's probably `align-items` / `flex` / `margin`" without numbers
-- Declaring success from the code diff without an after-screenshot
-- An after-screenshot that looks "barely different" from the baseline — that's a failed fix, not a subtle one
-
 ## Project Notes
 
 - Dev servers: `npm start` (Vite, :3000) + `node server.js` (Express, :5000) must both be running
