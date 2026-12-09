@@ -4,10 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Environment
 
-- Development is on Windows; account for path translation in bash commands
-- The `.claude` folder is hidden by default on Windows (dot-prefix)
-- After installing CLI tools (e.g., gh), a new shell may be needed for PATH refresh
-- This project runs on Windows/PowerShell. Batch and pre-approve routine PowerShell commands where possible to minimize permission prompts
+- Local development is on Windows/PowerShell; production (Render), most CI jobs and cloud Claude Code sessions run Linux. On the Windows machine:
+  - Account for path translation in bash commands
+  - The `.claude` folder is hidden by default (dot-prefix)
+  - After installing CLI tools (e.g., gh), a new shell may be needed for PATH refresh
+  - Batch and pre-approve routine PowerShell commands where possible to minimize permission prompts
 
 ## Permissions & Autonomy
 
@@ -28,7 +29,7 @@ This is a **monorepo** combining a React frontend (Vite) and an Express backend 
 5. `src/services/api.ts` — frontend axios wrapper that calls the backend via `/api/*` (proxied via Vite `server.proxy` in dev)
 6. `src/pages/` — React pages, fetching via the React Query hooks in `src/hooks/queries/` (which call `src/services/api.ts`)
 
-**Key architectural decision:** The `/api/roster` endpoint merges data from two sources — `asu_hockey_data.json` (static file with photos and curated data) and a live CHN scrape — via `server/services/roster-service.js` at request time. `roster-service.js` also contains `determineNationality()`, which infers player country from hometown strings. `/api/recruits` serves the validated `data/asu_recruiting_fallback.json` snapshot; `asu_hockey_data.json.recruiting` remains available only for current-roster profile enrichment. Request coalescing lives inside `createCachedScraper` (no module-level promise variables anymore).
+**Key architectural decision:** The `/api/roster` endpoint merges data from two sources — `asu_hockey_data.json` (static file with photos and curated data) and a live CHN scrape — via `server/services/roster-service.js` at request time. `roster-service.js` also contains `determineNationality()`, which infers player country from hometown strings. `/api/recruits` serves the validated `data/asu_recruiting_fallback.json` snapshot; `asu_hockey_data.json.recruiting` remains available only for current-roster profile enrichment. Request coalescing lives inside `createCachedScraper`; individual scrapers do not add their own.
 
 **Scraper config is centralized** in `config/scraper-config.js` — all URLs, cache durations, retry settings, and season constants live there. Update `CURRENT_SEASON` there when the season changes.
 
@@ -73,13 +74,13 @@ Copy `.env.example` to `.env`. Required for local dev:
 - `PORT=5000`
 - `CORS_ORIGINS=http://localhost:3000`
 
-Production env vars (`NODE_ENV`, `PORT`, `CORS_ORIGINS`) are set in Render dashboard. `VITE_SENTRY_DSN` enables browser-side Sentry error tracking. `SITE_BASE_URL` overrides the production origin used by the sitemap (`server.js`) and prerender (`scripts/prerender.js`); defaults to `https://forksuppucks.com`.
+Production env vars (`NODE_ENV`, `PORT`, `CORS_ORIGINS`) are set in Render dashboard. `VITE_SENTRY_DSN` enables browser-side Sentry error tracking. `SITE_BASE_URL` overrides the production origin used by the sitemap (`server/app.js`) and prerender (`scripts/prerender.js`); defaults to `https://forksuppucks.com`.
 
 To override the active season locally (defaults to `2026-2027`), set `CURRENT_SEASON` in `.env`. The canonical place to update it for production is `config/scraper-config.js`.
 
 ## Deployment
 
-Deployed on **Render.com** (`render.yaml`). Build: `npm install && npx puppeteer browsers install chrome && npm run build`. Start: `node server.js`. The Express server serves the React `build/` directory directly — there is no separate static hosting. Healthcheck hits `/healthz`.
+Deployed on **Render.com** (`render.yaml`). Build: `npm ci && npm run build` (npm's `postinstall` script installs Puppeteer's Chrome, and `postbuild` runs the prerender). Start: `node server.js`. The Express server serves the React `build/` directory directly — there is no separate static hosting. Healthcheck hits `/healthz`.
 
 ## Static Data File
 

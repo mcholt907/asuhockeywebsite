@@ -26,9 +26,7 @@ edit the manifest or the image folder by hand.
    `ASU vs <Opponent>` and `GAME N - <MONTH D, YYYY>`. If the user passed a
    date and opponent, use those instead. If the header is unreadable or
    ambiguous, ask rather than guess. Keep track of which upload path belongs
-   to which game; when several images arrive at once, build a small contact
-   sheet of the cropped headers and view it to confirm the mapping before
-   writing anything.
+   to which game.
 
 2. **Make sure dependencies are installed** (the script needs `sharp`). If
    `node -e "require('sharp')"` fails, run `npm ci`; in a cloud session whose

@@ -1,11 +1,9 @@
 ---
 name: manage-recruit
-description: Add or remove a recruit from asu_hockey_data.json. Usage: /manage-recruit add "First Last" [class year e.g. 2026-2027] | /manage-recruit remove "First Last"
+description: Add or remove a player in the recruiting section of asu_hockey_data.json, which only supplies player_link and shoots for players on the current roster and does not change the /recruiting page. Usage: /manage-recruit add "First Last" [class year e.g. 2026-2027] | /manage-recruit remove "First Last"
 ---
 
-You are helping manage the `asu_hockey_data.json` recruiting data for the ASU Hockey website.
-
-ALWAYS read the full `asu_hockey_data.json` file first before making any edit.
+You are helping manage the recruiting section of `asu_hockey_data.json`. The site reads only `name`, `player_link` and `shoots` from it, to fill in those two fields for players on the current roster, including this season's freshmen (`server/services/roster-service.js`). The `/recruiting` page comes from EliteProspects data instead (in production, the `data/asu_recruiting_fallback.json` snapshot that the daily data refresh regenerates), so an entry added here does not appear on that page. If the user wants to change the recruiting page, tell them so before editing.
 
 The recruiting section is organized by class year (e.g., "2026-2027", "2027-2028"). Each recruit entry has this exact schema:
 
@@ -34,11 +32,8 @@ Note: `number` and `age` are always empty strings for recruits.
 
 1. Find the recruit by name (case-insensitive) across all class-year arrays under `recruiting`
 2. Delete their entire JSON object `{ ... }`
-3. Fix comma hygiene:
-   - If they were the **last entry** in the array: remove the trailing comma from the now-last entry before them
-   - If they were **not the last entry**: remove the comma after their own closing `}`
-4. Validate JSON is still parseable after the edit (see validation command below)
-5. Report: which class year they were in, and confirm removal
+3. Validate JSON is still parseable after the edit (see validation command below)
+4. Report: which class year they were in, and confirm removal
 
 ---
 
@@ -53,10 +48,8 @@ Note: `number` and `age` are always empty strings for recruits.
    - current_team (e.g., "Des Moines Buccaneers")
    - class year (e.g., "2026-2027")
 2. Insert the new entry as the **last item** in the correct class-year array
-3. The previous last entry gets a comma added after its `}` if it doesn't already have one
-4. The new entry has **no trailing comma**
-5. Validate JSON is still parseable after the edit
-6. Report: confirm insertion into the specified class year
+3. Validate JSON is still parseable after the edit
+4. Report: confirm insertion into the specified class year
 
 ---
 

@@ -7,7 +7,7 @@ You are helping add a hand-written news entry to the ASU Hockey website's news f
 
 Manual news entries live in the `manual_news` array in `asu_hockey_data.json`. The
 server merges them with scraped articles and re-sorts everything by `date` at request
-time (`server.js`), so the position of the entry in the array does NOT matter — add it
+time (`server/routes/api.js`), so the position of the entry in the array does NOT matter — add it
 at the top for readability, but don't worry about ordering relative to existing dates.
 
 Each entry has this exact schema (all four fields are required strings):
@@ -16,7 +16,7 @@ Each entry has this exact schema (all four fields are required strings):
 {
   "title": "Article headline",
   "link": "https://full-url-to-article",
-  "date": "Mon DD, YYYY",
+  "date": "Month D, YYYY",
   "source": "Publication Name"
 }
 ```
@@ -44,8 +44,7 @@ Field notes:
      "The Hockey News") and note the assumption.
 
 3. **Read `asu_hockey_data.json`**, then insert the new entry as the **first** item in the
-   `manual_news` array. The entry that was previously first gets a comma added after its `}`;
-   the new entry's `}` is followed by a comma (since it's no longer last).
+   `manual_news` array.
 
 4. **Validate** the JSON is still parseable:
    ```bash
