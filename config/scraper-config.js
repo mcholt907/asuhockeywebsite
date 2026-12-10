@@ -2,6 +2,9 @@
 // Centralized configuration for all scraper functions
 
 const CURRENT_SEASON = process.env.CURRENT_SEASON || "2026-2027";
+// Before moving this past a class, run
+// `npm run carry-over-recruiting-class -- <that season>` so the roster keeps
+// those players' EliteProspects links once the recruiting snapshot drops them.
 const FUTURE_SEASONS = ["2027-2028", "2028-2029"];
 
 module.exports = {
