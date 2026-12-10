@@ -218,5 +218,5 @@ Implemented as planned, one commit per task:
 ## Follow-ups (not in this change)
 
 - Resolved in #150: `.claude/settings.local.json` was tracked and missing from `.gitignore`. It is now ignored, and its routine permission rules moved to `.claude/settings.json`; personal one-off rules stay in each local copy.
-- Two code comments still name the old scraper files: `server/scrapers/create-cached-scraper.js:6` and `src/components/recruiting/TransferCard.jsx:5`.
+- Resolved: the comments in `src/components/recruiting/TransferCard.jsx:5` and `server/cache/caching-system.js:107` now name the current scraper code. The old file names in `server/scrapers/create-cached-scraper.js:5–6` stay, because they describe the copies that module replaced.
 - Decide whether the static `recruiting` section and the root recruit scripts are still worth maintaining. The site reads only `player_link` and `shoots` from that section.

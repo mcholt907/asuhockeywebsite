@@ -104,7 +104,7 @@ function getFromCache(filename, ignoreExpiration = false) {
 
     console.log(`Cache hit for ${filename}`);
     Sentry.metrics.count("cache.hit", 1, { attributes: { key: filename } });
-    return cacheData.data; // Return only the data part, as scraper.js expects
+    return cacheData.data; // Return only the data part, as createCachedScraper expects
   } catch (error) {
     console.error(`Error reading cache for ${filename}:`, error);
     Sentry.metrics.count("cache.error", 1, { attributes: { key: filename } });
