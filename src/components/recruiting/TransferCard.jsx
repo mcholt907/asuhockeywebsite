@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { getDaysAgo } from '../../utils/dateHelpers';
 
 // MANUAL DATA — must be updated whenever incoming transfers change.
-// EliteProspects' transfers listing page (what transfer-scraper.js parses) does
+// EliteProspects' transfers listing page (what server/scrapers/transfers.js parses) does
 // not expose birth years, so they're maintained here by playerId. After every
 // `npm run refresh-transfers`, add entries for any new incoming player; players
 // missing from this map simply render without a birth year (no error).
