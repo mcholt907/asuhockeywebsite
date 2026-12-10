@@ -19,6 +19,8 @@
       "Bash(ls:*)",
       "Bash(gh pr create:*)",
       "Bash(gh pr view:*)",
+      "Bash(gh run view:*)",
+      "Bash(gh run list:*)",
       "PowerShell(git status:*)",
       "PowerShell(git diff:*)",
       "PowerShell(git log:*)",
@@ -34,6 +36,8 @@
       "PowerShell(npx tsc:*)",
       "PowerShell(gh pr create:*)",
       "PowerShell(gh pr view:*)",
+      "PowerShell(gh run view:*)",
+      "PowerShell(gh run list:*)",
       "WebFetch(domain:www.uscho.com)"
     ]
   },
