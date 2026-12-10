@@ -9,9 +9,13 @@ const isProduction = process.env.NODE_ENV === "production";
 Sentry.init({
   dsn: process.env.REACT_APP_SENTRY_DSN,
   integrations: [nodeProfilingIntegration()],
-  // Sample 10% of traces & profiles in production, 100% in dev
+  // Sample 10% of traces in production, 100% in dev
   tracesSampleRate: isProduction ? 0.1 : 1.0,
-  profilesSampleRate: isProduction ? 0.1 : 1.0,
+  // Profile sampled traces. The session rate is decided once per process at startup,
+  // so in production 1 in 10 server processes profiles: on average the same ~1% of
+  // requests as Sentry 10's per-trace profilesSampleRate, which Sentry 11 removed.
+  profileSessionSampleRate: isProduction ? 0.1 : 1.0,
+  profileLifecycle: "trace",
   environment: process.env.NODE_ENV,
 });
 
