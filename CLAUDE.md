@@ -67,6 +67,8 @@ npm run test:e2e:ui                 # Interactive UI mode
 npx playwright test tests/api.spec.ts  # Single E2E file
 ```
 
+`npm install` does not download Playwright's browsers, and each Playwright version needs its own browser builds. After cloning, or after a `@playwright/test` upgrade, run `npx playwright install chromium firefox` once before the E2E tests; otherwise they fail with "Executable doesn't exist". `test:e2e:chromium` needs only `chromium`. CI installs the matching Chromium itself.
+
 ## Environment Variables
 
 Copy `.env.example` to `.env`. Required for local dev:
