@@ -10,10 +10,10 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "24",
+      "gp": "25",
       "g": "15",
-      "a": "29",
-      "tp": "44",
+      "a": "30",
+      "tp": "45",
       "pim": "4"
     },
     {
@@ -26,10 +26,10 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "24",
+      "gp": "25",
       "g": "18",
-      "a": "25",
-      "tp": "43",
+      "a": "26",
+      "tp": "44",
       "pim": "18"
     },
     {
@@ -90,7 +90,7 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "21",
+      "gp": "22",
       "g": "10",
       "a": "9",
       "tp": "19",
@@ -122,7 +122,7 @@
       "league": "AHL",
       "leagueUrl": "https://www.eliteprospects.com/league/ahl/stats",
       "isTotals": false,
-      "gp": "3",
+      "gp": "4",
       "g": "1",
       "a": "1",
       "tp": "2",
@@ -234,7 +234,7 @@
       "league": "AHL",
       "leagueUrl": "https://www.eliteprospects.com/league/ahl/stats",
       "isTotals": false,
-      "gp": "26",
+      "gp": "27",
       "g": "3",
       "a": "10",
       "tp": "13",
@@ -426,7 +426,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "20",
+      "gp": "21",
       "g": "3",
       "a": "5",
       "tp": "8",
@@ -554,7 +554,7 @@
       "league": "Denmark",
       "leagueUrl": "https://www.eliteprospects.com/league/denmark/stats",
       "isTotals": false,
-      "gp": "17",
+      "gp": "18",
       "g": "1",
       "a": "6",
       "tp": "7",
@@ -737,6 +737,22 @@
       "pim": "11"
     },
     {
+      "name": "Noah Beck",
+      "position": "D",
+      "playerUrl": "https://www.eliteprospects.com/player/530038/noah-beck",
+      "playerId": "530038",
+      "team": "South Carolina Stingrays",
+      "teamUrl": "https://www.eliteprospects.com/team/252/south-carolina-stingrays",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
+      "gp": "18",
+      "g": "0",
+      "a": "6",
+      "tp": "6",
+      "pim": "12"
+    },
+    {
       "name": "David Hymovitch",
       "position": "F",
       "playerUrl": "https://www.eliteprospects.com/player/511899/david-hymovitch",
@@ -751,22 +767,6 @@
       "a": "1",
       "tp": "5",
       "pim": "0"
-    },
-    {
-      "name": "Noah Beck",
-      "position": "D",
-      "playerUrl": "https://www.eliteprospects.com/player/530038/noah-beck",
-      "playerId": "530038",
-      "team": "South Carolina Stingrays",
-      "teamUrl": "https://www.eliteprospects.com/team/252/south-carolina-stingrays",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
-      "isTotals": false,
-      "gp": "17",
-      "g": "0",
-      "a": "5",
-      "tp": "5",
-      "pim": "10"
     },
     {
       "name": "Justin Cloutier",
@@ -826,7 +826,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "19",
+      "gp": "20",
       "g": "1",
       "a": "3",
       "tp": "4",
@@ -1036,9 +1036,9 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "10",
-      "gaa": "2.40",
-      "svPct": ".928"
+      "gp": "11",
+      "gaa": "2.46",
+      "svPct": ".927"
     },
     {
       "name": "T.J. Semptimphelter",
@@ -1064,9 +1064,9 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "10",
-      "gaa": "2.40",
-      "svPct": ".928"
+      "gp": "11",
+      "gaa": "2.46",
+      "svPct": ".927"
     },
     {
       "name": "Ben Kraws",
@@ -1078,9 +1078,9 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "10",
-      "gaa": "2.01",
-      "svPct": ".924"
+      "gp": "11",
+      "gaa": "2.00",
+      "svPct": ".926"
     },
     {
       "name": "Ben Kraws",
@@ -1092,9 +1092,9 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "9",
-      "gaa": "2.01",
-      "svPct": ".923"
+      "gp": "10",
+      "gaa": "2.00",
+      "svPct": ".925"
     },
     {
       "name": "Ben Kraws",
@@ -1209,5 +1209,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-12-09T13:01:03.992Z"
+  "lastUpdated": "2026-12-10T13:01:02.720Z"
 }
