@@ -1,11 +1,21 @@
 ---
 name: manage-recruit
-description: Add or remove a player in the recruiting section of asu_hockey_data.json, which only supplies player_link and shoots for players on the current roster and does not change the /recruiting page. Usage: /manage-recruit add "First Last" [class year e.g. 2026-2027] | /manage-recruit remove "First Last"
+description: Add or remove a player in the recruiting section of asu_hockey_data.json, which fills in EliteProspects links and shoots on /roster for players who joined after the roster entries were curated. It does not change the /recruiting page. Usage: /manage-recruit add "First Last" [class year e.g. 2026-2027] | /manage-recruit remove "First Last" | /manage-recruit carry-over <season e.g. 2027-2028>
 ---
 
-You are helping manage the recruiting section of `asu_hockey_data.json`. The site reads only `name`, `player_link` and `shoots` from it, to fill in those two fields for players on the current roster, including this season's freshmen (`server/services/roster-service.js`). The `/recruiting` page comes from EliteProspects data instead (in production, the `data/asu_recruiting_fallback.json` snapshot that the daily data refresh regenerates), so an entry added here does not appear on that page. If the user wants to change the recruiting page, tell them so before editing.
+You are helping manage the recruiting section of `asu_hockey_data.json`.
 
-The recruiting section is organized by class year (e.g., "2026-2027", "2027-2028"). Each recruit entry has this exact schema:
+`/roster` lists players from a live CHN scrape. `server/services/roster-service.js` fills in each player's EliteProspects link and shoots, matching by name, from these sources in order:
+
+1. The file's `roster` entries.
+2. Its `recruiting` entries.
+3. `data/asu_recruiting_fallback.json`, the daily refresh's snapshot of future classes.
+
+The site reads only `name`, `player_link` and `shoots` from an entry.
+
+This section is for current players that neither `roster` nor the snapshot covers: an arrived class, a transfer, a walk-on, a mid-season addition. Future commits need no entry here, because the snapshot already supplies them. The `/recruiting` page comes from that snapshot, not from this section, so an entry added here does not appear there. If the user wants to change the recruiting page, tell them so before editing.
+
+Entries are grouped by the season the player joined (e.g., "2026-2027"). Each entry keeps this layout:
 
 ```json
 {
@@ -19,37 +29,43 @@ The recruiting section is organized by class year (e.g., "2026-2027", "2027-2028
   "weight": "XXX",
   "shoots": "L|R",
   "player_link": "https://www.eliteprospects.com/player/ID/slug",
-  "player_photo": "https://files.eliteprospects.com/layout/players/...",
-  "current_team": "Team Name"
+  "player_photo": "",
+  "current_team": ""
 }
 ```
 
-Note: `number` and `age` are always empty strings for recruits.
+`name` and `player_link` are required, and `shoots` should be filled in when known. Fill in the other fields if the user supplies them; otherwise leave them as empty strings. Nothing on the site shows them, so don't ask for them.
+
+---
+
+## If CARRYING OVER a class (season rollover):
+
+1. Run `npm run carry-over-recruiting-class -- <season>`. Do this before `FUTURE_SEASONS` in `config/scraper-config.js` moves past that season, because the next refresh drops the class from the snapshot.
+2. The script copies the class from the snapshot and skips players already in the file, so running it again is safe.
+3. Report the added and skipped names it prints.
 
 ---
 
 ## If REMOVING a recruit:
 
-1. Find the recruit by name (case-insensitive) across all class-year arrays under `recruiting`
+1. Find the player by name (case-insensitive) across all class-year arrays under `recruiting`
 2. Delete their entire JSON object `{ ... }`
 3. Validate JSON is still parseable after the edit (see validation command below)
-4. Report: which class year they were in, and confirm removal
+4. Report which class year they were in, and confirm the removal
 
 ---
 
 ## If ADDING a recruit:
 
-1. Ask the user for all required fields:
-   - name, position (G/D/F/W/C)
-   - birth_year, birthplace (format: "City, ST, CAN" or "City, ST, USA")
-   - height (format: `5'10"`), weight (lbs as string), shoots (L or R)
-   - EliteProspects player URL
-   - EliteProspects player photo URL (from eliteprospects.com/layout/players/...)
-   - current_team (e.g., "Des Moines Buccaneers")
-   - class year (e.g., "2026-2027")
-2. Insert the new entry as the **last item** in the correct class-year array
-3. Validate JSON is still parseable after the edit
-4. Report: confirm insertion into the specified class year
+1. Ask the user for anything missing from:
+   - name
+   - EliteProspects player URL (`https://www.eliteprospects.com/player/ID/slug`)
+   - shoots (L or R)
+   - the season they joined (default: `CURRENT_SEASON` in `config/scraper-config.js`)
+2. Check `roster`, `recruiting` and the snapshot for the name. If the player is already there, tell the user they are covered, and add them only if the user still wants the entry.
+3. Insert the new entry as the **last item** in that season's array, and create the array if it doesn't exist
+4. Validate JSON is still parseable after the edit
+5. Report: confirm insertion into the specified class year
 
 ---
 

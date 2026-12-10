@@ -137,7 +137,7 @@ npm run refresh-recruiting  # projected future team rosters only
 npm run refresh-standings   # latest played-season NCHC table only
 ```
 
-`/api/recruits` reads `data/asu_recruiting_fallback.json`. `asu_hockey_data.json.recruiting` remains available only for current-roster profile enrichment; it is not the source for that API response.
+`/api/recruits` reads `data/asu_recruiting_fallback.json`. The roster also uses that snapshot, after `asu_hockey_data.json`, to fill in players' EliteProspects links and shoots. At season rollover, run `npm run carry-over-recruiting-class -- <arriving season>` before changing `FUTURE_SEASONS`, so the arriving class keeps its links once the snapshot drops it.
 
 Production serves `data/nchc_standings_fallback.json` when USCHO has no current NCHC table or every overall record is `0-0-0`, and switches after the first completed game by any NCHC member.
 
