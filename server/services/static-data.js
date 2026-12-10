@@ -1,7 +1,7 @@
 // services/static-data.js
 // In-memory cache for asu_hockey_data.json with mtime-based invalidation.
-// Re-reads the file only when its mtime changes, so hand-edits via add-photos.js /
-// add-new-recruits.js take effect without restarting the server.
+// Re-reads the file only when its mtime changes, so hand edits (such as manual_news
+// stories added with /add-article) take effect without restarting the server.
 
 const fs = require("fs");
 const path = require("path");

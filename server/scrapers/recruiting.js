@@ -450,19 +450,6 @@ async function scrapePlayerProfile(
 }
 
 /**
- * Backwards-compatible wrapper — returns only the photo URL
- * @param {string} playerLink
- * @param {string} [expectedPlayerName]
- * @returns {string}
- */
-async function scrapePlayerPhoto(playerLink, expectedPlayerName) {
-  const { player_photo } = await scrapePlayerProfile(playerLink, {
-    expectedPlayerName,
-  });
-  return player_photo;
-}
-
-/**
  * Scrapes Elite Prospects recruiting data for a specific season
  * Enhanced version that also fetches player photos
  * @param {string} season - Season in format "2026-2027"
@@ -914,7 +901,6 @@ module.exports = {
   scrapeAllRecruitingSeasons,
   scrapeEliteProspectsRecruiting,
   scrapePlayerProfile,
-  scrapePlayerPhoto,
   getFallbackRecruitingData,
   shouldUseFallbackOnly,
 };

@@ -29,7 +29,7 @@ This is a **monorepo** combining a React frontend (Vite) and an Express backend 
 5. `src/services/api.ts` — frontend axios wrapper that calls the backend via `/api/*` (proxied via Vite `server.proxy` in dev)
 6. `src/pages/` — React pages, fetching via the React Query hooks in `src/hooks/queries/` (which call `src/services/api.ts`)
 
-**Key architectural decision:** The `/api/roster` endpoint merges data from two sources — `asu_hockey_data.json` (static file with photos and curated data) and a live CHN scrape — via `server/services/roster-service.js` at request time. `roster-service.js` also contains `determineNationality()`, which infers player country from hometown strings. `/api/recruits` serves the validated `data/asu_recruiting_fallback.json` snapshot; `asu_hockey_data.json.recruiting` remains available only for current-roster profile enrichment. Request coalescing lives inside `createCachedScraper`; individual scrapers do not add their own.
+**Key architectural decision:** The `/api/roster` endpoint merges data from two sources — `asu_hockey_data.json` (static file with curated player data) and a live CHN scrape — via `server/services/roster-service.js` at request time. `roster-service.js` also contains `determineNationality()`, which infers player country from hometown strings. `/api/recruits` serves the validated `data/asu_recruiting_fallback.json` snapshot. `roster-service.js` fills in each roster player's EliteProspects link and shoots from `asu_hockey_data.json` (`roster`, then `recruiting`), then from that snapshot. Request coalescing lives inside `createCachedScraper`; individual scrapers do not add their own.
 
 **Scraper config is centralized** in `config/scraper-config.js` — all URLs, cache durations, retry settings, and season constants live there. Update `CURRENT_SEASON` there when the season changes.
 
@@ -86,14 +86,12 @@ Deployed on **Render.com** (`render.yaml`). Build: `npm ci && npm run build` (np
 
 ## Static Data File
 
-`asu_hockey_data.json` is the source of truth for roster photos, curated player data, current-roster recruiting enrichment, and `manual_news` entries (hand-written news stories that appear in the news feed). Future-team recruiting pages use `data/asu_recruiting_fallback.json` instead.
+`asu_hockey_data.json` holds `manual_news` (hand-written news stories that appear in the news feed, added with the `/add-article` skill) and the player entries `/roster` uses to fill in EliteProspects links and shoots:
 
-Root utility scripts for editing this file:
+- `roster` — curated entries for past and current players.
+- `recruiting` — players who arrived after `roster` was last curated, by class year. Edit it with the `/manage-recruit` skill. Future classes are not kept here: `roster-service.js` reads them from `data/asu_recruiting_fallback.json`, which also drives the `/recruiting` page.
 
-- `add-photos.js` — add player photo URLs
-- `add-new-recruits.js` — add recruiting entries interactively
-- `clean-recruiting.js` — clean/validate recruiting data
-- `add-current-team.js` — manage current season roster entries
+The site reads only `name`, `player_link` and `shoots` from these entries; their other fields (photos, current team, bio) are not shown anywhere.
 
 ## Game Line Charts
 
@@ -171,7 +169,11 @@ a run that never happens or dies part-way alerts within the monitor's grace
 period. Requires `SENTRY_CRON_MONITOR_URL` in `.env` (see `.env.example`
 for the one-time Sentry monitor setup); unset means check-ins are skipped.
 
-At season rollover, update `config.FUTURE_SEASONS` in
+At season rollover, first run
+`npm run carry-over-recruiting-class -- <arriving season>` (for example
+`2027-2028`): it copies that class from the snapshot into
+`asu_hockey_data.json`, so `/roster` keeps their EliteProspects links after
+the snapshot drops them. Then update `config.FUTURE_SEASONS` in
 `config/scraper-config.js` so recruiting refreshes query the intended future
 classes.
 

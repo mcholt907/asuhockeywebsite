@@ -1,25 +1,36 @@
 // services/roster-service.js
 const { scrapeCHNRoster } = require("../scrapers/roster");
+const { normalizePlayerName } = require("../lib/player-name");
+const { unwrapRecruitingSnapshot } = require("./recruiting-snapshot");
 const staticData = require("../../asu_hockey_data.json");
 
 const staticPlayers = Array.isArray(staticData)
   ? staticData
   : staticData.roster || staticData.players || [];
 
-// Lowercase, strip diacritics/punctuation — CHN and EP spell names slightly
-// differently ("Nordberg" vs "Nordberg (D)", accented characters).
-function normalizeName(name) {
-  return String(name)
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z ]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+// The daily refresh's EliteProspects snapshot of future classes. When it is
+// missing or unreadable, the static file's entries still apply.
+function loadRecruitingSnapshot() {
+  try {
+    return (
+      unwrapRecruitingSnapshot(
+        require("../../data/asu_recruiting_fallback.json"),
+      ) || {}
+    );
+  } catch (error) {
+    console.warn(`[roster] Recruiting snapshot unavailable: ${error.message}`);
+    return {};
+  }
 }
 
-// Static-data lookup by player name: curated roster entries first, recruiting
-// classes filling gaps (this season's freshmen live in recruiting entries).
+// Player lookup by name, from these sources in order (the first value found
+// wins):
+// 1. asu_hockey_data.json `roster`: curated entries.
+// 2. asu_hockey_data.json `recruiting`: players who arrived since, by class
+//    year. `npm run carry-over-recruiting-class` copies a class in from the
+//    snapshot at season rollover, before the snapshot drops it.
+// 3. data/asu_recruiting_fallback.json: future classes, which covers early
+//    enrollees and a class that arrives before FUTURE_SEASONS moves past it.
 // Name-keyed, not number-keyed — CHN lists placeholder jersey numbers early
 // in the season, so number matching hands out the wrong player's data.
 // Supplies:
@@ -29,7 +40,7 @@ function normalizeName(name) {
 const staticByName = {};
 function indexStaticPlayer(p) {
   if (!p || !p.name) return;
-  const key = normalizeName(p.name);
+  const key = normalizePlayerName(p.name);
   const existing = staticByName[key] || {};
   staticByName[key] = {
     player_link: existing.player_link || p.player_link || "",
@@ -37,8 +48,10 @@ function indexStaticPlayer(p) {
   };
 }
 staticPlayers.forEach(indexStaticPlayer);
-for (const seasonEntries of Object.values(staticData.recruiting || {})) {
-  if (Array.isArray(seasonEntries)) seasonEntries.forEach(indexStaticPlayer);
+for (const classes of [staticData.recruiting, loadRecruitingSnapshot()]) {
+  for (const seasonEntries of Object.values(classes || {})) {
+    if (Array.isArray(seasonEntries)) seasonEntries.forEach(indexStaticPlayer);
+  }
 }
 
 function determineNationality(hometown) {
@@ -117,7 +130,7 @@ async function getRoster() {
       const pos = p.Pos || "";
       const hometown = p.Hometown || "";
       const cleanName = name.replace(/\s*\([A-Z]+\)\s*/i, "").trim();
-      const staticEntry = staticByName[normalizeName(cleanName)] || {};
+      const staticEntry = staticByName[normalizePlayerName(cleanName)] || {};
 
       return {
         number: p["#"] || "",
