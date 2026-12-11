@@ -10,10 +10,10 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "25",
+      "gp": "24",
       "g": "15",
-      "a": "30",
-      "tp": "45",
+      "a": "29",
+      "tp": "44",
       "pim": "4"
     },
     {
@@ -26,10 +26,10 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "25",
+      "gp": "24",
       "g": "18",
-      "a": "26",
-      "tp": "44",
+      "a": "25",
+      "tp": "43",
       "pim": "18"
     },
     {
@@ -129,22 +129,6 @@
       "pim": "0"
     },
     {
-      "name": "Tyler Gratton",
-      "position": "RW/LW",
-      "playerUrl": "https://www.eliteprospects.com/player/273990/tyler-gratton",
-      "playerId": "273990",
-      "team": "Kalamazoo Wings",
-      "teamUrl": "https://www.eliteprospects.com/team/787/kalamazoo-wings",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
-      "isTotals": false,
-      "gp": "21",
-      "g": "8",
-      "a": "7",
-      "tp": "15",
-      "pim": "22"
-    },
-    {
       "name": "Wade Murphy",
       "position": "RW/LW",
       "playerUrl": "https://www.eliteprospects.com/player/48368/wade-murphy",
@@ -154,10 +138,10 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "19",
-      "g": "5",
+      "gp": "20",
+      "g": "6",
       "a": "10",
-      "tp": "15",
+      "tp": "16",
       "pim": "14"
     },
     {
@@ -170,10 +154,10 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "18",
-      "g": "5",
+      "gp": "19",
+      "g": "6",
       "a": "10",
-      "tp": "15",
+      "tp": "16",
       "pim": "14"
     },
     {
@@ -191,6 +175,22 @@
       "a": "0",
       "tp": "0",
       "pim": "0"
+    },
+    {
+      "name": "Tyler Gratton",
+      "position": "RW/LW",
+      "playerUrl": "https://www.eliteprospects.com/player/273990/tyler-gratton",
+      "playerId": "273990",
+      "team": "Kalamazoo Wings",
+      "teamUrl": "https://www.eliteprospects.com/team/787/kalamazoo-wings",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
+      "gp": "21",
+      "g": "8",
+      "a": "7",
+      "tp": "15",
+      "pim": "22"
     },
     {
       "name": "Ryder Betzold",
@@ -282,11 +282,11 @@
       "league": "NHL",
       "leagueUrl": "https://www.eliteprospects.com/league/nhl/stats",
       "isTotals": false,
-      "gp": "30",
+      "gp": "31",
       "g": "5",
       "a": "6",
       "tp": "11",
-      "pim": "10"
+      "pim": "12"
     },
     {
       "name": "Ryan Kirwan",
@@ -417,6 +417,22 @@
       "pim": "6"
     },
     {
+      "name": "Matthew Romer",
+      "position": "RW",
+      "playerUrl": "https://www.eliteprospects.com/player/201728/matthew-romer",
+      "playerId": "201728",
+      "team": "Stonehill College",
+      "teamUrl": "https://www.eliteprospects.com/team/4991/stonehill-college",
+      "league": "NCAA",
+      "leagueUrl": "https://www.eliteprospects.com/league/ncaa/stats",
+      "isTotals": false,
+      "gp": "14",
+      "g": "3",
+      "a": "5",
+      "tp": "8",
+      "pim": "6"
+    },
+    {
       "name": "Ryan O'Reilly",
       "position": "W/C",
       "playerUrl": "https://www.eliteprospects.com/player/276199/ryan-o-reilly",
@@ -463,22 +479,6 @@
       "a": "8",
       "tp": "8",
       "pim": "32"
-    },
-    {
-      "name": "Matthew Romer",
-      "position": "RW",
-      "playerUrl": "https://www.eliteprospects.com/player/201728/matthew-romer",
-      "playerId": "201728",
-      "team": "Stonehill College",
-      "teamUrl": "https://www.eliteprospects.com/team/4991/stonehill-college",
-      "league": "NCAA",
-      "leagueUrl": "https://www.eliteprospects.com/league/ncaa/stats",
-      "isTotals": false,
-      "gp": "13",
-      "g": "3",
-      "a": "4",
-      "tp": "7",
-      "pim": "4"
     },
     {
       "name": "Cullen Potter",
@@ -1111,20 +1111,6 @@
       "svPct": ".931"
     },
     {
-      "name": "Connor Hasley",
-      "position": "G",
-      "playerUrl": "https://www.eliteprospects.com/player/415041/connor-hasley",
-      "playerId": "415041",
-      "team": "Wichita Thunder",
-      "teamUrl": "https://www.eliteprospects.com/team/836/wichita-thunder",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
-      "isTotals": false,
-      "gp": "8",
-      "gaa": "2.78",
-      "svPct": ".908"
-    },
-    {
       "name": "Evan Debrouwer",
       "position": "G",
       "playerUrl": "https://www.eliteprospects.com/player/240037/evan-debrouwer",
@@ -1167,6 +1153,20 @@
       "svPct": ".908"
     },
     {
+      "name": "Connor Hasley",
+      "position": "G",
+      "playerUrl": "https://www.eliteprospects.com/player/415041/connor-hasley",
+      "playerId": "415041",
+      "team": "Wichita Thunder",
+      "teamUrl": "https://www.eliteprospects.com/team/836/wichita-thunder",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
+      "gp": "9",
+      "gaa": "2.93",
+      "svPct": ".907"
+    },
+    {
       "name": "Joey Daccord",
       "position": "G",
       "playerUrl": "https://www.eliteprospects.com/player/248377/joey-daccord",
@@ -1176,9 +1176,9 @@
       "league": "NHL",
       "leagueUrl": "https://www.eliteprospects.com/league/nhl/stats",
       "isTotals": false,
-      "gp": "17",
-      "gaa": "3.71",
-      "svPct": ".877"
+      "gp": "18",
+      "gaa": "3.89",
+      "svPct": ".874"
     },
     {
       "name": "Gibson Homer",
@@ -1209,5 +1209,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-12-10T13:01:02.720Z"
+  "lastUpdated": "2026-12-11T14:52:10.150Z"
 }
