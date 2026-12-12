@@ -1,37 +1,37 @@
 {
   "season": "2026-2027",
-  "lastUpdated": "2026-12-11T14:53:48.765Z",
+  "lastUpdated": "2026-12-12T17:38:17.131Z",
   "teams": [
     {
       "rank": "1",
-      "team": "Omaha",
-      "pts": "20",
-      "confRecord": "6-3-1",
-      "overallRecord": "10-5-2",
+      "team": "North Dakota",
+      "pts": "21",
+      "confRecord": "6-1-2",
+      "overallRecord": "11-5-2",
       "isASU": false
     },
     {
       "rank": "2",
-      "team": "North Dakota",
-      "pts": "19",
-      "confRecord": "6-1-1",
-      "overallRecord": "11-5-1",
+      "team": "Omaha",
+      "pts": "20",
+      "confRecord": "6-3-1",
+      "overallRecord": "11-5-2",
       "isASU": false
     },
     {
       "rank": "3",
       "team": "Minnesota Duluth",
-      "pts": "17",
-      "confRecord": "6-2-0",
-      "overallRecord": "12-4-2",
+      "pts": "18",
+      "confRecord": "6-2-1",
+      "overallRecord": "12-4-3",
       "isASU": false
     },
     {
       "rank": "4",
       "team": "Denver",
-      "pts": "16",
-      "confRecord": "5-2-1",
-      "overallRecord": "11-5-2",
+      "pts": "18",
+      "confRecord": "5-2-2",
+      "overallRecord": "11-5-3",
       "isASU": false
     },
     {
@@ -44,42 +44,42 @@
     },
     {
       "rank": "6",
-      "team": "Western Michigan",
-      "pts": "12",
-      "confRecord": "4-3-1",
-      "overallRecord": "10-4-1",
+      "team": "Colorado College",
+      "pts": "13",
+      "confRecord": "4-5-0",
+      "overallRecord": "11-7-1",
       "isASU": false
     },
     {
       "rank": "7",
-      "team": "Colorado College",
-      "pts": "10",
-      "confRecord": "3-5-0",
-      "overallRecord": "10-7-1",
+      "team": "Western Michigan",
+      "pts": "12",
+      "confRecord": "4-4-1",
+      "overallRecord": "10-5-1",
       "isASU": false
     },
     {
       "rank": "8",
-      "team": "St. Thomas",
-      "pts": "7",
-      "confRecord": "2-5-1",
-      "overallRecord": "7-8-1",
-      "isASU": false
+      "team": "Arizona State",
+      "pts": "8",
+      "confRecord": "2-7-0",
+      "overallRecord": "8-9-0",
+      "isASU": true
     },
     {
       "rank": "9",
-      "team": "Arizona State",
-      "pts": "5",
-      "confRecord": "1-7-0",
-      "overallRecord": "7-9-0",
-      "isASU": true
+      "team": "St. Thomas",
+      "pts": "7",
+      "confRecord": "2-6-1",
+      "overallRecord": "7-9-1",
+      "isASU": false
     },
     {
       "rank": "10",
       "team": "St. Cloud State",
-      "pts": "4",
-      "confRecord": "1-6-1",
-      "overallRecord": "4-10-1",
+      "pts": "5",
+      "confRecord": "1-6-2",
+      "overallRecord": "4-10-2",
       "isASU": false
     }
   ]
