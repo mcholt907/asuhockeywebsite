@@ -2,13 +2,39 @@ import React from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import Analytics from "../Analytics";
+import { useSchedule } from "../../hooks/queries/useSchedule";
+import { useStats } from "../../hooks/queries/useStats";
+import { useDataStatus } from "../../hooks/queries/useDataStatus";
+import { SEASON_SHORT } from "../../config/season";
+jest.mock("../../hooks/queries/useSchedule");
+jest.mock("../../hooks/queries/useStats");
+jest.mock("../../hooks/queries/useDataStatus");
+jest.mock("react-router-dom");
+jest.mock("../../config/season", () => ({
+  SEASON_FULL: "2026-2027",
+  SEASON_SHORT: "2026-27",
+}));
 
-const show = () =>
+beforeEach(() => {
+  useSchedule.mockReturnValue({ data: { data: [] } });
+  useStats.mockReturnValue({});
+  useDataStatus.mockReturnValue({});
+});
+
+const showCurrent = () =>
   render(
     <HelmetProvider>
       <Analytics />
     </HelmetProvider>,
   );
+
+const change = (label, value) =>
+  fireEvent.change(screen.getByLabelText(label), { target: { value } });
+const click = (name) => fireEvent.click(screen.getByRole("button", { name }));
+const show = () => {
+  showCurrent();
+  change("Season", "archive");
+};
 
 test("labels the historical snapshot and changes team situation without changing the season", () => {
   show();
@@ -21,7 +47,7 @@ test("labels the historical snapshot and changes team situation without changing
     target: { value: "all" },
   });
   expect(screen.getByTestId("corsi-value")).toHaveTextContent("46.2%");
-  expect(screen.getByText("2025–26 season")).toBeInTheDocument();
+  expect(screen.getByText(/2025–26 season totals/)).toBeInTheDocument();
 });
 
 test("filters games and updates the selected game when it is removed by the filter", () => {
@@ -75,4 +101,181 @@ test("explains provider limitations and links the source methodology", () => {
   );
   expect(screen.getByText(/six shooting zones/i)).toBeInTheDocument();
   expect(screen.getByText(/redistribution/i)).toBeInTheDocument();
+});
+
+const finals = [
+  {
+    date: "2026-12-11",
+    opponent: "#10 Western Michigan",
+    status: "Home",
+    result: "W 4-1",
+  },
+  {
+    date: "2026-12-12",
+    opponent: "#10 Western Michigan",
+    status: "Home",
+    result: "T 1-1",
+  },
+  {
+    date: "2026-10-02",
+    opponent: "Lindenwood",
+    status: "Away",
+    result: "W 5-0",
+  },
+];
+
+test("defaults to the latest final and updates box coverage, period and window", () => {
+  useSchedule.mockReturnValue({ data: { data: finals } });
+  showCurrent();
+  const result = screen.getByLabelText("Selected game");
+  expect(result).toHaveTextContent("Tie · Final (OT)");
+  expect(result).toHaveTextContent("22 – 54");
+  expect(screen.getByText(/28.9% of the game’s shots/)).toBeInTheDocument();
+  change("Show stats for", "game");
+  expect(screen.getByText(/40 of 74/)).toBeInTheDocument();
+  click("OT");
+  expect(screen.getByText("10.0%")).toBeInTheDocument();
+  click("Previous game");
+  expect(result).toHaveTextContent("4 – 1");
+  expect(screen.queryByRole("button", { name: "OT" })).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "All" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  change("Venue", "Away");
+  expect(result).toHaveTextContent("Lindenwood");
+  expect(screen.getByText(/1 of 1 filtered/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Lines" })).toHaveAttribute(
+    "href",
+    expect.stringContaining("lindenwood.webp"),
+  );
+  change("Break down by", "standard");
+  expect(
+    within(screen.getByRole("table", { name: "Full-season splits" }))
+      .getByText("Overall")
+      .closest("tr"),
+  ).toHaveTextContent("2–0–1");
+});
+
+test("warns on stale scores and missing results, without warnings in the archive", () => {
+  useSchedule.mockReturnValue({
+    data: { data: [...finals, { ...finals[0], result: "W" }] },
+  });
+  useDataStatus.mockReturnValue({
+    data: {
+      datasets: [
+        {
+          name: "schedule",
+          status: "stale",
+          timestamp: "2026-01-01T00:00:00Z",
+        },
+      ],
+    },
+  });
+  showCurrent();
+  expect(screen.getByText(/out of date/)).toBeInTheDocument();
+  expect(screen.getByText(/1 result was excluded/)).toBeInTheDocument();
+  change("Season", "archive");
+  expect(screen.queryByText(/out of date/)).not.toBeInTheDocument();
+  click("Games");
+  change("Season", "current");
+  expect(screen.getByText("Scoring trends")).toBeInTheDocument();
+});
+
+test("allows retry and archive access when the schedule fails", () => {
+  const refetch = jest.fn();
+  useSchedule.mockReturnValue({ isError: true, refetch });
+  showCurrent();
+  click("Try again");
+  expect(refetch).toHaveBeenCalledTimes(1);
+  change("Season", "archive");
+  expect(screen.getByTestId("corsi-value")).toHaveTextContent("46.7%");
+});
+
+test("compares distinct skaters, sorts unavailable values last and filters games played", () => {
+  useStats.mockReturnValue({
+    data: {
+      season: SEASON_SHORT,
+      skaters: [
+        {
+          "Name, Yr": "Alex One, F, Fr",
+          GP: "5",
+          G: "2",
+          A: "3",
+          "Pts.": "5",
+          Shots: "8",
+        },
+        {
+          "Name, Yr": "Ben Two, D, Jr",
+          GP: "10",
+          G: "1",
+          A: "3",
+          "Pts.": "4",
+          Shots: "10",
+        },
+        {
+          "Name, Yr": "Cam Three, F, Sr",
+          GP: "1",
+          G: "0",
+          A: "0",
+          "Pts.": "0",
+          Shots: "0",
+        },
+      ],
+    },
+  });
+  showCurrent();
+  click("Skaters");
+  change("Second skater", "Cam Three");
+  expect(
+    screen.getByRole("table", { name: /Alex One and Cam Three/ }),
+  ).toHaveTextContent("25.0%");
+  expect(
+    within(screen.getByLabelText("First skater")).getByText("Cam Three"),
+  ).toBeDisabled();
+  click("Sort by shooting percentage");
+  click("Sort by shooting percentage");
+  const table = screen.getByRole("table", { name: "Player analytics" });
+  expect(within(table).getAllByRole("row").at(-1)).toHaveTextContent(
+    "Cam Three",
+  );
+  change("Minimum games", "10");
+  expect(within(table).getAllByRole("row")).toHaveLength(2);
+  expect(within(table).getByText("Ben Two")).toBeInTheDocument();
+});
+
+test("compares goalie workload and keeps the season save rate when toggling", () => {
+  useStats.mockReturnValue({
+    data: {
+      season: SEASON_SHORT,
+      goalies: [
+        { "Name, Yr": "Sam Goalie, So", MIN: "120", SV: "54", GA: "6" },
+        { "Name, Yr": "No Minutes, Fr", MIN: "0", SV: "0", GA: "0" },
+      ],
+    },
+  });
+  showCurrent();
+  click("Goalies");
+  expect(screen.getByText("30.0 shots")).toBeInTheDocument();
+  expect(screen.queryByText("No Minutes")).not.toBeInTheDocument();
+  change("Compare", "totals");
+  expect(screen.getByText("60 shots")).toBeInTheDocument();
+  expect(screen.getByText(".900")).toBeInTheDocument();
+  change("Season", "archive");
+  expect(screen.getByTestId("corsi-value")).toBeInTheDocument();
+});
+
+test("keeps offseason fallback stats separate from this year's comparisons", () => {
+  useStats.mockReturnValue({
+    data: {
+      season: SEASON_SHORT,
+      isPriorSeason: true,
+      skaters: [{ "Name, Yr": "Old, F, Sr", GP: "4" }],
+    },
+  });
+  showCurrent();
+  expect(screen.getByText(/after the first final/)).toBeInTheDocument();
+  click("Skaters");
+  expect(screen.getByText(/No verified/)).toBeInTheDocument();
+  expect(screen.queryByText("Old")).not.toBeInTheDocument();
 });

@@ -154,7 +154,7 @@ function Stats() {
       <div className="stat-lab-header">
         <h1>ASU Hockey Player Stats</h1>
         <p className="subtitle">Player Statistics & Team Leaders</p>
-        <Link to="/analytics">Explore the advanced analytics prototype</Link>
+        <Link to="/analytics">Compare skaters and explore scoring trends</Link>
       </div>
 
       {isPriorSeason && seasonLabel && (
