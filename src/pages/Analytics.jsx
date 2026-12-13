@@ -1,32 +1,14 @@
 import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { snapshot, sources, players, games } from "../data/analyticsSnapshot";
-import { share, perGame, finishing, filterGames } from "../utils/analytics";
+import { Link } from "react-router-dom";
+import { SEASON_SHORT } from "../config/season";
+import { snapshot, sources, games } from "../data/analyticsSnapshot";
+import { share, filterGames } from "../utils/analytics";
+import SeasonTrends from "./analytics/SeasonTrends";
+import Goalies from "./analytics/Goalies";
+import { CurrentPlayers, ArchivePlayers } from "./analytics/PlayerAnalytics";
+import { number, signed, pct, Metric, SourceLink } from "./analytics/shared";
 import "./Analytics.css";
-
-const number = (value, digits = 1) =>
-  value == null ? "—" : value.toFixed(digits);
-const signed = (value) =>
-  value == null ? "—" : `${value > 0 ? "+" : ""}${number(value)}`;
-const pct = (value) => (value == null ? "—" : `${number(value)}%`);
-
-function SourceLink({ href, children }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children} <span aria-hidden="true">↗</span>
-    </a>
-  );
-}
-
-function Metric({ label, value, note, testId }) {
-  return (
-    <div className="analytics-metric">
-      <span>{label}</span>
-      <strong data-testid={testId}>{value}</strong>
-      <p>{note}</p>
-    </div>
-  );
-}
 
 function ShareBar({ label, value, detail }) {
   return (
@@ -317,183 +299,6 @@ function GameView() {
   );
 }
 
-const sortValue = (player, key) =>
-  key === "attemptsPerGame"
-    ? perGame(player.attempts, player.gp)
-    : key === "finish"
-      ? finishing(player.goals, player.xg)
-      : player[key];
-const playerColumns = [
-  ["gp", "GP", "games played"],
-  ["attempts", "Attempts", "attempts"],
-  ["attemptsPerGame", "Att/GP", "attempts per game"],
-  ["goals", "Goals", "goals"],
-  ["xg", "xG", "expected goals"],
-  ["finish", "G − xG", "goals minus expected"],
-];
-
-function PlayerView() {
-  const [position, setPosition] = useState("All");
-  const [search, setSearch] = useState("");
-  const [sort, setSort] = useState({
-    key: "attemptsPerGame",
-    descending: true,
-  });
-  const filtered = players
-    .filter(
-      (p) =>
-        (position === "All" || p.position === position) &&
-        p.name.toLowerCase().includes(search.toLowerCase().trim()),
-    )
-    .sort(
-      (a, b) =>
-        (sortValue(a, sort.key) - sortValue(b, sort.key)) *
-          (sort.descending ? -1 : 1) || a.name.localeCompare(b.name),
-    );
-  const setColumn = (key) =>
-    setSort({ key, descending: sort.key === key ? !sort.descending : true });
-  return (
-    <>
-      <div className="analytics-section-heading">
-        <div>
-          <h2>Who is creating offense?</h2>
-          <p>Eight selected skaters • season totals • all situations</p>
-        </div>
-      </div>
-      <div className="analytics-player-controls">
-        <label className="analytics-field">
-          Search players
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Find a player…"
-          />
-        </label>
-        <label className="analytics-field">
-          Position
-          <select
-            value={position}
-            onChange={(e) => setPosition(e.target.value)}
-          >
-            <option value="All">All skaters</option>
-            <option value="F">Forwards</option>
-            <option value="D">Defensemen</option>
-          </select>
-        </label>
-        <span>
-          {filtered.length} of {players.length} selected skaters
-        </span>
-      </div>
-      <section className="analytics-panel analytics-player-panel">
-        <div
-          className="analytics-table-scroll"
-          tabIndex="0"
-          role="region"
-          aria-label="Scrollable player statistics"
-        >
-          <table className="analytics-table" aria-label="Player analytics">
-            <thead>
-              <tr>
-                <th scope="col">Player</th>
-                {playerColumns.map(([key, title, label]) => (
-                  <th
-                    key={key}
-                    scope="col"
-                    aria-sort={
-                      sort.key === key
-                        ? sort.descending
-                          ? "descending"
-                          : "ascending"
-                        : "none"
-                    }
-                  >
-                    <button
-                      onClick={() => setColumn(key)}
-                      aria-label={`Sort by ${label}`}
-                    >
-                      {title}
-                      <span aria-hidden="true">
-                        {sort.key === key
-                          ? sort.descending
-                            ? " ↓"
-                            : " ↑"
-                          : " ↕"}
-                      </span>
-                    </button>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((p) => (
-                <tr key={p.name}>
-                  <th scope="row">
-                    {p.name}
-                    <span>{p.position === "F" ? "Forward" : "Defense"}</span>
-                  </th>
-                  <td>{p.gp}</td>
-                  <td>{p.attempts}</td>
-                  <td>{number(perGame(p.attempts, p.gp), 2)}</td>
-                  <td>{p.goals}</td>
-                  <td>{number(p.xg)}</td>
-                  <td
-                    className={
-                      finishing(p.goals, p.xg) >= 0 ? "analytics-positive" : ""
-                    }
-                  >
-                    {signed(finishing(p.goals, p.xg))}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {filtered.length === 0 && (
-          <p className="analytics-empty" role="status">
-            No players match these filters.
-          </p>
-        )}
-      </section>
-      <div className="analytics-player-explain">
-        <section className="analytics-panel">
-          <h3>Volume and finishing</h3>
-          <p>
-            Attempts per game shows how often a player shoots, including misses
-            and blocks. G − xG compares goals with the provider’s expected goals
-            estimate.
-          </p>
-          <p>
-            A positive number means more goals than expected. It can reflect
-            finishing skill or variation; it is not proof of sustainable
-            performance.
-          </p>
-        </section>
-        <section className="analytics-panel">
-          <h3>Individual attempts ≠ on-ice Corsi</h3>
-          <p>
-            These attempts belong to the shooter. They do not include all events
-            while that player is on the ice. Ice time, role and linemates affect
-            the comparison.
-          </p>
-          <p>
-            Eight skaters are a research sample, not a complete roster or a team
-            leaderboard. Player on-ice shares and per-60 rates need additional
-            validated data.
-          </p>
-        </section>
-      </div>
-      <p className="analytics-source-line">
-        Sources:{" "}
-        <SourceLink href={sources.players}>CHN player totals</SourceLink> ·{" "}
-        <SourceLink href={sources.advanced}>
-          CHN individual attempts & xG
-        </SourceLink>
-      </p>
-    </>
-  );
-}
-
 function MethodsView() {
   return (
     <>
@@ -505,8 +310,8 @@ function MethodsView() {
       </div>
       <div className="analytics-methods-grid">
         <section className="analytics-panel">
-          <span className="analytics-status">Included in this prototype</span>
-          <h3>A dated research snapshot</h3>
+          <span className="analytics-status">Historical coverage</span>
+          <h3>2025–26 season snapshot</h3>
           <p>
             2025–26 season totals for ASU, eight selected skaters and the final
             eight games. Manually verified {snapshot.verified}; no automatic
@@ -587,8 +392,8 @@ function MethodsView() {
             ice-time data.
           </p>
           <p>
-            These are valuable follow-ups. This prototype leaves them
-            unavailable until the inputs and definitions can be verified.
+            These are valuable follow-ups. The archive leaves them unavailable
+            until the inputs and definitions can be verified.
           </p>
         </section>
       </div>
@@ -640,22 +445,160 @@ function MethodsView() {
   );
 }
 
-const views = [
-  ["team", "Team"],
-  ["games", "Games"],
-  ["players", "Players"],
-  ["methods", "Sources & methods"],
-];
+function CurrentMethods() {
+  return (
+    <>
+      <div className="analytics-section-heading">
+        <div>
+          <h2>Sources & methods</h2>
+          <p>
+            The schedule and player totals update separately. We check detailed
+            box scores by hand.
+          </p>
+        </div>
+      </div>
+      <div className="analytics-methods-grid">
+        <section className="analytics-panel">
+          <h3>Scoring trends</h3>
+          <p>
+            We use final scores from the{" "}
+            <Link to="/schedule">ASU Athletics schedule</Link>. We exclude
+            exhibitions, games without scores and results that don’t match the
+            reported winner. A tied score counts as a tie.
+          </p>
+          <p>
+            Venue filters apply first. For example, select Home and Last 5 to
+            see the five most recent home games. The splits table always uses
+            the full season.
+          </p>
+          <p>
+            Goal differential is ASU goals minus goals allowed. Goal share is
+            ASU’s percentage of all goals scored by both teams. The chart shows
+            the margin of each game.
+          </p>
+        </section>
+        <section className="analytics-panel">
+          <h3>Shots and attempts</h3>
+          <p>
+            We match each{" "}
+            <SourceLink href={sources.official}>ASU Athletics</SourceLink> box
+            score to the date, opponent and final score. Open the list under the
+            period chart for the original reports. Coverage depends on which
+            tables each report includes.
+          </p>
+          <p>
+            Corsi counts all attempts, including shots on goal, misses and
+            blocks. Fenwick removes blocked attempts. Percentages show ASU’s
+            share of both teams’ combined events, across all strengths. The
+            center line marks an even split.
+          </p>
+          <p>
+            The period buttons change only the share chart. Overtime includes
+            only games that went past regulation. Shootout attempts are
+            excluded.
+          </p>
+        </section>
+        <section className="analytics-panel">
+          <h3>Special teams and faceoffs</h3>
+          <p>
+            Power play measures goals per opportunity. Penalty kill measures the
+            percentage of opposing opportunities that ended without a goal.
+            Faceoff percentage is ASU wins divided by total draws.
+          </p>
+          <p>
+            Each figure uses combined counts across games with the relevant
+            data. A game missing a stat contributes nothing to either side of
+            that calculation.
+          </p>
+        </section>
+        <section className="analytics-panel">
+          <h3>Skater rates</h3>
+          <p>
+            Our <Link to="/stats">player stats</Link> come from College Hockey
+            News. The skater comparison includes forwards and defensemen from
+            the selected season.
+          </p>
+          <p>
+            We divide each total by that skater’s games played. Shots include
+            only shots on goal. Shooting percentage is goals divided by shots,
+            expressed as a percentage.
+          </p>
+          <p>
+            Small samples can make rates misleading. Use the minimum games
+            filter to compare players with more appearances. A dash marks
+            missing data or a zero denominator.
+          </p>
+        </section>
+        <section className="analytics-panel">
+          <h3>Goalies</h3>
+          <p>
+            Shots faced are saves plus goals charged to that goalie. Save
+            percentage is the fraction of those shots stopped. Empty-net goals
+            are excluded.
+          </p>
+          <p>
+            For approximate rates per 60 minutes, we multiply totals by 60 and
+            divide by the goalie’s reported whole minutes. We need minutes,
+            saves and goals allowed to include a goalie.
+          </p>
+        </section>
+        <section className="analytics-panel">
+          <h3>Further reading</h3>
+          <ul className="analytics-source-list">
+            <li>
+              <SourceLink href="https://collegehockeydata.com/explorers/team-stats/">
+                College Hockey Data on team comparisons and coverage
+              </SourceLink>
+            </li>
+            <li>
+              <SourceLink href="https://evolving-hockey.com/glossary/general-terms/">
+                Evolving-Hockey on rates and shot shares
+              </SourceLink>
+            </li>
+            <li>
+              <SourceLink href={sources.methodology}>
+                College Hockey News glossary
+              </SourceLink>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <div className="analytics-callout">
+        <strong>Looking for expected goals?</strong>
+        <p>
+          Select the {snapshot.season} archive to explore game xG, individual
+          attempts and even-strength splits from that season.
+        </p>
+      </div>
+    </>
+  );
+}
+
+const currentViews = {
+  team: ["Team & games", SeasonTrends],
+  players: ["Skaters", CurrentPlayers],
+  goalies: ["Goalies", Goalies],
+  methods: ["Sources", CurrentMethods],
+};
+const archiveViews = {
+  team: ["Team", TeamView],
+  games: ["Games", GameView],
+  players: ["Players", ArchivePlayers],
+  methods: ["Sources & methods", MethodsView],
+};
 
 export default function Analytics() {
   const [view, setView] = useState("team");
+  const [archive, setArchive] = useState(false);
+  const views = archive ? archiveViews : currentViews;
+  const [, View] = views[view];
   return (
     <div className="analytics-page">
       <Helmet>
-        <title>ASU Hockey Advanced Analytics Prototype | Forks Up Pucks</title>
+        <title>ASU Hockey Advanced Analytics | Forks Up Pucks</title>
         <meta
           name="description"
-          content="Explore ASU hockey shot share, game expected goals and player shot creation in a sourced 2025–26 analytics prototype."
+          content="Explore ASU hockey scoring trends, compare skaters and review historical shot share and expected goals."
         />
         <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href="https://forksuppucks.com/analytics/" />
@@ -667,31 +610,46 @@ export default function Analytics() {
           <i />
         </div>
         <div className="analytics-hero-copy">
-          <span className="analytics-prototype">Research prototype</span>
           <h1>Advanced Analytics</h1>
-          <p>Beyond the score. Inside Sun Devil hockey.</p>
+          <p>
+            {archive
+              ? "Shot share, expected goals and individual attempts"
+              : "Sun Devil scoring trends and player comparisons"}
+          </p>
         </div>
-        <div className="analytics-season">
-          <strong>{snapshot.season} season</strong>
-          <span>{snapshot.gamesPlayed} games • completed season</span>
-        </div>
+        <label className="analytics-season">
+          Season
+          <select
+            value={archive ? "archive" : "current"}
+            onChange={(e) => {
+              setArchive(e.target.value === "archive");
+              if (view === "games" || view === "goalies") setView("team");
+            }}
+          >
+            <option value="current">
+              {SEASON_SHORT.replace("-", "–")} season
+            </option>
+            <option value="archive">{snapshot.season} archive</option>
+          </select>
+        </label>
       </section>
-      <div className="analytics-snapshot-note">
-        <span aria-hidden="true">◷</span>
-        <p>
-          <strong>Historical snapshot.</strong> Verified {snapshot.verified}.
-          Team season totals, 8 selected skaters and 8 games.{" "}
-          <button onClick={() => setView("methods")}>
-            See sources & coverage
-          </button>
-        </p>
-      </div>
+      {archive && (
+        <div className="analytics-snapshot-note">
+          <p>
+            <strong>Historical snapshot.</strong> Verified {snapshot.verified}.{" "}
+            {snapshot.season} season totals, 8 selected skaters and 8 games.{" "}
+            <button onClick={() => setView("methods")}>
+              See sources & coverage
+            </button>
+          </p>
+        </div>
+      )}
       <div
         className="analytics-view-nav"
         role="group"
         aria-label="Analytics views"
       >
-        {views.map(([id, label]) => (
+        {Object.entries(views).map(([id, [label]]) => (
           <button
             key={id}
             aria-pressed={view === id}
@@ -701,20 +659,10 @@ export default function Analytics() {
           </button>
         ))}
       </div>
-      <div className="analytics-view" key={view}>
-        {view === "team" ? (
-          <TeamView />
-        ) : view === "games" ? (
-          <GameView />
-        ) : view === "players" ? (
-          <PlayerView />
-        ) : (
-          <MethodsView />
-        )}
-      </div>
-      <div className="analytics-endnote">
-        <span>Forks Up Pucks / Analytics Lab</span>
-        <span>A clearer view of the game.</span>
+      <div
+        className={`analytics-view ${archive ? "analytics-archive" : "analytics-current"}`}
+      >
+        <View />
       </div>
     </div>
   );
