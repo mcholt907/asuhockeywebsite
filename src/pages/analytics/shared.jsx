@@ -6,6 +6,10 @@ export const number = (value, digits = 1) =>
 export const signed = (value, digits = 1) =>
   value == null ? "—" : `${value > 0 ? "+" : ""}${number(value, digits)}`;
 export const pct = (value) => (value == null ? "—" : `${number(value)}%`);
+export const iceTime = (seconds) =>
+  seconds == null
+    ? "—"
+    : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 export function SourceLink({ href, children }) {
   return (

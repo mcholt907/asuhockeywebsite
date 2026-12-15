@@ -8,20 +8,35 @@ import {
   SourceLink,
   SourceNote,
   QueryMessage,
+  iceTime,
   number,
   signed,
   pct,
 } from "./shared";
 
 const rate = (value) => number(value, 2);
-const currentColumns = [
+const usageColumns = [
+  ["averageSeconds", "TOI/G", "ice time per game", iceTime],
+  ["estimatedSeconds", "Est. TOI", "estimated ice time", iceTime],
   ["gp", "GP", "games played"],
+];
+const currentColumns = [
+  ...usageColumns,
   ["goals", "G", "goals"],
   ["assists", "A", "assists"],
   ["points", "Pts", "points"],
   ["pointsPerGame", "Pts/GP", "points per game", rate],
   ["shots", "Shots", "shots on goal"],
   ["shotsPerGame", "SOG/GP", "shots per game", rate],
+  ["shooting", "Sh%", "shooting percentage", pct],
+];
+const rateColumns = [
+  ["pointsPer60", "Pts/60", "points per 60 minutes", rate],
+  ...usageColumns,
+  ["goalsPer60", "G/60", "goals per 60 minutes", rate],
+  ["assistsPer60", "A/60", "assists per 60 minutes", rate],
+  ["shotsPer60", "SOG/60", "shots per 60 minutes", rate],
+  ["pimPer60", "PIM/60", "penalty minutes per 60 minutes", rate],
   ["shooting", "Sh%", "shooting percentage", pct],
 ];
 const archiveColumns = [
@@ -40,16 +55,18 @@ const archivedPlayers = sample.map((p) => ({
 
 function PlayerTable({ players, columns, defaultSort, archive = false }) {
   const [minimum, setMinimum] = useState(0);
+  const [minutes, setMinutes] = useState(0);
   const [position, setPosition] = useState("All");
   const [search, setSearch] = useState("");
-  const [sort, setSort] = useState({
-    key: defaultSort,
-    descending: true,
-  });
+  const [selectedSort, setSort] = useState(null);
+  const sort = columns.some(([key]) => key === selectedSort?.key)
+    ? selectedSort
+    : { key: defaultSort, descending: true };
   const filtered = players
     .filter(
       (p) =>
         (!minimum || p.gp >= minimum) &&
+        (!minutes || p.estimatedSeconds >= minutes * 60) &&
         (position === "All" || p.position === position) &&
         p.name.toLowerCase().includes(search.toLowerCase().trim()),
     )
@@ -87,18 +104,34 @@ function PlayerTable({ players, columns, defaultSort, archive = false }) {
           </select>
         </label>
         {!archive && (
-          <label className="analytics-field">
-            Minimum games
-            <select
-              value={minimum}
-              onChange={(e) => setMinimum(Number(e.target.value))}
-            >
-              <option value="0">Any</option>
-              <option value="5">5+</option>
-              <option value="10">10+</option>
-              <option value="15">15+</option>
-            </select>
-          </label>
+          <>
+            <label className="analytics-field">
+              Minimum games
+              <select
+                value={minimum}
+                onChange={(e) => setMinimum(Number(e.target.value))}
+              >
+                <option value="0">Any</option>
+                <option value="5">5+</option>
+                <option value="10">10+</option>
+                <option value="15">15+</option>
+              </select>
+            </label>
+            <label className="analytics-field">
+              Minimum ice time
+              <select
+                value={minutes}
+                onChange={(e) => setMinutes(Number(e.target.value))}
+              >
+                <option value="0">Any</option>
+                {[60, 120, 180, 240, 300].map((n) => (
+                  <option key={n} value={n}>
+                    {n}+ min
+                  </option>
+                ))}
+              </select>
+            </label>
+          </>
         )}
         <span aria-live="polite">
           {filtered.length} of {players.length}{" "}
@@ -179,15 +212,28 @@ function PlayerTable({ players, columns, defaultSort, archive = false }) {
   );
 }
 
-const comparisons = [
+const gameComparisons = [
   ["pointsPerGame", "Points / game", rate],
   ["goalsPerGame", "Goals / game", rate],
   ["assistsPerGame", "Assists / game", rate],
   ["shotsPerGame", "Shots / game", rate],
-  ["shooting", "Shooting %", pct],
 ];
 
-function PlayerComparison({ skaters }) {
+const iceComparisons = [
+  ["pointsPer60", "Points / 60", rate],
+  ["goalsPer60", "Goals / 60", rate],
+  ["assistsPer60", "Assists / 60", rate],
+  ["shotsPer60", "Shots / 60", rate],
+  ["pimPer60", "PIM / 60", rate],
+];
+
+function PlayerComparison({ skaters, per60 }) {
+  const comparisons = [
+    ["averageSeconds", "TOI / game", iceTime],
+    ["estimatedSeconds", "Est. TOI", iceTime],
+    ...(per60 ? iceComparisons : gameComparisons),
+    ["shooting", "Shooting %", pct],
+  ];
   const [first, setFirst] = useState(skaters[0].name);
   const [second, setSecond] = useState(skaters[1].name);
   const left = skaters.find((p) => p.name === first) || skaters[0];
@@ -226,7 +272,7 @@ function PlayerComparison({ skaters }) {
         <thead>
           <tr>
             <th scope="col">{left.name}</th>
-            <th scope="col">Rate</th>
+            <th scope="col">Stat</th>
             <th scope="col">{right.name}</th>
           </tr>
         </thead>
@@ -261,8 +307,9 @@ function PlayerComparison({ skaters }) {
         </tbody>
       </table>
       <p className="analytics-footnote">
-        Each row scales to the higher rate. Shooting percentage is goals divided
-        by shots on goal. A dash means the rate is unavailable.
+        Bars scale to the higher value in each row. Shots are on goal.
+        {per60 && " PIM means penalty minutes."} A dash marks unavailable
+        values.
       </p>
     </section>
   );
@@ -271,6 +318,7 @@ function PlayerComparison({ skaters }) {
 export function CurrentPlayers() {
   const query = useStats();
   const skaters = currentSkaters(query.data, SEASON_SHORT);
+  const [per60, setPer60] = useState(false);
 
   if (!skaters.length)
     return (
@@ -282,30 +330,50 @@ export function CurrentPlayers() {
 
   return (
     <>
+      <div className="analytics-section-heading">
+        <div>
+          <h2>{skaters.length >= 2 ? "Compare skaters" : "Skater rates"}</h2>
+          <p>
+            {per60
+              ? "Compare production over 60 minutes on the ice. Short appearances can inflate rates."
+              : "Compare production per appearance or switch to per 60 minutes to account for playing time."}
+          </p>
+        </div>
+        <div
+          role="group"
+          aria-label="Skater rates"
+          className="analytics-periods analytics-options"
+        >
+          <button aria-pressed={!per60} onClick={() => setPer60(false)}>
+            Per game
+          </button>
+          <button aria-pressed={per60} onClick={() => setPer60(true)}>
+            Per 60 min
+          </button>
+        </div>
+      </div>
       {skaters.length >= 2 && (
-        <>
-          <div className="analytics-section-heading">
-            <div>
-              <h2>Compare skaters</h2>
-              <p>
-                Season rates use each skater’s games played. Ice time and
-                special teams can affect the comparison.
-              </p>
-            </div>
-          </div>
-          <PlayerComparison skaters={skaters} />
-        </>
+        <PlayerComparison skaters={skaters} per60={per60} />
       )}
+      <p className="analytics-footnote">
+        Time on ice (TOI) uses minutes and seconds across all situations. We
+        estimate season TOI from the reported average × games played. Per-60
+        rates require positive ice time.
+      </p>
       <SourceNote dataset="stats" failedRefresh={query.isError}>
         College Hockey News via <Link to="/stats">ASU player stats</Link>
       </SourceNote>
       <div className="analytics-section-heading analytics-leaderboard">
-        <h2>Skater scoring and shooting</h2>
+        <h2>
+          {per60
+            ? "Skater production per 60 minutes"
+            : "Skater scoring and shooting"}
+        </h2>
       </div>
       <PlayerTable
         players={skaters}
-        columns={currentColumns}
-        defaultSort="points"
+        columns={per60 ? rateColumns : currentColumns}
+        defaultSort={per60 ? "pointsPer60" : "points"}
       />
     </>
   );

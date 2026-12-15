@@ -87,6 +87,15 @@ const count = (value) =>
     ? Number(value)
     : null;
 
+function iceSeconds(value) {
+  const match = /^(\d{1,2}):([0-5]\d)$/.exec(String(value ?? "").trim());
+  return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+}
+
+function per60(total, seconds) {
+  return validCount(total) && seconds > 0 ? (3600 * total) / seconds : null;
+}
+
 export function currentSkaters(stats, season) {
   // During the offseason /stats can intentionally serve the prior year's totals.
   if (
@@ -97,7 +106,7 @@ export function currentSkaters(stats, season) {
     return [];
   const skaters = [];
   for (const row of stats.skaters) {
-    const [name, position] = String(row?.["Name, Yr"] ?? "")
+    const [name, position, year] = String(row?.["Name, Yr"] ?? "")
       .split(",")
       .map((s) => s.trim());
     if (!name || !["F", "D"].includes(position)) continue;
@@ -106,14 +115,27 @@ export function currentSkaters(stats, season) {
     const assists = count(row.A);
     const points = count(row["Pts."] ?? row.Pts);
     const shots = count(row.Shots);
+    const penaltyMinutes = count(row.PIM);
+    const averageSeconds = iceSeconds(row["TOI/G"]);
+    // CHN supplies a rounded average, not a log of individual shifts.
+    const estimatedSeconds =
+      gp > 0 && averageSeconds != null ? gp * averageSeconds : null;
     skaters.push({
       name,
       position,
+      year,
       gp,
       goals,
       assists,
       points,
       shots,
+      averageSeconds,
+      estimatedSeconds,
+      pointsPer60: per60(points, estimatedSeconds),
+      goalsPer60: per60(goals, estimatedSeconds),
+      assistsPer60: per60(assists, estimatedSeconds),
+      shotsPer60: per60(shots, estimatedSeconds),
+      pimPer60: per60(penaltyMinutes, estimatedSeconds),
       pointsPerGame: perGame(points, gp),
       goalsPerGame: perGame(goals, gp),
       assistsPerGame: perGame(assists, gp),
@@ -125,6 +147,52 @@ export function currentSkaters(stats, season) {
     });
   }
   return skaters;
+}
+
+const classes = [
+  ["Fr", "Freshmen"],
+  ["So", "Sophomores"],
+  ["Jr", "Juniors"],
+  ["Sr", "Seniors"],
+  ["Gr", "Graduates"],
+];
+
+export function classBreakdown(skaters, metric) {
+  const groups = new Map(
+    [...classes, ["other", "Other / unknown"]].map(([key, label]) => [
+      key,
+      { label, players: [], value: null, seconds: null },
+    ]),
+  );
+  let total = 0;
+  let totalSeconds = 0;
+  let reported = 0;
+  let timed = 0;
+  for (const player of skaters) {
+    const group = groups.get(player.year) ?? groups.get("other");
+    group.players.push(player);
+    if (player[metric] != null) {
+      group.value = (group.value ?? 0) + player[metric];
+      total += player[metric];
+      reported++;
+    }
+    if (player.estimatedSeconds != null) {
+      group.seconds = (group.seconds ?? 0) + player.estimatedSeconds;
+      totalSeconds += player.estimatedSeconds;
+      if (player.estimatedSeconds > 0) timed++;
+    }
+  }
+  const rows = [...groups.values()]
+    .filter((group) => group.players.length)
+    .map((group) => ({
+      ...group,
+      share: total && group.value != null ? (100 * group.value) / total : null,
+      timeShare:
+        totalSeconds && group.seconds != null
+          ? (100 * group.seconds) / totalSeconds
+          : null,
+    }));
+  return { rows, total: reported ? total : null, reported, timed };
 }
 
 export function currentGoalies(stats, season) {
@@ -144,8 +212,11 @@ export function currentGoalies(stats, season) {
     const allowed = count(row?.GA);
     if (!name || !minutes || saves == null || allowed == null) continue;
     const faced = saves + allowed;
+    const gp = count(row.GP);
     goalies.push({
       name,
+      gp,
+      averageSeconds: gp > 0 ? Math.round((60 * minutes) / gp) : null,
       minutes,
       saves,
       allowed,

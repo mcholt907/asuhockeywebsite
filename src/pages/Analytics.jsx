@@ -5,6 +5,7 @@ import { SEASON_SHORT } from "../config/season";
 import { snapshot, sources, games } from "../data/analyticsSnapshot";
 import { share, filterGames } from "../utils/analytics";
 import SeasonTrends from "./analytics/SeasonTrends";
+import TeamProfile, { asuStudy } from "./analytics/TeamProfile";
 import Goalies from "./analytics/Goalies";
 import { CurrentPlayers, ArchivePlayers } from "./analytics/PlayerAnalytics";
 import { number, signed, pct, Metric, SourceLink } from "./analytics/shared";
@@ -519,14 +520,45 @@ function CurrentMethods() {
             the selected season.
           </p>
           <p>
-            We divide each total by that skater’s games played. Shots include
-            only shots on goal. Shooting percentage is goals divided by shots,
+            Per-game rates use that skater’s games played. Shots include only
+            shots on goal. Shooting percentage is goals divided by shots,
             expressed as a percentage.
           </p>
           <p>
-            Small samples can make rates misleading. Use the minimum games
-            filter to compare players with more appearances. A dash marks
-            missing data or a zero denominator.
+            Short appearances can inflate rates. Filter by games played or
+            estimated ice time to compare larger samples. A dash marks missing
+            data or a zero denominator.
+          </p>
+        </section>
+        <section className="analytics-panel">
+          <h3>Ice time and per-60 rates</h3>
+          <p>
+            We multiply time on ice per game (TOI/G) by appearances to estimate
+            season ice time. The average is rounded to seconds. We divide each
+            skater’s goals, assists, points, shots on goal or penalty minutes by
+            estimated minutes and multiply by 60.
+          </p>
+          <p>
+            These are individual totals across all situations, including special
+            teams. A reported 0:00 stays visible and produces no per-60 rate.
+            Players may have different roles even with equal ice time.
+          </p>
+        </section>
+        <section className="analytics-panel">
+          <h3>Team profile</h3>
+          <p>
+            Class shares use the sum of reported skater totals. Goalie points
+            and uncredited team events are outside this breakdown. Time shares
+            use combined skater minutes, so several players earn time during the
+            same shift.
+          </p>
+          <p>
+            See{" "}
+            <SourceLink href={asuStudy}>
+              College Hockey Data’s ASU profile
+            </SourceLink>{" "}
+            for roster origins and season history. The NCHC charts are dated
+            snapshots. Visit the linked studies for updates.
           </p>
         </section>
         <section className="analytics-panel">
@@ -538,8 +570,8 @@ function CurrentMethods() {
           </p>
           <p>
             For approximate rates per 60 minutes, we multiply totals by 60 and
-            divide by the goalie’s reported whole minutes. We need minutes,
-            saves and goals allowed to include a goalie.
+            divide by the goalie’s reported whole minutes. Average ice time
+            divides those minutes by appearances, including relief work.
           </p>
         </section>
         <section className="analytics-panel">
@@ -576,6 +608,7 @@ function CurrentMethods() {
 
 const currentViews = {
   team: ["Team & games", SeasonTrends],
+  profile: ["Profile", TeamProfile],
   players: ["Skaters", CurrentPlayers],
   goalies: ["Goalies", Goalies],
   methods: ["Sources", CurrentMethods],
@@ -598,7 +631,7 @@ export default function Analytics() {
         <title>ASU Hockey Advanced Analytics | Forks Up Pucks</title>
         <meta
           name="description"
-          content="Explore ASU hockey scoring trends, compare skaters and review historical shot share and expected goals."
+          content="Compare ASU hockey ice time, scoring per 60 minutes, class production and NCHC trends. Explore historical shot share and expected goals."
         />
         <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href="https://forksuppucks.com/analytics/" />
@@ -614,7 +647,7 @@ export default function Analytics() {
           <p>
             {archive
               ? "Shot share, expected goals and individual attempts"
-              : "Sun Devil scoring trends and player comparisons"}
+              : "Sun Devil scoring trends, ice time and NCHC comparisons"}
           </p>
         </div>
         <label className="analytics-season">
@@ -622,8 +655,10 @@ export default function Analytics() {
           <select
             value={archive ? "archive" : "current"}
             onChange={(e) => {
-              setArchive(e.target.value === "archive");
-              if (view === "games" || view === "goalies") setView("team");
+              const showArchive = e.target.value === "archive";
+              setArchive(showArchive);
+              if (!(view in (showArchive ? archiveViews : currentViews)))
+                setView("team");
             }}
           >
             <option value="current">
