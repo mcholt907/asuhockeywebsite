@@ -279,3 +279,121 @@ test("keeps offseason fallback stats separate from this year's comparisons", () 
   expect(screen.getByText(/No verified/)).toBeInTheDocument();
   expect(screen.queryByText("Old")).not.toBeInTheDocument();
 });
+
+const iceStats = {
+  season: SEASON_SHORT,
+  skaters: [
+    {
+      "Name, Yr": "Alex One, D, Fr",
+      GP: "18",
+      G: "2",
+      A: "16",
+      "Pts.": "18",
+      Shots: "53",
+      "TOI/G": "26:08",
+      PIM: "16",
+    },
+    {
+      "Name, Yr": "Ben Two, F, So",
+      GP: "4",
+      G: "2",
+      A: "1",
+      "Pts.": "3",
+      Shots: "7",
+      "TOI/G": "8:00",
+      PIM: "0",
+    },
+    {
+      "Name, Yr": "Cam Three, F, So",
+      GP: "1",
+      G: "0",
+      A: "0",
+      "Pts.": "0",
+      Shots: "0",
+      "TOI/G": "0:00",
+    },
+    { "Name, Yr": "Dan Four, G, Jr", GP: "8", G: "0", A: "1", "Pts.": "1" },
+  ],
+};
+
+test("switches both comparisons and rankings to per 60 and filters estimated minutes", () => {
+  useStats.mockReturnValue({ data: iceStats });
+  showCurrent();
+  click("Skaters");
+  change("Second skater", "Cam Three");
+  click("Per 60 min");
+  const comparison = screen.getByRole("table", {
+    name: /Alex One and Cam Three/,
+  });
+  expect(comparison).toHaveTextContent("470:24");
+  expect(comparison).toHaveTextContent("0:00");
+  expect(comparison).toHaveTextContent("2.30Points / 60—");
+  const table = screen.getByRole("table", { name: "Player analytics" });
+  const rows = () => within(table).getAllByRole("row").slice(1);
+  expect(rows()[0]).toHaveTextContent("Ben Two");
+  click("Sort by ice time per game");
+  expect(rows()[0]).toHaveTextContent("Alex One");
+  expect(rows()[2]).toHaveTextContent("Cam Three");
+  change("Minimum ice time", "120");
+  expect(rows()).toHaveLength(1);
+  click("Per game");
+  expect(rows()).toHaveLength(1);
+  expect(rows()[0]).toHaveTextContent("26:08");
+  expect(screen.getByLabelText("Second skater")).toHaveValue("Cam Three");
+});
+
+test("compares skater production and ice share by class and leaves the profile on season change", () => {
+  useStats.mockReturnValue({ data: iceStats });
+  showCurrent();
+  click("Profile");
+  const classes = screen.getByLabelText("Skater shares by class");
+  expect(classes).toHaveTextContent("4 goals");
+  expect(within(classes).getAllByText("50.0%")).toHaveLength(2);
+  expect(classes).toHaveTextContent("2 of 3 skaters have positive ice time");
+  expect(classes).not.toHaveTextContent("Dan Four");
+  fireEvent.click(within(classes).getByText("Freshmen"));
+  expect(within(classes).getByText("Alex One")).toBeVisible();
+  click("Points");
+  expect(classes).toHaveTextContent("21 points");
+  click("Shots on goal");
+  expect(classes).toHaveTextContent("60 shots on goal");
+  click("Ice time");
+  expect(classes).toHaveTextContent("502:24");
+  expect(classes).toHaveTextContent("470:24");
+  change("Season", "archive");
+  expect(screen.getByTestId("corsi-value")).toBeInTheDocument();
+  expect(screen.queryByText("ASU in the NCHC")).not.toBeInTheDocument();
+});
+
+test("keeps all four dated exports with their original studies even when stats fail", () => {
+  useStats.mockReturnValue({ isError: true });
+  showCurrent();
+  click("Profile");
+  expect(screen.getByRole("alert")).toHaveTextContent(
+    "Couldn’t load player statistics",
+  );
+  expect(screen.getByText(/Snapshots from Dec. 14, 2026/)).toBeVisible();
+  expect(
+    screen.getByRole("link", { name: "Arizona State team profile" }),
+  ).toHaveAttribute(
+    "href",
+    "https://collegehockeydata.com/teams/arizona-state/?year=2026&years=10&built=goals&styleStrength=total",
+  );
+  for (const [label, id, source] of [
+    ["Game control", "game-control", "game-control/"],
+    ["Shots", "shots", "metric=shots"],
+    ["Transfers", "transfers", "roster-origins/"],
+    ["Special teams", "special-teams", "metric=special"],
+  ]) {
+    click(label);
+    const figure = within(screen.getByRole("figure"));
+    const file = "/assets/analytics/chd-2026-12-14/" + id + ".png";
+    expect(figure.getByRole("img")).toHaveAttribute("src", file);
+    expect(
+      figure.getByRole("link", { name: "College Hockey Data" }),
+    ).toHaveAttribute("href", expect.stringContaining(source));
+    expect(
+      figure.getByRole("link", { name: "Open full-size chart" }),
+    ).toHaveAttribute("href", file);
+  }
+});

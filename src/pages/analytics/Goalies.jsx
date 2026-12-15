@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { SEASON_SHORT } from "../../config/season";
 import { useStats } from "../../hooks/queries/useStats";
 import { currentGoalies } from "../../utils/analytics";
-import { number, SourceNote, QueryMessage } from "./shared";
+import { iceTime, number, SourceNote, QueryMessage } from "./shared";
 
 export default function Goalies() {
   const query = useStats();
@@ -76,6 +76,12 @@ export default function Goalies() {
                   <p>
                     {goalie.minutes} minutes · {goalie.faced} shots faced
                   </p>
+                  {goalie.averageSeconds != null && (
+                    <p>
+                      {goalie.gp} GP · ~{iceTime(goalie.averageSeconds)} per
+                      appearance
+                    </p>
+                  )}
                 </div>
                 <div className="analytics-workload">
                   <div>
@@ -102,8 +108,8 @@ export default function Goalies() {
         </div>
         <p className="analytics-footnote">
           The whole bar represents shots faced. Save percentage always uses
-          season totals. These numbers describe workload and results without
-          adjusting for shot difficulty.
+          season totals. Average ice time and rates use reported whole minutes.
+          Shot difficulty varies.
         </p>
       </section>
       <SourceNote dataset="stats" failedRefresh={query.isError}>

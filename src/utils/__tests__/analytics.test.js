@@ -7,6 +7,8 @@ import {
   summarizeResults,
   scoringWindow,
   currentSkaters,
+  classBreakdown,
+  currentGoalies,
 } from "../analytics";
 
 test("calculates event share and keeps absent samples distinct from zero", () => {
@@ -140,4 +142,95 @@ test("never passes prior-season, untagged or mismatched stats off as current", (
     [],
   );
   expect(currentSkaters(stats, "2027-28")).toEqual([]);
+});
+
+const sampleSkater = (time, overrides = {}) =>
+  currentSkaters(
+    {
+      ...stats,
+      skaters: [{ ...stats.skaters[0], "TOI/G": time, PIM: "2", ...overrides }],
+    },
+    stats.season,
+  )[0];
+
+test("estimates skater minutes in seconds before normalizing each individual rate", () => {
+  const player = sampleSkater(" 12:30 ");
+  expect(player).toMatchObject({
+    averageSeconds: 750,
+    estimatedSeconds: 1500,
+    goalsPer60: 2.4,
+    assistsPer60: 4.8,
+    shotsPer60: 9.6,
+    pointsPer60: 7.2,
+    pimPer60: 4.8,
+  });
+  expect(sampleSkater("9:05", { G: "0", PIM: "" })).toMatchObject({
+    averageSeconds: 545,
+    goalsPer60: 0,
+    pimPer60: null,
+  });
+});
+
+test.each([undefined, "", "12:60", "12.5", "-1:30", "12:3", "0:20x"])(
+  "rejects missing or malformed time %p",
+  (time) => {
+    expect(sampleSkater(time)).toMatchObject({
+      averageSeconds: null,
+      estimatedSeconds: null,
+      pointsPer60: null,
+      pointsPerGame: 1.5,
+    });
+  },
+);
+
+test("distinguishes reported zero ice time from absent games and never divides by zero", () => {
+  expect(sampleSkater("0:00")).toMatchObject({
+    averageSeconds: 0,
+    estimatedSeconds: 0,
+    goalsPer60: null,
+    shotsPer60: null,
+  });
+  expect(sampleSkater("3:00", { GP: "0" })).toMatchObject({
+    estimatedSeconds: null,
+    pointsPer60: null,
+  });
+});
+
+test("compares class totals to the full reported sample, retaining unknown classes and missing counts", () => {
+  const group = [
+    sampleSkater("15:00"),
+    sampleSkater("5:00", { G: "2" }),
+    sampleSkater("10:00", { "Name, Yr": "Other, D, Fr", G: "1" }),
+    sampleSkater("", { "Name, Yr": "Unknown, F", G: "" }),
+  ];
+  const breakdown = classBreakdown(group, "goals");
+  expect(breakdown).toMatchObject({
+    total: 4,
+    reported: 3,
+    timed: 3,
+    rows: [
+      { label: "Freshmen", value: 1, share: 25 },
+      { label: "Juniors", value: 3, share: 75 },
+      { label: "Other / unknown", value: null, share: null, timeShare: null },
+    ],
+  });
+  expect(breakdown.rows[1].timeShare).toBeCloseTo(66.67);
+  expect(classBreakdown(group, "estimatedSeconds").total).toBe(3600);
+  expect(
+    classBreakdown([sampleSkater("0:00", { G: "0" })], "goals").rows[0],
+  ).toMatchObject({ value: 0, share: null, timeShare: null });
+});
+
+test("computes average goalie time from whole minutes only when appearances are available", () => {
+  const goalie = { "Name, Yr": "One, So", MIN: "923", SV: "553", GA: "51" };
+  const data = {
+    ...stats,
+    goalies: [
+      { ...goalie, GP: "16" },
+      { ...goalie, "Name, Yr": "Two, Jr" },
+    ],
+  };
+  expect(
+    currentGoalies(data, stats.season).map((g) => g.averageSeconds),
+  ).toEqual([3461, null]);
 });
