@@ -1,5 +1,5 @@
 // App.jsx
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
 import { BrowserRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
@@ -7,17 +7,18 @@ import { queryClient } from './hooks/queries/queryClient';
 import GlobalNotificationBanner from './components/GlobalNotificationBanner';
 import MobileBottomNav from './components/MobileBottomNav';
 import DataFreshnessBanner from './components/DataFreshnessBanner';
+import { lazyRoute } from './utils/lazyRoute';
 import './App.css';
 
 // Page Components — code-split per route
-const Home = lazy(() => import('./pages/Home'));
-const News = lazy(() => import('./pages/News'));
-const Roster = lazy(() => import('./pages/Roster'));
-const Schedule = lazy(() => import('./pages/Schedule'));
-const Recruiting = lazy(() => import('./pages/Recruiting'));
-const Stats = lazy(() => import('./pages/Stats'));
-const Analytics = lazy(() => import('./pages/Analytics'));
-const Alumni = lazy(() => import('./pages/Alumni'));
+const Home = lazyRoute(() => import('./pages/Home'));
+const News = lazyRoute(() => import('./pages/News'));
+const Roster = lazyRoute(() => import('./pages/Roster'));
+const Schedule = lazyRoute(() => import('./pages/Schedule'));
+const Recruiting = lazyRoute(() => import('./pages/Recruiting'));
+const Stats = lazyRoute(() => import('./pages/Stats'));
+const Analytics = lazyRoute(() => import('./pages/Analytics'));
+const Alumni = lazyRoute(() => import('./pages/Alumni'));
 
 function AppInner() {
   const location = useLocation();
