@@ -4,7 +4,6 @@ import { HelmetProvider } from 'react-helmet-async';
 import * as Sentry from "@sentry/react";
 import './index.css';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
 import { NotificationProvider } from './context/NotificationContext';
 import { installPreloadRecovery } from './utils/preloadRecovery';
 
@@ -58,8 +57,3 @@ const app = (
 
 // Prerendered HTML is for SEO; client always re-renders to avoid hydration mismatches.
 createRoot(container).render(app);
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals(console.log);
