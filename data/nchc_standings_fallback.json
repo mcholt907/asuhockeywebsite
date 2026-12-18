@@ -1,21 +1,21 @@
 {
   "season": "2026-2027",
-  "lastUpdated": "2026-12-17T13:02:53.348Z",
+  "lastUpdated": "2026-12-18T14:20:42.267Z",
   "teams": [
     {
       "rank": "1",
-      "team": "Denver",
-      "pts": "21",
-      "confRecord": "6-2-2",
-      "overallRecord": "12-5-3",
-      "isASU": false
-    },
-    {
-      "rank": "2",
       "team": "Minnesota Duluth",
       "pts": "21",
       "confRecord": "7-2-1",
       "overallRecord": "13-4-3",
+      "isASU": false
+    },
+    {
+      "rank": "2",
+      "team": "Denver",
+      "pts": "21",
+      "confRecord": "6-2-2",
+      "overallRecord": "12-5-3",
       "isASU": false
     },
     {
