@@ -378,7 +378,7 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "23",
+      "gp": "24",
       "g": "2",
       "a": "7",
       "tp": "9",
@@ -426,7 +426,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "8",
+      "gp": "9",
       "g": "1",
       "a": "3",
       "tp": "4",
@@ -586,7 +586,7 @@
       "league": "Denmark",
       "leagueUrl": "https://www.eliteprospects.com/league/denmark/stats",
       "isTotals": false,
-      "gp": "19",
+      "gp": "20",
       "g": "1",
       "a": "6",
       "tp": "7",
@@ -778,7 +778,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "23",
+      "gp": "24",
       "g": "1",
       "a": "4",
       "tp": "5",
@@ -1002,7 +1002,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "4",
+      "gp": "5",
       "g": "0",
       "a": "0",
       "tp": "0",
@@ -1225,5 +1225,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-12-17T13:01:09.174Z"
+  "lastUpdated": "2026-12-18T14:19:08.714Z"
 }
