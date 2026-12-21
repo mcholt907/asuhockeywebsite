@@ -1,22 +1,6 @@
 {
   "skaters": [
     {
-      "name": "Dylan Jackson",
-      "position": "RW",
-      "playerUrl": "https://www.eliteprospects.com/player/418528/dylan-jackson",
-      "playerId": "418528",
-      "team": "Deggendorfer SC",
-      "teamUrl": "https://www.eliteprospects.com/team/703/deggendorfer-sc",
-      "league": "Germany3",
-      "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
-      "isTotals": false,
-      "gp": "27",
-      "g": "19",
-      "a": "31",
-      "tp": "50",
-      "pim": "18"
-    },
-    {
       "name": "Ty Jackson",
       "position": "C",
       "playerUrl": "https://www.eliteprospects.com/player/418527/ty-jackson",
@@ -26,11 +10,27 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "27",
-      "g": "18",
-      "a": "32",
-      "tp": "50",
+      "gp": "28",
+      "g": "20",
+      "a": "33",
+      "tp": "53",
       "pim": "4"
+    },
+    {
+      "name": "Dylan Jackson",
+      "position": "RW",
+      "playerUrl": "https://www.eliteprospects.com/player/418528/dylan-jackson",
+      "playerId": "418528",
+      "team": "Deggendorfer SC",
+      "teamUrl": "https://www.eliteprospects.com/team/703/deggendorfer-sc",
+      "league": "Germany3",
+      "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
+      "isTotals": false,
+      "gp": "28",
+      "g": "20",
+      "a": "32",
+      "tp": "52",
+      "pim": "18"
     },
     {
       "name": "Dylan Krayer",
@@ -58,10 +58,10 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "23",
-      "g": "7",
-      "a": "18",
-      "tp": "25",
+      "gp": "24",
+      "g": "8",
+      "a": "19",
+      "tp": "27",
       "pim": "30"
     },
     {
@@ -129,6 +129,22 @@
       "pim": "31"
     },
     {
+      "name": "Tyler Gratton",
+      "position": "RW/LW",
+      "playerUrl": "https://www.eliteprospects.com/player/273990/tyler-gratton",
+      "playerId": "273990",
+      "team": "Kalamazoo Wings",
+      "teamUrl": "https://www.eliteprospects.com/team/787/kalamazoo-wings",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
+      "gp": "26",
+      "g": "10",
+      "a": "9",
+      "tp": "19",
+      "pim": "24"
+    },
+    {
       "name": "Matthew Kopperud",
       "position": "C/LW",
       "playerUrl": "https://www.eliteprospects.com/player/324180/matthew-kopperud",
@@ -143,22 +159,6 @@
       "a": "8",
       "tp": "17",
       "pim": "10"
-    },
-    {
-      "name": "Tyler Gratton",
-      "position": "RW/LW",
-      "playerUrl": "https://www.eliteprospects.com/player/273990/tyler-gratton",
-      "playerId": "273990",
-      "team": "Kalamazoo Wings",
-      "teamUrl": "https://www.eliteprospects.com/team/787/kalamazoo-wings",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
-      "isTotals": false,
-      "gp": "25",
-      "g": "8",
-      "a": "9",
-      "tp": "17",
-      "pim": "22"
     },
     {
       "name": "Ryder Betzold",
@@ -225,6 +225,22 @@
       "pim": "0"
     },
     {
+      "name": "Josh Doan",
+      "position": "W/C",
+      "playerUrl": "https://www.eliteprospects.com/player/201817/josh-doan",
+      "playerId": "201817",
+      "team": "Buffalo Sabres",
+      "teamUrl": "https://www.eliteprospects.com/team/53/buffalo-sabres",
+      "league": "NHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/nhl/stats",
+      "isTotals": false,
+      "gp": "36",
+      "g": "7",
+      "a": "7",
+      "tp": "14",
+      "pim": "16"
+    },
+    {
       "name": "Robert Mastrosimone",
       "position": "LW/C",
       "playerUrl": "https://www.eliteprospects.com/player/385680/robert-mastrosimone",
@@ -234,11 +250,27 @@
       "league": "AHL",
       "leagueUrl": "https://www.eliteprospects.com/league/ahl/stats",
       "isTotals": false,
-      "gp": "31",
+      "gp": "32",
       "g": "4",
       "a": "10",
       "tp": "14",
-      "pim": "18"
+      "pim": "20"
+    },
+    {
+      "name": "Ryan Kirwan",
+      "position": "LW/RW",
+      "playerUrl": "https://www.eliteprospects.com/player/508271/ryan-kirwan",
+      "playerId": "508271",
+      "team": "Cincinnati Cyclones",
+      "teamUrl": "https://www.eliteprospects.com/team/619/cincinnati-cyclones",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
+      "gp": "15",
+      "g": "9",
+      "a": "4",
+      "tp": "13",
+      "pim": "2"
     },
     {
       "name": "Artem Shlaine",
@@ -273,20 +305,20 @@
       "pim": "2"
     },
     {
-      "name": "Josh Doan",
-      "position": "W/C",
-      "playerUrl": "https://www.eliteprospects.com/player/201817/josh-doan",
-      "playerId": "201817",
-      "team": "Buffalo Sabres",
-      "teamUrl": "https://www.eliteprospects.com/team/53/buffalo-sabres",
-      "league": "NHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/nhl/stats",
+      "name": "Joey Raats",
+      "position": "D",
+      "playerUrl": "https://www.eliteprospects.com/player/142426/joey-raats",
+      "playerId": "142426",
+      "team": "Fresno Falcons",
+      "teamUrl": "https://www.eliteprospects.com/team/49937/fresno-falcons",
+      "league": "FPHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/fphl/stats",
       "isTotals": false,
-      "gp": "35",
-      "g": "5",
-      "a": "7",
+      "gp": "14",
+      "g": "2",
+      "a": "10",
       "tp": "12",
-      "pim": "16"
+      "pim": "12"
     },
     {
       "name": "Joshua Niedermayer",
@@ -305,38 +337,6 @@
       "pim": "4"
     },
     {
-      "name": "Ryan Kirwan",
-      "position": "LW/RW",
-      "playerUrl": "https://www.eliteprospects.com/player/508271/ryan-kirwan",
-      "playerId": "508271",
-      "team": "Cincinnati Cyclones",
-      "teamUrl": "https://www.eliteprospects.com/team/619/cincinnati-cyclones",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
-      "isTotals": false,
-      "gp": "14",
-      "g": "8",
-      "a": "3",
-      "tp": "11",
-      "pim": "2"
-    },
-    {
-      "name": "Joey Raats",
-      "position": "D",
-      "playerUrl": "https://www.eliteprospects.com/player/142426/joey-raats",
-      "playerId": "142426",
-      "team": "Fresno Falcons",
-      "teamUrl": "https://www.eliteprospects.com/team/49937/fresno-falcons",
-      "league": "FPHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/fphl/stats",
-      "isTotals": false,
-      "gp": "13",
-      "g": "2",
-      "a": "9",
-      "tp": "11",
-      "pim": "10"
-    },
-    {
       "name": "Bennett Schimek",
       "position": "F",
       "playerUrl": "https://www.eliteprospects.com/player/512109/bennett-schimek",
@@ -346,7 +346,7 @@
       "league": "AHL",
       "leagueUrl": "https://www.eliteprospects.com/league/ahl/stats",
       "isTotals": false,
-      "gp": "16",
+      "gp": "17",
       "g": "2",
       "a": "9",
       "tp": "11",
@@ -362,7 +362,7 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "25",
+      "gp": "26",
       "g": "2",
       "a": "8",
       "tp": "10",
@@ -410,7 +410,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "10",
+      "gp": "11",
       "g": "1",
       "a": "4",
       "tp": "5",
@@ -442,7 +442,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "22",
+      "gp": "23",
       "g": "0",
       "a": "9",
       "tp": "9",
@@ -495,6 +495,22 @@
       "a": "5",
       "tp": "8",
       "pim": "36"
+    },
+    {
+      "name": "Tyler Busch",
+      "position": "C",
+      "playerUrl": "https://www.eliteprospects.com/player/83629/tyler-busch",
+      "playerId": "83629",
+      "team": "Guildford Flames",
+      "teamUrl": "https://www.eliteprospects.com/team/1106/guildford-flames",
+      "league": "EIHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/eihl/stats",
+      "isTotals": false,
+      "gp": "19",
+      "g": "2",
+      "a": "6",
+      "tp": "8",
+      "pim": "8"
     },
     {
       "name": "Jack Becker",
@@ -577,38 +593,6 @@
       "pim": "-"
     },
     {
-      "name": "Tyler Busch",
-      "position": "C",
-      "playerUrl": "https://www.eliteprospects.com/player/83629/tyler-busch",
-      "playerId": "83629",
-      "team": "Guildford Flames",
-      "teamUrl": "https://www.eliteprospects.com/team/1106/guildford-flames",
-      "league": "EIHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/eihl/stats",
-      "isTotals": false,
-      "gp": "18",
-      "g": "2",
-      "a": "5",
-      "tp": "7",
-      "pim": "8"
-    },
-    {
-      "name": "Max Balinson",
-      "position": "D",
-      "playerUrl": "https://www.eliteprospects.com/player/190029/max-balinson",
-      "playerId": "190029",
-      "team": "Düsseldorfer EG",
-      "teamUrl": "https://www.eliteprospects.com/team/133/dusseldorfer-eg",
-      "league": "DEL2",
-      "leagueUrl": "https://www.eliteprospects.com/league/del2/stats",
-      "isTotals": false,
-      "gp": "19",
-      "g": "1",
-      "a": "6",
-      "tp": "7",
-      "pim": "11"
-    },
-    {
       "name": "Filips Buncis",
       "position": "C",
       "playerUrl": "https://www.eliteprospects.com/player/214275/filips-buncis",
@@ -623,6 +607,22 @@
       "a": "6",
       "tp": "7",
       "pim": "6"
+    },
+    {
+      "name": "Max Balinson",
+      "position": "D",
+      "playerUrl": "https://www.eliteprospects.com/player/190029/max-balinson",
+      "playerId": "190029",
+      "team": "Düsseldorfer EG",
+      "teamUrl": "https://www.eliteprospects.com/team/133/dusseldorfer-eg",
+      "league": "DEL2",
+      "leagueUrl": "https://www.eliteprospects.com/league/del2/stats",
+      "isTotals": false,
+      "gp": "20",
+      "g": "1",
+      "a": "6",
+      "tp": "7",
+      "pim": "11"
     },
     {
       "name": "Brinson Pasichnuk",
@@ -666,11 +666,11 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "25",
+      "gp": "26",
       "g": "2",
       "a": "4",
       "tp": "6",
-      "pim": "64"
+      "pim": "76"
     },
     {
       "name": "Demetrios Koumontzis",
@@ -682,7 +682,7 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "18",
+      "gp": "19",
       "g": "1",
       "a": "5",
       "tp": "6",
@@ -737,6 +737,22 @@
       "pim": "12"
     },
     {
+      "name": "Ethan Szmagaj",
+      "position": "D",
+      "playerUrl": "https://www.eliteprospects.com/player/359533/ethan-szmagaj",
+      "playerId": "359533",
+      "team": "Orlando Solar Bears",
+      "teamUrl": "https://www.eliteprospects.com/team/11331/orlando-solar-bears",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
+      "gp": "26",
+      "g": "1",
+      "a": "5",
+      "tp": "6",
+      "pim": "6"
+    },
+    {
       "name": "Justin Kipkie",
       "position": "D",
       "playerUrl": "https://www.eliteprospects.com/player/535603/justin-kipkie",
@@ -767,22 +783,6 @@
       "a": "1",
       "tp": "5",
       "pim": "0"
-    },
-    {
-      "name": "Ethan Szmagaj",
-      "position": "D",
-      "playerUrl": "https://www.eliteprospects.com/player/359533/ethan-szmagaj",
-      "playerId": "359533",
-      "team": "Orlando Solar Bears",
-      "teamUrl": "https://www.eliteprospects.com/team/11331/orlando-solar-bears",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
-      "isTotals": false,
-      "gp": "25",
-      "g": "1",
-      "a": "4",
-      "tp": "5",
-      "pim": "4"
     },
     {
       "name": "Justin Cloutier",
@@ -961,6 +961,22 @@
       "pim": "2"
     },
     {
+      "name": "Blake Dangos",
+      "position": "D",
+      "playerUrl": "https://www.eliteprospects.com/player/526365/blake-dangos",
+      "playerId": "526365",
+      "team": "Savannah Ghost Pirates",
+      "teamUrl": "https://www.eliteprospects.com/team/34592/savannah-ghost-pirates",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
+      "gp": "7",
+      "g": "1",
+      "a": "0",
+      "tp": "1",
+      "pim": "6"
+    },
+    {
       "name": "Cole Helm",
       "position": "F",
       "playerUrl": "https://www.eliteprospects.com/player/512363/cole-helm",
@@ -993,22 +1009,6 @@
       "pim": "0"
     },
     {
-      "name": "Blake Dangos",
-      "position": "D",
-      "playerUrl": "https://www.eliteprospects.com/player/526365/blake-dangos",
-      "playerId": "526365",
-      "team": "Savannah Ghost Pirates",
-      "teamUrl": "https://www.eliteprospects.com/team/34592/savannah-ghost-pirates",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
-      "isTotals": false,
-      "gp": "6",
-      "g": "0",
-      "a": "0",
-      "tp": "0",
-      "pim": "4"
-    },
-    {
       "name": "Timothy Lovell",
       "position": "D",
       "playerUrl": "https://www.eliteprospects.com/player/483774/timothy-lovell",
@@ -1018,7 +1018,7 @@
       "league": "KHL",
       "leagueUrl": "https://www.eliteprospects.com/league/khl/stats",
       "isTotals": false,
-      "gp": "20",
+      "gp": "21",
       "g": "0",
       "a": "0",
       "tp": "0",
@@ -1052,9 +1052,9 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "13",
-      "gaa": "1.69",
-      "svPct": ".936"
+      "gp": "14",
+      "gaa": "1.71",
+      "svPct": ".935"
     },
     {
       "name": "Ben Kraws",
@@ -1066,8 +1066,8 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "12",
-      "gaa": "1.67",
+      "gp": "13",
+      "gaa": "1.69",
       "svPct": ".936"
     },
     {
@@ -1225,5 +1225,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-12-20T13:00:59.744Z"
+  "lastUpdated": "2026-12-21T14:12:04.799Z"
 }
