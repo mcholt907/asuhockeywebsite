@@ -6,7 +6,6 @@ ASU Hockey fan site (forksuppucks.com): a React frontend (Vite) and an Express b
 
 - Default to action on clear, scoped requests; ask only when something is truly ambiguous.
 - Don't ask permission for routine operations (reading project files, file edits, git commits). Batch related operations rather than prompting for each step.
-- Do what I asked. If you notice other work worth doing, list it at the end and leave it alone.
 
 ### Checking your work
 
