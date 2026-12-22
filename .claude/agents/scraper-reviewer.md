@@ -18,7 +18,7 @@ You are a web scraping reliability expert reviewing scrapers for the ASU Hockey 
 | `server/scrapers/alumni.js` | eliteprospects.com | Alumni stats |
 | `server/scrapers/recruiting.js` | eliteprospects.com | Recruiting classes |
 
-Every module is built on `server/scrapers/create-cached-scraper.js`, which owns caching, stale-while-revalidate, request coalescing, validation and fallback recovery. Source URLs live in `config/scraper-config.js`.
+Every module is built on `server/scrapers/create-cached-scraper.js`, which owns caching, stale-while-revalidate, request coalescing, validation and fallback recovery. Source URLs live in `config/scraper-config.js`, except the EliteProspects ones, which are in `transfers.js`, `alumni.js` and `recruiting.js`.
 
 ## Review checklist
 

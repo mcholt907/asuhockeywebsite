@@ -34,6 +34,5 @@ If the page disagrees with the title, source or date the user gave, use what the
    ```bash
    node -e "JSON.parse(require('fs').readFileSync('asu_hockey_data.json','utf8')); console.log('JSON valid');"
    ```
-2. Report the title, source, date and link. If you inferred the source or date, say so and ask the user to check it against the byline.
-
-A bare `/add-article` only edits the file: this is an exception to CLAUDE.md's commit and PR workflow. Commit, push, open a PR or auto-merge only if the user asked for it, and then follow that workflow.
+2. Commit `asu_hockey_data.json`, then follow CLAUDE.md's push and PR workflow.
+3. Report the title, source, date and link. If you inferred the source or date, say so and ask the user to check it against the byline.

@@ -70,12 +70,12 @@ npx playwright test tests/api.spec.ts  # One E2E file
 4. `server.js` — thin entry point (dotenv, Sentry, scheduler, listen). Middleware and static `build/` serving live in `server/app.js`; the `/api/*` handlers are a thin router in `server/routes/api.js`. `/api/status` reports each dataset's age, source and state.
 5. `src/services/api.ts` → React Query hooks in `src/hooks/queries/` → `src/pages/`. Routes are in `src/App.jsx`.
 
-`config/scraper-config.js` centralizes source URLs, cache durations, retry settings and season constants.
+`config/scraper-config.js` holds the season constants, retry settings, source URLs and cache durations. The EliteProspects scrapers (`alumni`, `transfers`, `recruiting`) are the exception: their URLs and 24-hour cache durations are in their own modules.
 
 **Where page data comes from, when it isn't simply a scrape:**
 
 - `/roster` — `server/services/roster-service.js` merges the live CHN roster with EliteProspects links and shoots, matched by player name from `asu_hockey_data.json` (`roster`, then `recruiting`), then `data/asu_recruiting_fallback.json`. Its `determineNationality()` infers country from the hometown string; the flag shown is `public/assets/flags/<code>.svg`.
-- `/recruiting` — the validated `data/asu_recruiting_fallback.json` snapshot only.
+- `/recruiting` — in production and prerender builds, the validated `data/asu_recruiting_fallback.json` snapshot only. A local `node server.js` scrapes EliteProspects and falls back to the snapshot.
 - `/news` — scraped articles plus `manual_news` from `asu_hockey_data.json`.
 - `/schedule` — **Lines** links come from `src/data/lineCharts.json`, which maps a game date to an image under `public/assets/line-charts/`.
 - `/analytics` — the schedule and stats queries plus hand-checked files: `src/data/boxScores.js` (current season; its header explains how to add a game) and `src/data/analyticsSnapshot.js` (2025–26 archive).
@@ -120,7 +120,7 @@ To try another season locally, set `CURRENT_SEASON`, `CURRENT_SEASON_YEAR` and `
 
 ## Environment Variables
 
-Copy `.env.example` to `.env`; it documents each variable. Local dev needs `PORT=5000` and `CORS_ORIGINS=http://localhost:3000`.
+Copy `.env.example` to `.env`; it covers the common settings. The optional season, cache-duration and request-timing overrides are not in it; they are read in `config/scraper-config.js`. Local dev needs `PORT=5000` and `CORS_ORIGINS=http://localhost:3000`.
 
 - Browser-side Sentry reads `VITE_SENTRY_DSN`. The backend reads `REACT_APP_SENTRY_DSN`. The refresh runner's check-in reads `SENTRY_DSN`, then `REACT_APP_SENTRY_DSN`.
 - `SITE_BASE_URL` overrides the production origin used by the sitemap (`server/app.js`) and prerender (`scripts/prerender.js`).
