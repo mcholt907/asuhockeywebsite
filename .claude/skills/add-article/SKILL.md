@@ -3,14 +3,9 @@ name: add-article
 description: Add a news article to the news feed (manual_news in asu_hockey_data.json). Usage: /add-article <url> "Title" [Source] [Mon DD, YYYY]
 ---
 
-You are helping add a hand-written news entry to the ASU Hockey website's news feed.
+Add a hand-written entry to the `manual_news` array in `asu_hockey_data.json`. The server merges these with scraped articles and sorts everything by `date` at request time (`server/routes/api.js`), so array position doesn't affect the feed. Insert new entries first for readability.
 
-Manual news entries live in the `manual_news` array in `asu_hockey_data.json`. The
-server merges them with scraped articles and re-sorts everything by `date` at request
-time (`server/routes/api.js`), so the position of the entry in the array does NOT matter — add it
-at the top for readability, but don't worry about ordering relative to existing dates.
-
-Each entry has this exact schema (all four fields are required strings):
+All four fields are required strings:
 
 ```json
 {
@@ -21,48 +16,24 @@ Each entry has this exact schema (all four fields are required strings):
 }
 ```
 
-Field notes:
-- `date` format is a full month name, day, year — e.g. `"June 22, 2026"`. Match this exactly.
-- `link` is the field name (NOT `url`).
+- `date` uses the full month name, e.g. `"June 22, 2026"`.
+- `link` is the field name, not `url`.
 - `source` is the publication, e.g. `"The Hockey News"`, `"State Press"`, `"Devils in Detail"`.
 
----
+## Missing source or date
 
-## Steps
+The user gives at least a URL and a title. For anything else, read the byline, publish date and publication from the page. Many sports sites (e.g. thehockeynews.com) return 403 to automated requests; if so, search the web for the title instead.
 
-1. **Parse the input.** The user provides at minimum a URL and a title. They may also
-   pass the source and/or date. Treat anything in `YYYY` / `Mon DD, YYYY` shape as the date
-   and the remaining quoted string as the source.
+If you still can't determine the date confidently, ask for it rather than guessing. You may derive the source from the URL's domain.
 
-2. **Fill in missing `source` or `date`:**
-   - Try `WebFetch` on the URL to read the byline/publish date and publication name.
-   - If the fetch is blocked (many sports sites — e.g. thehockeynews.com — return HTTP 403
-     to automated requests), fall back to `WebSearch` for the title to find the publish date
-     and source.
-   - If you still can't determine the `date` confidently, ask the user for it rather than
-     guessing. Derive `source` from the URL's domain if needed (e.g. thehockeynews.com →
-     "The Hockey News") and note the assumption.
+If the page disagrees with the title, source or date the user gave, use what the user gave and mention the difference in your report.
 
-3. **Read `asu_hockey_data.json`**, then insert the new entry as the **first** item in the
-   `manual_news` array.
+## Finish
 
-4. **Validate** the JSON is still parseable:
+1. Check that the file still parses:
    ```bash
    node -e "JSON.parse(require('fs').readFileSync('asu_hockey_data.json','utf8')); console.log('JSON valid');"
    ```
-   If validation fails, show the error and fix it before continuing.
+2. Report the title, source, date and link. If you inferred the source or date, say so and ask the user to check it against the byline.
 
-5. **Report** the added entry (title, source, date, link). If you had to infer the date or
-   source, say so and ask the user to sanity-check it against the byline.
-
----
-
-## Optional: commit / PR
-
-Only do this if the user asked you to commit, push, or open a PR (the bare
-`/add-article` invocation just edits the file). When they do:
-
-- Commit on the session's feature branch with a clear message, then push with
-  `git push -u origin <branch>`.
-- If they want a PR, open it against `main`. If they want it merged automatically,
-  enable auto-merge (squash) — it merges once CI passes. Do NOT open a PR unless asked.
+A bare `/add-article` only edits the file: this is an exception to CLAUDE.md's commit and PR workflow. Commit, push, open a PR or auto-merge only if the user asked for it, and then follow that workflow.
