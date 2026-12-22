@@ -10,10 +10,10 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "28",
+      "gp": "29",
       "g": "20",
-      "a": "33",
-      "tp": "53",
+      "a": "34",
+      "tp": "54",
       "pim": "4"
     },
     {
@@ -26,10 +26,10 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "28",
+      "gp": "29",
       "g": "20",
-      "a": "32",
-      "tp": "52",
+      "a": "33",
+      "tp": "53",
       "pim": "18"
     },
     {
@@ -273,6 +273,22 @@
       "pim": "2"
     },
     {
+      "name": "Joey Raats",
+      "position": "D",
+      "playerUrl": "https://www.eliteprospects.com/player/142426/joey-raats",
+      "playerId": "142426",
+      "team": "Fresno Falcons",
+      "teamUrl": "https://www.eliteprospects.com/team/49937/fresno-falcons",
+      "league": "FPHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/fphl/stats",
+      "isTotals": false,
+      "gp": "15",
+      "g": "3",
+      "a": "10",
+      "tp": "13",
+      "pim": "16"
+    },
+    {
       "name": "Artem Shlaine",
       "position": "C/LW",
       "playerUrl": "https://www.eliteprospects.com/player/498107/artem-shlaine",
@@ -303,22 +319,6 @@
       "a": "7",
       "tp": "12",
       "pim": "2"
-    },
-    {
-      "name": "Joey Raats",
-      "position": "D",
-      "playerUrl": "https://www.eliteprospects.com/player/142426/joey-raats",
-      "playerId": "142426",
-      "team": "Fresno Falcons",
-      "teamUrl": "https://www.eliteprospects.com/team/49937/fresno-falcons",
-      "league": "FPHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/fphl/stats",
-      "isTotals": false,
-      "gp": "14",
-      "g": "2",
-      "a": "10",
-      "tp": "12",
-      "pim": "12"
     },
     {
       "name": "Joshua Niedermayer",
@@ -986,7 +986,7 @@
       "league": "MountainHL",
       "leagueUrl": "https://www.eliteprospects.com/league/mountainhl/stats",
       "isTotals": false,
-      "gp": "1",
+      "gp": "2",
       "g": "0",
       "a": "1",
       "tp": "1",
@@ -1225,5 +1225,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-12-21T14:12:04.799Z"
+  "lastUpdated": "2026-12-22T13:01:01.174Z"
 }
