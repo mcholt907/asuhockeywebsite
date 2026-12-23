@@ -3,7 +3,7 @@
 Thank you for your interest in contributing to the ASU Hockey Fan Website! We welcome contributions from the community. Please take a moment to review these guidelines.
 
 ## Code of Conduct
-This project and everyone participating in it is governed by our Code of Conduct. By participating, you are expected to uphold this code.
+This project and everyone participating in it is governed by our [Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
 
 ## How to Contribute
 
@@ -28,36 +28,37 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 * **Explain why this enhancement would be useful**
 
 ### Pull Requests
-* Follow the pull request template when submitting your PR
+* Open your PR against `main`
 * Use clear, descriptive commit messages
 * Reference related issues in your PR description
 * Test your changes thoroughly before submitting
 * Keep pull requests focused on a single feature or bug fix
 
 ## Development Setup
-1. Fork the repository
-2. Clone your fork locally:
+1. Fork the repository on GitHub
+2. Clone your fork and create a branch:
    ```bash
-   git clone https://github.com/your-username/asuhockeywebsite.git
+   git clone https://github.com/<your-username>/asuhockeywebsite.git
+   cd asuhockeywebsite
+   git checkout -b my-change
+   ```
+3. Install the dependencies and start both servers by following [Getting started](README.md#getting-started) in the README
+4. Before opening a pull request, run the type check and both unit test suites:
+   ```bash
+   npm run typecheck
+   npm test
+   npx jest --config jest.server.config.js
+   ```
 
-   est
-Style Guidelines
-Follow the existing code style in the project
-Write meaningful commit messages
-Keep code clean and well-commented
-Test your code before submitting
-Questions?
-Feel free to open an issue with the question label if you have any questions.
+GitHub Actions runs the build, both unit test suites and the Chromium end-to-end tests on every pull request to `main`. It also runs a dependency audit, which doesn't block merging.
 
-Thank you for contributing!
+## Style Guidelines
+* Follow the existing code style in the project
+* Write meaningful commit messages
+* Keep code clean and well-commented
+* Test your code before submitting
 
-est
-Style Guidelines
-Follow the existing code style in the project
-Write meaningful commit messages
-Keep code clean and well-commented
-Test your code before submitting
-Questions?
-Feel free to open an issue with the question label if you have any questions.
+## Questions?
+Feel free to open an issue with the `question` label if you have any questions.
 
 Thank you for contributing!
