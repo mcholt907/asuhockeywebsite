@@ -50,7 +50,7 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
    npx jest --config jest.server.config.js
    ```
 
-GitHub Actions runs the build, a dependency audit, both unit test suites and the Chromium end-to-end tests on every pull request to `main`.
+GitHub Actions runs the build, both unit test suites and the Chromium end-to-end tests on every pull request to `main`. It also runs a dependency audit, which doesn't block merging.
 
 ## Style Guidelines
 * Follow the existing code style in the project

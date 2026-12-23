@@ -42,7 +42,7 @@ If port 5000 is already in use, set a different `PORT` in `.env` and change the 
 
 Before the first end-to-end run, and after upgrading `@playwright/test`, install its browsers with `npx playwright install chromium firefox`. Playwright starts both servers itself.
 
-GitHub Actions runs the build, `npm audit --audit-level=moderate`, both unit test suites and the Chromium end-to-end tests on every pull request to `main`. It also runs the server tests on Windows, because the data refresh runner depends on them there.
+GitHub Actions runs the build, both unit test suites and the Chromium end-to-end tests on every pull request to `main`. A separate `audit` job runs `npm audit --audit-level=moderate`; it isn't required for merging, so check it when it fails. It also runs the server tests on Windows, because the data refresh runner depends on them there.
 
 ## Render deployment
 
