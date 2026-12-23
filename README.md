@@ -22,7 +22,9 @@ node server.js   # Express backend on http://localhost:5000
 npm start        # Vite dev server on http://localhost:3000
 ```
 
-Open <http://localhost:3000>. The dev server forwards `/api/*` requests to the backend, so if you see `ECONNREFUSED` proxy errors, check that `node server.js` is running.
+Open <http://localhost:3000>. The dev server forwards `/api/*` requests to the backend, so if you see `ECONNREFUSED` proxy errors, check that `node server.js` is running. To test the backend on its own, open <http://localhost:5000/api/news>, which returns JSON.
+
+If port 5000 is already in use, set a different `PORT` in `.env` and change the `/api` proxy target in `vite.config.mjs` to match.
 
 ## Scripts
 
