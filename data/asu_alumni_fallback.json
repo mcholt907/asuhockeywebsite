@@ -154,11 +154,27 @@
       "league": "Denmark",
       "leagueUrl": "https://www.eliteprospects.com/league/denmark/stats",
       "isTotals": false,
-      "gp": "27",
+      "gp": "28",
       "g": "9",
       "a": "8",
       "tp": "17",
       "pim": "10"
+    },
+    {
+      "name": "Josh Doan",
+      "position": "W/C",
+      "playerUrl": "https://www.eliteprospects.com/player/201817/josh-doan",
+      "playerId": "201817",
+      "team": "Buffalo Sabres",
+      "teamUrl": "https://www.eliteprospects.com/team/53/buffalo-sabres",
+      "league": "NHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/nhl/stats",
+      "isTotals": false,
+      "gp": "37",
+      "g": "8",
+      "a": "8",
+      "tp": "16",
+      "pim": "16"
     },
     {
       "name": "Ryder Betzold",
@@ -225,18 +241,18 @@
       "pim": "0"
     },
     {
-      "name": "Josh Doan",
-      "position": "W/C",
-      "playerUrl": "https://www.eliteprospects.com/player/201817/josh-doan",
-      "playerId": "201817",
-      "team": "Buffalo Sabres",
-      "teamUrl": "https://www.eliteprospects.com/team/53/buffalo-sabres",
-      "league": "NHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/nhl/stats",
+      "name": "Joey Raats",
+      "position": "D",
+      "playerUrl": "https://www.eliteprospects.com/player/142426/joey-raats",
+      "playerId": "142426",
+      "team": "Fresno Falcons",
+      "teamUrl": "https://www.eliteprospects.com/team/49937/fresno-falcons",
+      "league": "FPHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/fphl/stats",
       "isTotals": false,
-      "gp": "36",
-      "g": "7",
-      "a": "7",
+      "gp": "16",
+      "g": "4",
+      "a": "10",
       "tp": "14",
       "pim": "16"
     },
@@ -271,22 +287,6 @@
       "a": "4",
       "tp": "13",
       "pim": "2"
-    },
-    {
-      "name": "Joey Raats",
-      "position": "D",
-      "playerUrl": "https://www.eliteprospects.com/player/142426/joey-raats",
-      "playerId": "142426",
-      "team": "Fresno Falcons",
-      "teamUrl": "https://www.eliteprospects.com/team/49937/fresno-falcons",
-      "league": "FPHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/fphl/stats",
-      "isTotals": false,
-      "gp": "15",
-      "g": "3",
-      "a": "10",
-      "tp": "13",
-      "pim": "16"
     },
     {
       "name": "Artem Shlaine",
@@ -1225,5 +1225,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-12-22T13:01:01.174Z"
+  "lastUpdated": "2026-12-23T13:01:06.772Z"
 }
