@@ -32,14 +32,31 @@ jobs:
       - name: Build
         run: CI=true npm run build
 
-      - name: Audit dependency vulnerabilities
-        run: npm audit --audit-level=moderate
-
       - name: Unit tests
         run: CI=true npm test -- --watchAll=false
 
       - name: Server tests
         run: npx jest --config jest.server.config.js --runInBand
+
+  # New advisories are published against unchanged code, so this job must not be
+  # a required check on main: when the audit was part of lint-and-unit, each one
+  # blocked every pull request, including the daily data refresh. A failure here
+  # still needs someone to look at it. It reads only the lockfile.
+  audit:
+    name: audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.22.1
+
+      - name: Audit dependency vulnerabilities
+        run: npm audit --audit-level=moderate --package-lock-only
 
   # The data-refresh runner is a Windows machine that runs this server suite
   # before every data commit, so a test that fails only on Windows silently
