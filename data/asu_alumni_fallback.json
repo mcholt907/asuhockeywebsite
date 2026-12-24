@@ -10,10 +10,10 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "29",
-      "g": "20",
+      "gp": "30",
+      "g": "21",
       "a": "34",
-      "tp": "54",
+      "tp": "55",
       "pim": "4"
     },
     {
@@ -26,7 +26,7 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "29",
+      "gp": "30",
       "g": "20",
       "a": "33",
       "tp": "53",
@@ -58,10 +58,10 @@
       "league": "Germany3",
       "leagueUrl": "https://www.eliteprospects.com/league/germany3/stats",
       "isTotals": false,
-      "gp": "24",
+      "gp": "25",
       "g": "8",
-      "a": "19",
-      "tp": "27",
+      "a": "20",
+      "tp": "28",
       "pim": "30"
     },
     {
@@ -175,22 +175,6 @@
       "a": "8",
       "tp": "16",
       "pim": "16"
-    },
-    {
-      "name": "Ryder Betzold",
-      "position": "F",
-      "playerUrl": "https://www.eliteprospects.com/player/577143/ryder-betzold",
-      "playerId": "577143",
-      "team": "Sioux Falls Stampede",
-      "teamUrl": "https://www.eliteprospects.com/team/904/sioux-falls-stampede",
-      "league": "USHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/ushl/stats",
-      "isTotals": false,
-      "gp": "29",
-      "g": "7",
-      "a": "9",
-      "tp": "16",
-      "pim": "10"
     },
     {
       "name": "Wade Murphy",
@@ -513,6 +497,22 @@
       "pim": "8"
     },
     {
+      "name": "Filips Buncis",
+      "position": "C",
+      "playerUrl": "https://www.eliteprospects.com/player/214275/filips-buncis",
+      "playerId": "214275",
+      "team": "Rungsted Seier Capital",
+      "teamUrl": "https://www.eliteprospects.com/team/140/rungsted-seier-capital",
+      "league": "Denmark",
+      "leagueUrl": "https://www.eliteprospects.com/league/denmark/stats",
+      "isTotals": false,
+      "gp": "21",
+      "g": "2",
+      "a": "6",
+      "tp": "8",
+      "pim": "6"
+    },
+    {
       "name": "Jack Becker",
       "position": "C/RW",
       "playerUrl": "https://www.eliteprospects.com/player/248382/jack-becker",
@@ -593,22 +593,6 @@
       "pim": "-"
     },
     {
-      "name": "Filips Buncis",
-      "position": "C",
-      "playerUrl": "https://www.eliteprospects.com/player/214275/filips-buncis",
-      "playerId": "214275",
-      "team": "Rungsted Seier Capital",
-      "teamUrl": "https://www.eliteprospects.com/team/140/rungsted-seier-capital",
-      "league": "Denmark",
-      "leagueUrl": "https://www.eliteprospects.com/league/denmark/stats",
-      "isTotals": false,
-      "gp": "20",
-      "g": "1",
-      "a": "6",
-      "tp": "7",
-      "pim": "6"
-    },
-    {
       "name": "Max Balinson",
       "position": "D",
       "playerUrl": "https://www.eliteprospects.com/player/190029/max-balinson",
@@ -618,7 +602,7 @@
       "league": "DEL2",
       "leagueUrl": "https://www.eliteprospects.com/league/del2/stats",
       "isTotals": false,
-      "gp": "20",
+      "gp": "21",
       "g": "1",
       "a": "6",
       "tp": "7",
@@ -1018,7 +1002,7 @@
       "league": "KHL",
       "leagueUrl": "https://www.eliteprospects.com/league/khl/stats",
       "isTotals": false,
-      "gp": "21",
+      "gp": "22",
       "g": "0",
       "a": "0",
       "tp": "0",
@@ -1225,5 +1209,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-12-23T13:01:06.772Z"
+  "lastUpdated": "2026-12-24T13:01:00.182Z"
 }
