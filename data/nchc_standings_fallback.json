@@ -1,13 +1,13 @@
 {
   "season": "2026-2027",
-  "lastUpdated": "2026-12-23T13:02:38.738Z",
+  "lastUpdated": "2026-12-24T13:02:40.155Z",
   "teams": [
     {
       "rank": "1",
-      "team": "Minnesota Duluth",
+      "team": "North Dakota",
       "pts": "21",
-      "confRecord": "7-2-1",
-      "overallRecord": "13-4-3",
+      "confRecord": "6-2-2",
+      "overallRecord": "11-6-2",
       "isASU": false
     },
     {
@@ -20,10 +20,10 @@
     },
     {
       "rank": "3",
-      "team": "North Dakota",
+      "team": "Minnesota Duluth",
       "pts": "21",
-      "confRecord": "6-2-2",
-      "overallRecord": "11-6-2",
+      "confRecord": "7-2-1",
+      "overallRecord": "13-4-3",
       "isASU": false
     },
     {
