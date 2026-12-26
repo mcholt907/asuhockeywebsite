@@ -64,7 +64,12 @@ function MobileBottomNav() {
     React.useEffect(() => {
         updateScrollHint();
         window.addEventListener('resize', updateScrollHint);
-        return () => window.removeEventListener('resize', updateScrollHint);
+        // Labels are wider in the fallback font, so measure again once the web font is in
+        document.fonts?.addEventListener('loadingdone', updateScrollHint);
+        return () => {
+            window.removeEventListener('resize', updateScrollHint);
+            document.fonts?.removeEventListener('loadingdone', updateScrollHint);
+        };
     }, [updateScrollHint]);
 
     return (
