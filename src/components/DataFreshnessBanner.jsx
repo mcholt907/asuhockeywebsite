@@ -1,6 +1,5 @@
 import { useLocation } from 'react-router-dom';
 import { useDataStatus } from '../hooks/queries/useDataStatus';
-import './DataStatusBanner.css';
 
 const pageDatasets = {
   '/': ['news', 'schedule', 'standings'],
@@ -26,9 +25,9 @@ function DataFreshnessBanner() {
   if (!relevant.length || (!isError && !affected.length)) return null;
 
   return (
-    <div className="container">
-      <div className="data-status-banner cache" role="status">
-        <svg className="warning-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <div className="page freshness-banner">
+      <div className="notice" role="status">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
         </svg>
         <span>

@@ -76,13 +76,13 @@ async function prerender() {
       await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle0', timeout: 30000 });
       
       // Wait extra 2000ms to ensure all React effect data parsing and rendering finishes
-      // Specifically looking for the .home-loading or .loading-message elements to disappear
+      // Specifically looking for the .loading-message elements to disappear
       await page.evaluate(() => {
         return new Promise(resolve => {
           let attempts = 0;
           const checkReady = setInterval(() => {
             attempts++;
-            const isLoading = document.querySelector('.home-loading, .loading-message, .page-container > p');
+            const isLoading = document.querySelector('.loading-message');
             // Give up waiting after 2.5 seconds (10 * 250ms)
             if (!isLoading || attempts > 10) {
               clearInterval(checkReady);

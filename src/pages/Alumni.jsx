@@ -2,6 +2,9 @@
 // V3: Displays all team entries per player with individual stats
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import PageHeader from '../components/PageHeader';
+import SegmentedControl from '../components/SegmentedControl';
+import TableScroll from '../components/TableScroll';
 import { useAlumni } from '../hooks/queries/useAlumni';
 import './Alumni.css';
 
@@ -23,22 +26,22 @@ function Alumni() {
 
     if (loading) {
         return (
-            <div className="page-container alumni-page">
-                <p className="loading-message">Tracking down the alumni...</p>
+            <div className="page">
+                <p className="loading-message" role="status">Tracking down the alumni…</p>
             </div>
         );
     }
 
     if (error) {
         return (
-            <div className="page-container alumni-page">
-                <p className="error-message">{error}</p>
+            <div className="page">
+                <p className="error-message" role="alert">{error}</p>
             </div>
         );
     }
 
     return (
-        <div className="page-container alumni-page">
+        <div className="page">
             <Helmet>
                 <title>ASU Hockey Alumni in the Pros & NHL | Forks Up Pucks</title>
                 <meta name="description" content="Where are they now? Follow former ASU Sun Devils Hockey players in their professional careers in the NHL, AHL, and overseas." />
@@ -59,57 +62,45 @@ function Alumni() {
                   })}
                 </script>
             </Helmet>
-            <div className="alumni-header">
-                <h1>ASU Hockey Alumni: Where Are They Now?</h1>
-                <p className="subtitle">Former Sun Devils Playing Professionally</p>
-            </div>
+            <PageHeader
+                title="ASU Hockey Alumni: Where Are They Now?"
+                subtitle="Former Sun Devils playing professionally"
+            >
+                <SegmentedControl
+                    label="Player type"
+                    options={[
+                        ['skaters', `Skaters (${uniqueCount(skaters)})`],
+                        ['goalies', `Goalies (${uniqueCount(goalies)})`],
+                    ]}
+                    value={activeTab}
+                    onChange={setActiveTab}
+                />
+            </PageHeader>
 
-            {/* Tab Toggle */}
-            <div className="alumni-controls">
-                <div className="position-filter">
-                    <button
-                        className={activeTab === 'skaters' ? 'active' : ''}
-                        onClick={() => setActiveTab('skaters')}
-                    >
-                        Skaters ({uniqueCount(skaters)})
-                    </button>
-                    <button
-                        className={activeTab === 'goalies' ? 'active' : ''}
-                        onClick={() => setActiveTab('goalies')}
-                    >
-                        Goalies ({uniqueCount(goalies)})
-                    </button>
-                </div>
-            </div>
-
-            {/* Alumni Table */}
-            <div className="alumni-content">
                 {currentList.length === 0 ? (
-                    <div className="no-data">
-                        <p>No {activeTab} found.</p>
-                    </div>
+                    <p className="empty-message">No {activeTab} found.</p>
                 ) : (
-                    <div className="alumni-table-container">
-                        <table className="alumni-table">
+                    <TableScroll label={`Alumni ${activeTab}`}>
+                        <table className="data-table alumni-table" aria-label={`Alumni ${activeTab}`}>
                             <thead>
                                 <tr>
-                                    <th className="rank-col">#</th>
-                                    <th>Player</th>
-                                    <th>Team</th>
-                                    <th>League</th>
+                                    <th scope="col" className="numeric"><abbr title="Rank">#</abbr></th>
+                                    <th scope="col" className="row-header">Player</th>
+                                    <th scope="col">Team</th>
+                                    <th scope="col">League</th>
                                     {activeTab === 'skaters' ? (
                                         <>
-                                            <th className="stat-col">GP</th>
-                                            <th className="stat-col">G</th>
-                                            <th className="stat-col">A</th>
-                                            <th className="stat-col">P</th>
-                                            <th className="stat-col">PIM</th>
+                                            <th scope="col" className="numeric">GP</th>
+                                            <th scope="col" className="numeric">G</th>
+                                            <th scope="col" className="numeric">A</th>
+                                            <th scope="col" className="numeric">P</th>
+                                            <th scope="col" className="numeric">PIM</th>
                                         </>
                                     ) : (
                                         <>
-                                            <th className="stat-col">GP</th>
-                                            <th className="stat-col">GAA</th>
-                                            <th className="stat-col">SV%</th>
+                                            <th scope="col" className="numeric">GP</th>
+                                            <th scope="col" className="numeric">GAA</th>
+                                            <th scope="col" className="numeric">SV%</th>
                                         </>
                                     )}
                                 </tr>
@@ -124,39 +115,38 @@ function Alumni() {
                                     return (
                                         <tr
                                             key={`${entry.playerId}-${entry.team}-${idx}`}
-                                            className={`${isPlayerContinuation ? 'continuation-row' : ''} ${isTotals ? 'totals-row' : ''}`}
+                                            className={isPlayerContinuation ? 'continuation-row' : undefined}
                                         >
-                                            <td className="rank-cell">
+                                            <td className="numeric">
                                                 {!isPlayerContinuation ? (
-                                                    <span className="rank-number">
+                                                    <>
                                                         {currentList.filter((e, i) =>
                                                             i < idx &&
                                                             (i === 0 || currentList[i - 1].playerId !== e.playerId)
-                                                        ).length + 1}.
-                                                    </span>
+                                                        ).length + 1}
+                                                    </>
                                                 ) : null}
                                             </td>
-                                            <td className="player-name-cell">
-                                                {!isPlayerContinuation ? (
-                                                    <a
-                                                        href={entry.playerUrl}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="player-link"
-                                                    >
-                                                        {entry.name} <span className="position-badge">({entry.position})</span>
-                                                    </a>
-                                                ) : null}
-                                            </td>
-                                            <td className="team-cell">
+                                            {/* Every row repeats the name for screen readers; only a
+                                                player's first row shows it. */}
+                                            <th scope="row" className="row-header">
+                                                {isPlayerContinuation ? (
+                                                    <span className="visually-hidden">{entry.name || prevEntry.name}</span>
+                                                ) : (
+                                                    <>
+                                                        <a href={entry.playerUrl} target="_blank" rel="noopener noreferrer">{entry.name}</a>
+                                                        {entry.position && <span className="secondary"> {entry.position}</span>}
+                                                    </>
+                                                )}
+                                            </th>
+                                            <td>
                                                 {isTotals ? (
-                                                    <span className="totals-label">totals</span>
+                                                    <strong>Total</strong>
                                                 ) : entry.teamUrl ? (
                                                     <a
                                                         href={entry.teamUrl}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="team-link"
                                                     >
                                                         {entry.team}
                                                     </a>
@@ -164,13 +154,12 @@ function Alumni() {
                                                     entry.team || '-'
                                                 )}
                                             </td>
-                                            <td className="league-cell">
+                                            <td>
                                                 {!isTotals && entry.leagueUrl ? (
                                                     <a
                                                         href={entry.leagueUrl}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="league-link"
                                                     >
                                                         {entry.league}
                                                     </a>
@@ -180,17 +169,17 @@ function Alumni() {
                                             </td>
                                             {activeTab === 'skaters' ? (
                                                 <>
-                                                    <td className="stat-cell">{entry.gp || '-'}</td>
-                                                    <td className="stat-cell">{entry.g || '-'}</td>
-                                                    <td className="stat-cell">{entry.a || '-'}</td>
-                                                    <td className={`stat-cell ${isTotals ? 'stat-highlight' : ''}`}>{entry.tp || '-'}</td>
-                                                    <td className="stat-cell">{entry.pim || '-'}</td>
+                                                    <td className="numeric">{entry.gp || '-'}</td>
+                                                    <td className="numeric">{entry.g || '-'}</td>
+                                                    <td className="numeric">{entry.a || '-'}</td>
+                                                    <td className="numeric">{entry.tp || '-'}</td>
+                                                    <td className="numeric">{entry.pim || '-'}</td>
                                                 </>
                                             ) : (
                                                 <>
-                                                    <td className="stat-cell">{entry.gp || '-'}</td>
-                                                    <td className="stat-cell">{entry.gaa || '-'}</td>
-                                                    <td className="stat-cell">{entry.svPct || '-'}</td>
+                                                    <td className="numeric">{entry.gp || '-'}</td>
+                                                    <td className="numeric">{entry.gaa || '-'}</td>
+                                                    <td className="numeric">{entry.svPct || '-'}</td>
                                                 </>
                                             )}
                                         </tr>
@@ -198,15 +187,14 @@ function Alumni() {
                                 })}
                             </tbody>
                         </table>
-                    </div>
+                    </TableScroll>
                 )}
-            </div>
 
             {/* Last Updated */}
             {data?.lastUpdated && (
-                <div className="last-updated">
-                    <p>Data from <a href="https://www.eliteprospects.com/team/18066/arizona-state-univ/where-are-they-now" target="_blank" rel="noopener noreferrer">Elite Prospects</a> • Last updated: {new Date(data.lastUpdated).toLocaleDateString()}</p>
-                </div>
+                <p className="footnote page-section">
+                    Data from <a href="https://www.eliteprospects.com/team/18066/arizona-state-univ/where-are-they-now" target="_blank" rel="noopener noreferrer">Elite Prospects</a> · Last updated: {new Date(data.lastUpdated).toLocaleDateString()}
+                </p>
             )}
         </div>
     );

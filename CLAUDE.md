@@ -132,6 +132,9 @@ Copy `.env.example` to `.env`; it covers the common settings. The optional seaso
 ## Frontend
 
 - For visual and layout fixes, use Playwright to take before and after screenshots, and diagnose the actual computed heights and dimensions before applying a fix rather than guessing at properties like `align-items`. The `/visualfix` skill has the workflow.
-- Use Barlow Condensed as the project typography (`var(--font-body)` and `var(--font-display)` in `src/App.css`), with the established weight and size scale, consistently across new components.
-- Below 780px the desktop nav gives way to `MobileBottomNav`.
+- `docs/plans/2026-12-26-design-system.md` is the design spec (Apple HIG as the base). Colors, spacing, text styles, corner radii and motion are tokens in `src/styles/tokens.css`; `src/styles/__tests__/design-system.test.js` fails on values outside them.
+- Build pages from the shared pieces first: classes in `src/styles/components.css` (`.card`, `.list`, `.grid`, `.data-table`, `.button`, `.notice`) and `PageHeader`, `SegmentedControl`, `SortableTable`, `TableScroll` and `ExternalLink` in `src/components/`. Page CSS only holds what is unique to that page.
+- Use Barlow Condensed through the `--type-*` text styles; don't set font sizes directly.
+- Every page follows the system's light or dark appearance. Check both.
+- Layout changes only at 600, 840 and 1200px. Below 840px the header nav gives way to `MobileBottomNav`; both read `src/config/navigation.js`.
 - Reference `public/` files with root-absolute paths (e.g. `/assets/flags/usa.svg`). Hero images are optimized WebP.

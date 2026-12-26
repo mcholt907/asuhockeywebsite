@@ -1,712 +1,75 @@
-/* Home.css — split-panel redesign with floating dark card on maroon background */
-
-/* ============================================
-   Page & Card
-   ============================================ */
-
-/* Maroon page background; cancel main's top/bottom padding */
-.home-page {
-  margin-top: -40px;
-  margin-bottom: -60px;
-  background: var(--asu-maroon);
-  padding: 20px;
-  box-sizing: border-box;
-  min-height: calc(100vh - var(--header-height));
+.home-page h2 {
+  margin-bottom: var(--space-4);
 }
 
-/* Single dark floating card containing the full hero + news */
-.home-card {
-  background: #0f0305;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.7);
+.home-page .grid {
+  row-gap: var(--section-gap);
 }
 
-/* ============================================
-   Zone 1: Hero Grid
-   ============================================ */
-
-.home-hero-grid {
-  display: grid;
-  grid-template-columns: 60fr 40fr;
-  min-height: calc(100vh - var(--header-height) - 20px);
-  overflow: hidden;
-}
-
-/* --- Left Panel --- */
-.hero-left {
+.hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  padding: 48px;
   overflow: hidden;
-  background: #0f0305;
+  min-height: 22rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: var(--radius-lg);
+  background: var(--brand);
 }
 
-.hero-left-bg {
+.hero img {
   position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  z-index: 0;
-  /* Soft vignette — dissolves photo edges into surrounding dark card */
-  mask-image:
-    linear-gradient(to right, black 70%, transparent 98%),
-    linear-gradient(to bottom, black 88%, transparent 100%),
-    linear-gradient(to top, black 94%, transparent 100%),
-    linear-gradient(to left, black 94%, transparent 100%);
-  mask-composite: intersect;
-  -webkit-mask-image:
-    linear-gradient(to right, black 70%, transparent 98%),
-    linear-gradient(to bottom, black 88%, transparent 100%),
-    linear-gradient(to top, black 94%, transparent 100%),
-    linear-gradient(to left, black 94%, transparent 100%);
-  -webkit-mask-composite: source-in;
 }
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0) 32%),
-    radial-gradient(
-      ellipse at 50% 45%,
-      rgba(0, 0, 0, 0) 25%,
-      rgba(0, 0, 0, 0.52) 100%
-    );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero-left-content {
+.hero-content {
   position: relative;
-  z-index: 2;
-  color: white;
+  padding: var(--space-16) var(--card-padding) var(--card-padding);
+  background: var(--photo-scrim);
 }
 
-.hero-matchup {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-bottom: 20px;
+.hero h1:not(.hero-matchup) {
+  font: var(--type-hero);
 }
 
-.hero-tagline {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  line-height: 1;
-}
-
-.hero-tagline-line1,
-.hero-tagline-line2 {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 6rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  color: white;
-  line-height: 0.95;
-}
-
-.hero-team {
-  font-size: clamp(1.8rem, 3.5vw, 4rem);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.hero-vs {
-  font-size: clamp(1rem, 1.8vw, 2rem);
-  font-style: italic;
-  color: var(--asu-gold);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.hero-opponent {
-  font-size: clamp(1.8rem, 3.5vw, 4rem);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.hero-game-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.75);
-  margin-bottom: 28px;
-  font-weight: 500;
-}
-
-.hero-separator {
-  color: var(--asu-gold);
+.hero p {
+  margin-top: var(--space-2);
 }
 
 .hero-actions {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 
-.btn-hero-primary {
-  padding: 10px 24px;
-  background: transparent;
-  color: var(--asu-gold);
-  border: 2px solid var(--asu-gold);
-  border-radius: 4px;
-  font-weight: 800;
-  text-decoration: none;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  transition: all 0.2s;
-}
-
-.btn-hero-primary:hover {
-  background: rgba(232, 168, 51, 0.15);
-  box-shadow: 0 4px 14px rgba(232, 168, 51, 0.3);
-}
-
-.btn-hero-secondary {
-  padding: 10px 24px;
-  background: transparent;
-  color: var(--asu-gold);
-  border: 2px solid var(--asu-gold);
-  border-radius: 4px;
-  font-weight: 800;
-  text-decoration: none;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  transition: all 0.2s;
-}
-
-.btn-hero-secondary:hover {
-  background: rgba(232, 168, 51, 0.15);
-  box-shadow: 0 4px 14px rgba(232, 168, 51, 0.3);
-}
-
-/* --- Right Panel --- */
-.hero-right {
-  background: #0f0305;
-  color: #e8e0e2;
-  overflow: visible;
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  border-left: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.right-matchup-header {
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.right-matchup-title {
-  font-size: clamp(1rem, 1.8vw, 1.5rem);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  color: white;
-  margin: 0 0 6px;
-  line-height: 1.1;
-}
-
-.right-matchup-meta {
-  font-size: 0.82rem;
-  color: var(--asu-gold);
-  margin: 0;
-  font-weight: 600;
-}
-
-.right-section-title {
-  font-size: 0.92rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--asu-gold);
-  margin: 0 0 10px;
-}
-
-/* Right news cards — 3 across in a row to match mockup */
-.right-news-cards {
+.home-season {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--section-gap);
 }
 
-.right-news-card {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 10px;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.03) 100%
-  );
-  border-radius: 5px;
-  text-decoration: none;
-  border-top: 2px solid rgba(232, 168, 51, 0.5);
-  transition:
-    border-color 0.15s,
-    background 0.15s;
-}
-
-.right-news-card:hover {
-  border-top-color: var(--asu-gold);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.right-news-source {
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--asu-gold);
-  font-weight: 700;
-}
-
-.right-news-title {
-  font-size: 0.98rem;
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.3;
-  font-weight: 500;
-}
-
-/* Right upcoming games — override UpcomingGames for dark panel */
-.right-upcoming-games .upcoming-games-widget {
-  background: transparent;
-}
-
-.right-upcoming-games .upcoming-games-widget ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.right-upcoming-games .upcoming-games-widget li {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.9);
-  padding: 10px;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.03) 100%
-  );
-  border-radius: 5px;
-  border-bottom: none;
-  border-top: 2px solid rgba(232, 168, 51, 0.5);
-}
-
-.right-upcoming-games .game-date-time-display {
-  color: var(--asu-gold);
-  font-weight: 600;
-}
-
-.right-upcoming-games .game-opponent-display {
-  color: white;
-  font-weight: 500;
-}
-
-.right-upcoming-games .game-location-display {
-  color: rgba(232, 224, 226, 0.6); /* 0.5 measured 4.33:1 */
-  font-size: 0.76rem;
-}
-
-.right-upcoming-games .loading-message,
-.right-upcoming-games .error-message,
-.right-upcoming-games .no-games {
-  font-size: 0.8rem;
-  color: rgba(232, 224, 226, 0.5);
-}
-
-/* Right team spotlight */
-.right-spotlight {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.right-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 12px 6px;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.03) 100%
-  );
-  border-radius: 5px;
-  border-top: 2px solid rgba(232, 168, 51, 0.5);
-}
-
-.right-stat-value {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: white;
-  line-height: 1;
-  margin-bottom: 4px;
-}
-
-.right-stat-label {
-  font-size: 0.64rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(232, 224, 226, 0.45);
-  text-align: center;
-}
-
-/* Right panel — Overall Record single card */
-.right-record-card {
-  display: inline-block;
-  padding: 10px 24px;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.03) 100%
-  );
-  border-radius: 5px;
-  border-top: 2px solid rgba(232, 168, 51, 0.5);
-  text-align: center;
-}
-
-.right-record-stats {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 12px;
-}
-
-.right-record-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.right-record-value {
-  font-size: 1.65rem;
-  font-weight: 700;
-  color: white;
-  line-height: 1;
-}
-
-.right-record-label {
-  font-size: 0.74rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(232, 224, 226, 0.6); /* 0.45 measured 3.69:1 */
-}
-
-.right-record-sep {
-  font-size: 0.9rem;
-  font-weight: 300;
-  color: rgba(232, 224, 226, 0.25);
-  margin-bottom: 14px;
-}
-
-.right-record-npi {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.right-record-npi-label {
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(232, 224, 226, 0.5);
-}
-
-.right-record-npi-value {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--asu-gold);
-}
-
-/* NCHC Standings widget */
-.right-standings {
-  overflow-x: auto;
-}
-
-.standings-widget-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-
-.standings-widget-table thead tr {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.standings-widget-table thead th {
-  padding: 4px 6px;
-  text-align: left;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgba(232, 224, 226, 0.6); /* 0.4 measured 3.12:1 */
-  white-space: nowrap;
-}
-
-.standings-widget-table thead th:first-child {
-  width: 20px;
-  text-align: center;
-}
-
-.standings-widget-table thead th:nth-child(3),
-.standings-widget-table thead th:nth-child(4),
-.standings-widget-table thead th:nth-child(5) {
-  text-align: right;
-}
-
-.standings-widget-table tbody tr {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  transition: background 0.12s;
-}
-
-.standings-widget-table tbody tr:last-child {
-  border-bottom: none;
-}
-
-.standings-widget-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.standings-widget-table tbody td {
-  padding: 4px 6px;
-  color: #e8e0e2;
-  white-space: nowrap;
-  font-size: 0.95rem;
-}
-
-.standings-widget-table tbody td:first-child {
-  text-align: center;
-  color: rgba(232, 224, 226, 0.4);
-  font-size: 0.85rem;
-}
-
-.standings-team-name {
-  max-width: 100px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 700;
-}
-
-.standings-widget-table tbody td:nth-child(3),
-.standings-widget-table tbody td:nth-child(4),
-.standings-widget-table tbody td:nth-child(5) {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  color: rgba(232, 224, 226, 0.65);
-}
-
-/* ASU row highlight — selector scoped to .standings-widget-table tbody to
-   match the specificity of the nth-child stat-column rules above and win
-   by source order without !important. */
-.standings-widget-table tbody .standings-asu-row td {
-  color: var(--asu-gold);
-  font-weight: 700;
-}
-
-.standings-asu-row .standings-team-name {
-  color: var(--asu-gold);
-}
-
-/* ============================================
-   Zone 2: News card row — inside the dark card
-   ============================================ */
-
-.home-news-row {
-  padding: 32px 28px 36px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.news-row-header {
+.home-record {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  padding-bottom: 14px;
-  position: relative;
+  text-align: center;
 }
 
-.news-row-header::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--gradient-gold);
-  border-radius: 10px;
-}
-
-.news-row-header h2 {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: white;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-
-.view-all-link {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.6);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.view-all-link:hover {
-  color: var(--asu-gold);
-}
-
-.news-row-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 14px;
-}
-
-/* Dark cards inside the dark card */
-.news-row-card {
+.home-record > div {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.03) 100%
-  );
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top: 2px solid rgba(232, 168, 51, 0.5);
-  text-decoration: none;
-  transition: all 0.2s;
+  flex: 1;
+  flex-direction: column-reverse;
 }
 
-.news-row-card:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--asu-gold);
+.home-record dt {
+  color: var(--label-secondary);
+  font: var(--type-subhead);
 }
 
-.news-row-source {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--asu-gold);
-}
-
-.news-row-title {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.4;
-  margin: 0;
-  flex-grow: 1;
-}
-
-.news-row-date {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.35);
-  margin-top: auto;
-}
-
-/* ============================================
-   Loading state
-   ============================================ */
-
-.home-loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: calc(100vh - var(--header-height));
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.6);
-  font-style: italic;
-  background: var(--asu-maroon);
-  margin-top: -40px;
-}
-
-/* ============================================
-   Responsive
-   ============================================ */
-
-@media (max-width: 900px) {
-  .home-page {
-    padding: 12px 12px 20px;
-  }
-
-  .home-hero-grid {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-
-  .hero-left {
-    height: 50vh;
-    min-height: 320px;
-    padding: 32px 24px;
-    align-items: flex-end;
-  }
-
-  .hero-right {
-    padding: 24px 20px;
-    border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .right-news-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .right-upcoming-games .upcoming-games-widget ul {
-    grid-template-columns: 1fr;
-  }
-
-  .home-news-row {
-    padding: 28px 20px 32px;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-left {
-    padding: 24px 16px;
-  }
-
-  .news-row-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .right-spotlight {
-    gap: 6px;
-  }
-
-  .right-stat-value {
-    font-size: 1rem;
-  }
+.home-record dd {
+  font: var(--type-title-1);
+  font-variant-numeric: tabular-nums;
 }

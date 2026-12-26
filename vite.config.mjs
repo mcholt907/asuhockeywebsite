@@ -14,6 +14,9 @@ export default defineConfig({
     // scripts/prerender.js (line 15) keep working unchanged.
     outDir: 'build',
     sourcemap: true,
+    // Browsers with native light-dark(). For older targets Vite rewrites it in
+    // a way that ignores .appearance-dark (src/styles/tokens.css).
+    cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5'],
     rolldownOptions: {
       output: {
         codeSplitting: {

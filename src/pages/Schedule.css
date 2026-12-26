@@ -1,464 +1,79 @@
-.schedule-page {
-  animation: fadeIn 0.6s ease;
-  padding-bottom: 60px;
-  font-family: var(--font-body);
+.schedule-page > section > h2 {
+  margin-bottom: var(--space-4);
 }
 
-.schedule-page h1 {
-  text-align: center;
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: var(--asu-maroon);
-  margin-bottom: 32px;
-  letter-spacing: -0.02em;
-}
-
-/* Team Record Card */
 .team-record {
+  width: 100%;
+}
+
+.team-record dl {
   display: flex;
-  justify-content: center;
-  margin-bottom: 48px;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-8);
 }
 
-.record-card {
-  background: linear-gradient(135deg, var(--white) 0%, #f8f9fb 100%);
-  border-radius: var(--border-radius-xl);
-  padding: 24px 32px 0;
-  box-shadow: var(--shadow-lg);
-  border: 2px solid var(--border-color);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  transition: all var(--transition-base);
-  min-width: 400px;
-}
-
-.record-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: var(--gradient-gold);
-}
-
-.record-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-2xl);
-  border-color: var(--asu-gold);
-}
-
-.record-label {
-  font-size: 0.8rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--asu-maroon);
-  opacity: 0.75; /* 0.6 measured 4.28:1 */
-  margin-bottom: 16px;
-}
-
-/* Record Grid — overall full-width + 3 sub-stats */
-.record-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  margin: 0 -32px;
-}
-
-.record-stat {
+.team-record dl > div {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px 16px 24px;
-  gap: 6px;
+  flex-direction: column-reverse;
 }
 
-/* Overall spans the full width */
-.record-stat.featured {
-  grid-column: 1 / -1;
-  padding: 22px 24px 20px;
-  background: linear-gradient(135deg, rgba(232, 168, 51, 0.13) 0%, rgba(232, 168, 51, 0.05) 100%);
+.team-record dt {
+  color: var(--label-secondary);
+  font: var(--type-subhead);
 }
 
-/* Sub-stats row: top border + left borders between cells */
-.record-stat.sub {
-  border-top: 1px solid var(--border-color);
-}
-
-.record-stat.sub:nth-child(n+3) {
-  border-left: 1px solid var(--border-color);
-}
-
-.record-stat-value {
-  font-size: 1.55rem;
-  font-weight: 500;
-  color: var(--asu-maroon);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.record-stat.featured .record-stat-value {
-  font-size: 2.2rem;
-}
-
-.record-stat-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-secondary);
-}
-
-.record-stat.featured .record-stat-label {
-  font-size: 0.72rem;
-}
-
-/* Schedule List - Modern Card Grid */
-.schedule-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 20px;
-  max-width: 900px;
-  margin: 0 auto;
+.team-record dd {
+  font: var(--type-title-2);
+  font-variant-numeric: tabular-nums;
 }
 
 .schedule-item {
-  background: linear-gradient(135deg, var(--white) 0%, #fafbfc 100%);
-  border-radius: var(--border-radius-lg);
-  padding: 14px 24px;
-  box-shadow: var(--shadow-md);
-  border: 2px solid var(--border-color);
-  transition: all var(--transition-base);
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 120px 1fr 200px auto;
-  gap: 20px;
-  align-items: center;
-}
-
-.schedule-item::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 5px;
-  background: var(--border-color);
-  opacity: 1;
-  transition: all var(--transition-base);
-}
-
-.schedule-item.home::before {
-  background: var(--asu-maroon);
-}
-
-.schedule-item.away::before {
-  background: var(--asu-gold);
-}
-
-.schedule-item:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-xl);
-}
-
-.schedule-item.home:hover {
-  border-color: var(--asu-maroon);
-}
-
-.schedule-item.away:hover {
-  border-color: var(--asu-gold);
-}
-
-.schedule-item:hover::before {
-  width: 6px;
-}
-
-/* Venue tag in date column */
-.game-venue-tag {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 2px 8px;
-  border-radius: 20px;
-  width: fit-content;
-}
-
-.game-venue-tag.home {
-  background: rgba(140, 29, 64, 0.1);
-  color: var(--asu-maroon);
-}
-
-.game-venue-tag.away {
-  background: rgba(232, 168, 51, 0.18);
-  color: #7A6100; /* #8B6F00 measured 4.04:1 */
-}
-
-/* Date & Time Column */
-.game-date-time {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  flex-wrap: wrap;
+  row-gap: 0;
 }
 
 .game-date {
-  font-weight: 800;
-  font-size: 1.2rem;
-  color: var(--asu-maroon);
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
+  flex: 0 0 3.5rem;
 }
 
-.game-time {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  font-weight: 600;
-  background: var(--light-bg);
-  padding: 4px 10px;
-  border-radius: 20px;
-}
-
-/* Game Info Column */
-.game-details {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-}
-
-.game-opponent {
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  letter-spacing: -0.01em;
-}
-
-.game-venue-vs {
-  font-size: 0.85rem;
-  font-weight: 600;
-  font-style: italic;
-  color: var(--text-secondary);
-  letter-spacing: 0;
-  flex-shrink: 0;
-}
-
-.game-notes {
-  font-size: 0.85rem;
-  font-style: italic;
-  color: var(--text-light);
-}
-
-.game-location {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-}
-
-
-/* Result Badge — W/L/T + score unified */
 .result-badge {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 10px;
-  line-height: 1;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 4.5rem;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--fill);
+  font: var(--type-headline);
+  font-variant-numeric: tabular-nums;
 }
 
 .result-badge-w {
-  background: var(--asu-maroon);
-  color: var(--white);
+  background: var(--tint);
+  color: var(--on-tint);
 }
 
-.result-badge-l {
-  background: #eef0f2;
-  color: var(--text-primary);
+.game-time {
+  font-variant-numeric: tabular-nums;
 }
 
-.result-badge-t {
-  background: rgba(232, 168, 51, 0.18);
-  color: #7A6100;
-}
-
-.result-badge-letter {
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.65;
-}
-
-.result-badge-score {
-  font-size: 1.35rem;
-  font-weight: 900;
-  letter-spacing: -0.03em;
-}
-
-/* Result + Links Column */
-.game-result-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-}
-
-.game-links {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-
-.game-link-pill {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  text-decoration: none;
-  padding: 3px 9px;
-  border-radius: 20px;
-  border: 1.5px solid var(--border-color);
-  letter-spacing: 0.03em;
-  transition: all 0.15s;
-}
-
-.game-link-pill:hover {
-  color: var(--asu-maroon);
-  border-color: var(--asu-maroon);
-  background: rgba(140, 29, 64, 0.05);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  /* Record Widget — tighter on mobile */
-  .team-record {
-    margin-bottom: 24px;
-  }
-
-  .record-card {
-    min-width: unset;
-    width: 100%;
-    padding: 14px 20px 0;
-  }
-
-  .record-label {
-    font-size: 0.72rem;
-    margin-bottom: 10px;
-  }
-
-  .record-grid {
-    margin: 0 -20px;
-  }
-
-  .record-stat {
-    padding: 12px 8px 14px;
-    gap: 4px;
-  }
-
-  .record-stat.featured {
-    padding: 14px 16px 12px;
-  }
-
-  .record-stat-value {
-    font-size: 1.2rem;
-  }
-
-  .record-stat.featured .record-stat-value {
-    font-size: 1.65rem;
-  }
-
-  .record-stat-label {
-    font-size: 0.6rem;
-  }
-
-  /* Schedule List */
-  .schedule-list {
-    gap: 10px;
-  }
-
-  /* Game Cards — 2-col: [date/opponent/location | result badge] */
-  .schedule-item {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "date   result"
-      "details result"
-      "location result";
-    gap: 4px 12px;
-    padding: 14px 14px 14px 16px;
-    align-items: start;
-  }
-
-  .game-date-time {
-    grid-area: date;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .game-details {
-    grid-area: details;
-    gap: 4px;
-  }
-
-  .game-location {
-    grid-area: location;
-    font-size: 0.82rem;
-    align-self: end;
-    padding-top: 4px;
-  }
-
-  .game-result-col {
-    grid-area: result;
-    align-self: center;
-    justify-content: center;
-  }
-
+/* Links drop to their own line under the matchup on phones */
+@media (width < 600px) {
   .game-links {
-    justify-content: flex-end;
+    order: 1;
+    width: 100%;
+    margin-block: var(--space-1) calc(-1 * var(--space-2));
+    padding-left: calc(3.5rem + var(--space-2));
   }
+}
 
-  .game-opponent {
-    font-size: 1.05rem;
-    gap: 6px;
+@media (width >= 840px) {
+  .team-record {
+    width: auto;
+    padding-block: var(--space-4);
   }
 
   .game-date {
-    font-size: 1rem;
-  }
-
-  .game-time {
-    font-size: 0.78rem;
-    padding: 2px 8px;
-  }
-
-  .game-venue-tag {
-    font-size: 0.6rem;
-    padding: 2px 6px;
-  }
-
-  .result-badge {
-    padding: 6px 12px;
-    gap: 6px;
-  }
-
-  .result-badge-score {
-    font-size: 1.1rem;
-  }
-
-  .schedule-item::before {
-    width: 100%;
-    height: 4px;
-    top: 0;
-    bottom: auto;
+    flex-basis: 6rem;
   }
 }

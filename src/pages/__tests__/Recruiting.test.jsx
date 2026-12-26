@@ -76,7 +76,7 @@ describe("Recruiting page", () => {
     expect(
       screen.queryByRole("button", { name: "2026-2027 Team" }),
     ).not.toBeInTheDocument();
-    expect(defaultTeam).toHaveClass("active");
+    expect(defaultTeam).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText("Marko Bilic")).toBeInTheDocument();
     expect(screen.getByText("Jimmy Egan")).toBeInTheDocument();
     expect(screen.queryByText("Rian Marquardt")).not.toBeInTheDocument();

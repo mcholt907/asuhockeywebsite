@@ -4,8 +4,10 @@ import { SEASON_SHORT } from "../../config/season";
 import { sources, players as sample } from "../../data/analyticsSnapshot";
 import { useStats } from "../../hooks/queries/useStats";
 import { currentSkaters, finishing, perGame } from "../../utils/analytics";
+import ExternalLink from "../../components/ExternalLink";
+import SegmentedControl from "../../components/SegmentedControl";
+import TableScroll from "../../components/TableScroll";
 import {
-  SourceLink,
   SourceNote,
   QueryMessage,
   iceTime,
@@ -83,7 +85,7 @@ function PlayerTable({ players, columns, defaultSort, archive = false }) {
   return (
     <>
       <div className="analytics-player-controls">
-        <label className="analytics-field">
+        <label className="field">
           Search players
           <input
             type="search"
@@ -92,7 +94,7 @@ function PlayerTable({ players, columns, defaultSort, archive = false }) {
             placeholder="Find a player…"
           />
         </label>
-        <label className="analytics-field">
+        <label className="field">
           Position
           <select
             value={position}
@@ -105,7 +107,7 @@ function PlayerTable({ players, columns, defaultSort, archive = false }) {
         </label>
         {!archive && (
           <>
-            <label className="analytics-field">
+            <label className="field">
               Minimum games
               <select
                 value={minimum}
@@ -117,7 +119,7 @@ function PlayerTable({ players, columns, defaultSort, archive = false }) {
                 <option value="15">15+</option>
               </select>
             </label>
-            <label className="analytics-field">
+            <label className="field">
               Minimum ice time
               <select
                 value={minutes}
@@ -133,81 +135,76 @@ function PlayerTable({ players, columns, defaultSort, archive = false }) {
             </label>
           </>
         )}
-        <span aria-live="polite">
+        <span className="footnote" aria-live="polite">
           {filtered.length} of {players.length}{" "}
           {archive ? "selected skaters" : "skaters"}
         </span>
       </div>
-      <section className="analytics-panel analytics-player-panel">
-        <div
-          className="analytics-table-scroll"
-          tabIndex="0"
-          role="region"
-          aria-label="Scrollable player statistics"
-        >
-          <table className="analytics-table" aria-label="Player analytics">
-            <thead>
-              <tr>
-                <th scope="col">Player</th>
-                {columns.map(([key, title, label]) => (
-                  <th
+      <TableScroll label="Scrollable player statistics">
+        <table className="data-table" aria-label="Player analytics">
+          <thead>
+            <tr>
+              <th scope="col" className="row-header">
+                Player
+              </th>
+              {columns.map(([key, title, label]) => (
+                <th
+                  key={key}
+                  scope="col"
+                  className="numeric"
+                  aria-sort={
+                    sort.key === key
+                      ? sort.descending
+                        ? "descending"
+                        : "ascending"
+                      : "none"
+                  }
+                >
+                  <button
+                    className="sort-button"
+                    onClick={() => setColumn(key)}
+                    aria-label={`Sort by ${label}`}
+                  >
+                    {title}
+                    <span aria-hidden="true">
+                      {sort.key === key ? (sort.descending ? "↓" : "↑") : "↕"}
+                    </span>
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((p) => (
+              <tr key={p.name}>
+                <th scope="row" className="row-header">
+                  {p.name}
+                  <span className="row-detail">
+                    {p.position === "F" ? "Forward" : "Defense"}
+                  </span>
+                </th>
+                {columns.map(([key, , , format]) => (
+                  <td
                     key={key}
-                    scope="col"
-                    aria-sort={
-                      sort.key === key
-                        ? sort.descending
-                          ? "descending"
-                          : "ascending"
-                        : "none"
+                    className={
+                      key === "finish" && p.finish >= 0
+                        ? "numeric analytics-positive"
+                        : "numeric"
                     }
                   >
-                    <button
-                      onClick={() => setColumn(key)}
-                      aria-label={`Sort by ${label}`}
-                    >
-                      {title}
-                      <span aria-hidden="true">
-                        {sort.key === key
-                          ? sort.descending
-                            ? " ↓"
-                            : " ↑"
-                          : " ↕"}
-                      </span>
-                    </button>
-                  </th>
+                    {p[key] == null ? "—" : format ? format(p[key]) : p[key]}
+                  </td>
                 ))}
               </tr>
-            </thead>
-            <tbody>
-              {filtered.map((p) => (
-                <tr key={p.name}>
-                  <th scope="row">
-                    {p.name}
-                    <span>{p.position === "F" ? "Forward" : "Defense"}</span>
-                  </th>
-                  {columns.map(([key, , , format]) => (
-                    <td
-                      key={key}
-                      className={
-                        key === "finish" && p.finish >= 0
-                          ? "analytics-positive"
-                          : undefined
-                      }
-                    >
-                      {p[key] == null ? "—" : format ? format(p[key]) : p[key]}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </table>
         {filtered.length === 0 && (
-          <p className="analytics-empty" role="status">
+          <p className="empty-message" role="status">
             No players match these filters.
           </p>
         )}
-      </section>
+      </TableScroll>
     </>
   );
 }
@@ -242,13 +239,10 @@ function PlayerComparison({ skaters, per60 }) {
   const options = [...skaters].sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <section
-      aria-label="Compare skaters"
-      className="analytics-panel analytics-compare"
-    >
+    <section aria-label="Compare skaters" className="card analytics-compare">
       <div className="analytics-compare-controls">
         {[left, right].map((player, i) => (
-          <label key={i} className="analytics-field">
+          <label key={i} className="field">
             <select
               aria-label={i ? "Second skater" : "First skater"}
               title={player.name}
@@ -261,7 +255,7 @@ function PlayerComparison({ skaters, per60 }) {
                 </option>
               ))}
             </select>
-            <span>
+            <span className="footnote">
               {player.position === "F" ? "Forward" : "Defense"} ·{" "}
               {player.gp ?? "—"} GP · {player.points ?? "—"} pts
             </span>
@@ -306,7 +300,7 @@ function PlayerComparison({ skaters, per60 }) {
           })}
         </tbody>
       </table>
-      <p className="analytics-footnote">
+      <p className="footnote">
         Bars scale to the higher value in each row. Shots are on goal.
         {per60 && " PIM means penalty minutes."} A dash marks unavailable
         values.
@@ -330,7 +324,7 @@ export function CurrentPlayers() {
 
   return (
     <>
-      <div className="analytics-section-heading">
+      <div className="section-header">
         <div>
           <h2>{skaters.length >= 2 ? "Compare skaters" : "Skater rates"}</h2>
           <p>
@@ -339,23 +333,20 @@ export function CurrentPlayers() {
               : "Compare production per appearance or switch to per 60 minutes to account for playing time."}
           </p>
         </div>
-        <div
-          role="group"
-          aria-label="Skater rates"
-          className="analytics-periods analytics-options"
-        >
-          <button aria-pressed={!per60} onClick={() => setPer60(false)}>
-            Per game
-          </button>
-          <button aria-pressed={per60} onClick={() => setPer60(true)}>
-            Per 60 min
-          </button>
-        </div>
+        <SegmentedControl
+          label="Skater rates"
+          options={[
+            [false, "Per game"],
+            [true, "Per 60 min"],
+          ]}
+          value={per60}
+          onChange={setPer60}
+        />
       </div>
       {skaters.length >= 2 && (
         <PlayerComparison skaters={skaters} per60={per60} />
       )}
-      <p className="analytics-footnote">
+      <p className="footnote analytics-source">
         Time on ice (TOI) uses minutes and seconds across all situations. We
         estimate season TOI from the reported average × games played. Per-60
         rates require positive ice time.
@@ -363,7 +354,7 @@ export function CurrentPlayers() {
       <SourceNote dataset="stats" failedRefresh={query.isError}>
         College Hockey News via <Link to="/stats">ASU player stats</Link>
       </SourceNote>
-      <div className="analytics-section-heading analytics-leaderboard">
+      <div className="section-header page-section">
         <h2>
           {per60
             ? "Skater production per 60 minutes"
@@ -382,10 +373,10 @@ export function CurrentPlayers() {
 export function ArchivePlayers() {
   return (
     <>
-      <div className="analytics-section-heading">
+      <div className="section-header">
         <div>
           <h2>Who is creating offense?</h2>
-          <p>Eight selected skaters • season totals • all situations</p>
+          <p>Eight selected skaters · season totals · all situations</p>
         </div>
       </div>
       <PlayerTable
@@ -394,8 +385,8 @@ export function ArchivePlayers() {
         defaultSort="attemptsPerGame"
         archive
       />
-      <div className="analytics-player-explain">
-        <section className="analytics-panel">
+      <div className="grid page-section">
+        <section className="card span-12 analytics-prose">
           <h3>Volume and finishing</h3>
           <p>
             Attempts per game shows how often a player shoots, including misses
@@ -408,7 +399,7 @@ export function ArchivePlayers() {
             performance.
           </p>
         </section>
-        <section className="analytics-panel">
+        <section className="card span-12 analytics-prose">
           <h3>Individual attempts ≠ on-ice Corsi</h3>
           <p>
             These attempts belong to the shooter. They do not include all events
@@ -422,12 +413,12 @@ export function ArchivePlayers() {
           </p>
         </section>
       </div>
-      <p className="analytics-source-line">
+      <p className="footnote analytics-source">
         Sources:{" "}
-        <SourceLink href={sources.players}>CHN player totals</SourceLink> ·{" "}
-        <SourceLink href={sources.advanced}>
+        <ExternalLink href={sources.players}>CHN player totals</ExternalLink> ·{" "}
+        <ExternalLink href={sources.advanced}>
           CHN individual attempts & xG
-        </SourceLink>
+        </ExternalLink>
       </p>
     </>
   );

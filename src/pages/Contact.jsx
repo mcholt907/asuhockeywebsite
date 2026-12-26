@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import PageHeader from '../components/PageHeader';
 import './Contact.css';
+
+const details = [
+  ['Mailing address', <>ASU Hockey Fan Site<br />123 Sun Devil Way<br />Tempe, AZ 85281</>],
+  ['Email', 'contact@asuhockeyfans.com'],
+  ['Phone', '(480) 123-4567'],
+];
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -17,7 +24,7 @@ function Contact() {
   };
 
   return (
-    <div className="contact-page">
+    <div className="page contact-page">
       <Helmet>
         <title>Contact Us | Forks Up Pucks</title>
         <meta name="description" content="Get in touch with the team behind Forks Up Pucks for inquiries, feedback, or to contribute to our ASU Hockey coverage." />
@@ -26,87 +33,69 @@ function Contact() {
         <meta property="og:url" content="https://forksuppucks.com/contact" />
         <link rel="canonical" href="https://forksuppucks.com/contact" />
       </Helmet>
-      <h1>Contact Forks Up Pucks</h1>
-      
-      <div className="contact-container">
-        <div className="contact-info">
-          <h2>Get in Touch</h2>
-          <div className="info-item">
-            <i className="fa fa-map-marker"></i>
-            <div>
-              <h4>Mailing Address</h4>
-              <p>
-                ASU Hockey Fan Site<br />
-                123 Sun Devil Way<br />
-                Tempe, AZ 85281
-              </p>
-            </div>
-          </div>
-          <div className="info-item">
-            <i className="fa fa-envelope"></i>
-            <div>
-              <h4>Email</h4>
-              <p>contact@asuhockeyfans.com</p>
-            </div>
-          </div>
-          <div className="info-item">
-            <i className="fa fa-phone"></i>
-            <div>
-              <h4>Phone</h4>
-              <p>(480) 123-4567</p>
-            </div>
-          </div>
-        </div>
+      <PageHeader title="Contact Forks Up Pucks" />
 
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="name">Name</label>
+      <div className="grid">
+        <section className="card span-8">
+          <h2>Get in Touch</h2>
+          <dl>
+            {details.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <form className="card span-16" onSubmit={handleSubmit}>
+          <label className="field">
+            Name
             <input
               type="text"
-              id="name"
+              autoComplete="name"
               value={formData.name}
               onChange={(e) => setFormData({...formData, name: e.target.value})}
               required
             />
-          </div>
-          <div className="form-group">
-            <label htmlFor="email">Email</label>
+          </label>
+          <label className="field">
+            Email
             <input
               type="email"
-              id="email"
+              autoComplete="email"
               value={formData.email}
               onChange={(e) => setFormData({...formData, email: e.target.value})}
               required
             />
-          </div>
-          <div className="form-group">
-            <label htmlFor="message">Message</label>
+          </label>
+          <label className="field">
+            Message
             <textarea
-              id="message"
               value={formData.message}
               onChange={(e) => setFormData({...formData, message: e.target.value})}
               rows="6"
               required
             ></textarea>
-          </div>
-          <button type="submit" className="submit-btn">
+          </label>
+          <button type="submit" className="button button--filled">
             Send Message
           </button>
         </form>
       </div>
 
-      <div className="arena-map">
-        <h2>Mullett Arena Location</h2>
+      <section className="page-section">
+        <div className="section-header">
+          <h2>Mullett Arena Location</h2>
+        </div>
         <iframe
           title="Mullett Arena Map"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.238029968545!2d-111.9265846848009!3d33.4245809807803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x872b08d9c2d0f8a5%3A0x4e4577674e4982a7!2sMullett%20Arena!5e0!3m2!1sen!2sus!4v1624567890123!5m2!1sen!2sus"
           width="100%"
-          height="450"
-          style={{border:0}}
           allowFullScreen=""
           loading="lazy"
         ></iframe>
-      </div>
+      </section>
     </div>
   );
 }
