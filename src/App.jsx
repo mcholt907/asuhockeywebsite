@@ -44,7 +44,7 @@ function AppInner() {
       <div className="app">
         <a href="#main-content" className="button button--filled skip-to-main">Skip to main content</a>
 
-        <header className="app-header">
+        <header className="app-header appearance-dark">
           <div className="page app-header-inner">
             <Link to="/" className="brand">
               <img src="/assets/asu-hockey-logo.webp" alt="ASU Hockey" width="67" height="130" />
