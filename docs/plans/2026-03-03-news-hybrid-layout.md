@@ -1,5 +1,7 @@
 # News Page Hybrid Layout Implementation Plan
 
+> **The look described here has been replaced** by the [design system](2026-12-26-design-system.md) (December 2026). Don't reuse the colors, sizes or CSS below. The rest is kept as a record.
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Replace the single article list below the hero with a magazine-style hybrid: asymmetric card row → 3-column compact grid → list for older articles.

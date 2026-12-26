@@ -1,5 +1,7 @@
 # Homepage Redesign — Design Doc
 
+> **The look described here has been replaced** by the [design system](2026-12-26-design-system.md) (December 2026). Don't reuse the colors, sizes or CSS below. The rest is kept as a record.
+
 **Date:** 2026-02-20
 **Scope:** Home page (first phase of full site redesign — other pages follow)
 

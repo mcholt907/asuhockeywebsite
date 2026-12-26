@@ -80,6 +80,58 @@ The header is a jersey stripe: 8px gold, 4px white, a maroon band with the logo 
 - One filled button per view. Other actions are tinted or plain.
 - Everything pressable has a pressed state and a visible focus ring. Links that leave the site carry an arrow and say so to screen readers.
 
+## Color roles
+
+Pick a color by what it does. Each one adapts to light and dark by itself.
+
+| Token | Use |
+| --- | --- |
+| `--bg`, `--surface`, `--fill` | Page, card, and quiet fill inside a card or control |
+| `--label`, `--label-secondary` | Main and supporting text |
+| `--separator`, `--control-border` | Lines between rows; borders of text fields and menus |
+| `--tint`, `--on-tint`, `--tint-fill` | Links, selection and main actions; text on a tint; soft tint behind a button or highlighted row |
+| `--brand` | The maroon header band and score card, always with `.appearance-dark` |
+| `--jersey-gold`, `--jersey-white`, `--jersey-knit` | The header stripe only |
+| `--data-asu`, `--data-opponent` | Chart marks |
+| `--positive`, `--warning-fill`, `--warning-label` | Good results and warnings |
+
+## Shared pieces
+
+Look here before writing page CSS. Components are in `src/components/`, classes in `src/styles/components.css`.
+
+| Need | Use |
+| --- | --- |
+| Page container | `.page` |
+| Page title, with one control at the right | `PageHeader` |
+| Section title, with an optional control | `.section-header` |
+| Columns | `.grid` with `.span-m-*` from 600px, `.span-*` from 840px and `.span-l-*` from 1200px |
+| Card | `.card`; `.card--flush` for edge-to-edge content; `.card--brand` with `.appearance-dark` for maroon |
+| Rows of links or facts | `.list` with `.list-row`, `.row-title` and `.row-detail` |
+| Table | `TableScroll` around `.data-table`, with `.numeric` on number columns and `.row-header` on the row name; `SortableTable` when columns sort |
+| Two to five related views | `SegmentedControl` |
+| Longer choice or text input | `.field` |
+| Action | `.button`, `.button--filled` for the main one, `.button--plain` for minor ones |
+| Link to another site | `ExternalLink` |
+| Player photo or position letter | `.player-identity` with `.player-photo-frame` |
+| Short label, small print, chart key | `.tag`, `.footnote`, `.legend` |
+| Warning | `.notice` |
+| Loading, error or nothing to show | `.loading-message`, `.error-message`, `.empty-message` |
+
+## Adding or changing a page
+
+1. Start with `.page` and `PageHeader`, then compose the shared pieces. Page CSS holds only what is unique to that page.
+2. If two pages need the same thing, move it to `components.css` or `src/components/` and add it to the table above.
+3. If no token fits, first try the nearest one. Add a token only for a new role, with a light and a dark value, and record it here.
+4. A new page also needs a route in `src/App.jsx`, an entry in `src/config/navigation.js`, an icon in `MobileBottomNav.jsx`, its path in `scripts/prerender.js`, and an entry in `server/services/sitemap-metadata.js`. The tab bar is full at eight items, so decide what a ninth replaces.
+
+Check before shipping:
+
+- Light and dark, at 375, 840 and 1440px, with nothing scrolling sideways except wide tables and the tab bar.
+- Every control works by keyboard with a visible focus ring, and is at least 44×44px.
+- Text contrast on every surface it sits on.
+- The loading, error and empty states.
+- `npm test -- --testPathPatterns="design-system"` passes. It covers values, breakpoints and undefined tokens. It can't judge layout, contrast or wording.
+
 ## Where each rule comes from
 
 | Source | Taken | Not used |

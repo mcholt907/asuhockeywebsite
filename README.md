@@ -133,4 +133,5 @@ Several season constants change together, and the recruiting data has to be refr
 - [ENVIRONMENT_SETUP.md](ENVIRONMENT_SETUP.md) — environment variables
 - [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) — Render service and custom domain
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md)
+- [Design system](docs/plans/2026-12-26-design-system.md) — spacing, type, color, shared components and how to add a page
 - `docs/plans/` — design documents for past features
