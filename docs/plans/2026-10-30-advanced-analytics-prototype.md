@@ -1,5 +1,7 @@
 # Advanced analytics prototype
 
+> **The look described here has been replaced** by the [design system](2026-12-26-design-system.md) (December 2026). Don't reuse the colors, sizes or CSS below. The rest is kept as a record.
+
 ## Scope and design
 
 Build a reviewable React prototype at `/analytics`, in the existing Vite app. Use Barlow Condensed, maroon and gold, readable white chart panels, and an ice-rink motif. Four button-switched views cover team territorial control, game performance, individual offense, and methodology. Default to a completed 2025–26 season snapshot; label it throughout as historical and manually verified on October 30, 2026. No new scraping or live-data claims.

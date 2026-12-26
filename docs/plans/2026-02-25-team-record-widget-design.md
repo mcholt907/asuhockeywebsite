@@ -1,5 +1,7 @@
 # Team Record Widget — USCHO Enrichment Design
 
+> **The look described here has been replaced** by the [design system](2026-12-26-design-system.md) (December 2026). Don't reuse the colors, sizes or CSS below. The rest is kept as a record.
+
 **Goal:** Add Overall, NCHC, Home, and Away records to the Schedule page record widget, sourced from USCHO.
 
 **Architecture:** Scrape USCHO record data inside the existing `fetchScheduleData()` flow and store it alongside the games array in the schedule cache. No new endpoint or cache file needed.

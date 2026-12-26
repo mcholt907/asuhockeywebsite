@@ -1,5 +1,7 @@
 # Performance Optimization — Design
 
+> **The look described here has been replaced** by the [design system](2026-12-26-design-system.md) (December 2026). Don't reuse the colors, sizes or CSS below. The rest is kept as a record.
+
 **Date:** 2026-02-28
 **Baseline:** PageSpeed mobile score 71 — LCP 7.2s (poor), FCP 2.6s, Speed Index 4.0s
 

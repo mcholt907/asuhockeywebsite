@@ -1,5 +1,7 @@
 # Homepage Redesign Implementation Plan
 
+> **The look described here has been replaced** by the [design system](2026-12-26-design-system.md) (December 2026). Don't reuse the colors, sizes or CSS below. The rest is kept as a record.
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Replace the Home page with a full-viewport split-panel layout — dramatic broadcast-style hero on the left, dark sidebar with news/schedule/stats on the right, followed by a below-fold news card row.

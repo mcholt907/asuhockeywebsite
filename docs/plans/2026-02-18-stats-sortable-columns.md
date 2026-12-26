@@ -1,5 +1,7 @@
 # Stats Sortable Columns Implementation Plan
 
+> **The look described here has been replaced** by the [design system](2026-12-26-design-system.md) (December 2026). Don't reuse the colors, sizes or CSS below. The rest is kept as a record.
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Add clickable column-header sorting to the Skaters and Goalies tables on the Stats page, with per-tab independent sort state and a default sort of Points descending for skaters and GP descending for goalies.

@@ -54,6 +54,7 @@ GitHub Actions runs the build, both unit test suites and the Chromium end-to-end
 
 ## Style Guidelines
 * Follow the existing code style in the project
+* For anything visible, follow the [design system](docs/plans/2026-12-26-design-system.md) and use its shared components
 * Write meaningful commit messages
 * Keep code clean and well-commented
 * Test your code before submitting

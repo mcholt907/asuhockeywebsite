@@ -1,5 +1,7 @@
 # Performance Optimization Implementation Plan
 
+> **The look described here has been replaced** by the [design system](2026-12-26-design-system.md) (December 2026). Don't reuse the colors, sizes or CSS below. The rest is kept as a record.
+
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Improve mobile PageSpeed score from 71 to ~88–92 by converting a 530 KiB PNG header image to WebP, removing unused preconnect hints, promoting the LCP image to a first-class `<img>` element, and narrowing the browserslist polyfill target.
