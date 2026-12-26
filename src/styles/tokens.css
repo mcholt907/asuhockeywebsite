@@ -68,6 +68,12 @@
   --brand: #43141a;
   --brand-separator: #79454e;
 
+  /* The jersey stripe in the header: gold, white, maroon (--brand), white,
+     gold. The knit is one repeating stitch drawn over all five bands. */
+  --jersey-gold: #e8a833;
+  --jersey-white: #f7f2f3;
+  --jersey-knit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='4'%3E%3Cpath fill='none' stroke='%23000' stroke-opacity='.17' stroke-width='.8' d='M0 0V4M5 0V4'/%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='1.1' stroke-linecap='round' d='M1 -3.2L2.1 0M1 0.8L2.1 4M4 -3.2L2.9 0M4 0.8L2.9 4'/%3E%3C/svg%3E");
+
   /* Color: data and status. Checked for contrast and color blindness. */
   --data-asu: light-dark(#8c2347, #c94f76);
   --data-opponent: light-dark(#b17a1c, #c98f2a);
@@ -123,6 +129,7 @@
   :root {
     --label-secondary: var(--label);
     --separator: var(--control-border);
+    --jersey-knit: none;
     --material: var(--surface);
     --material-blur: none;
   }

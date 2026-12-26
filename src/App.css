@@ -26,14 +26,21 @@
   transform: none;
 }
 
-/* The bar floats over content, so it is the only layer that uses the
-   translucent material (with the tab bar and notifications). */
+/* The jersey stripe is the site's signature: 8px gold and 4px white on each
+   side of the maroon band that holds the navigation. */
 .app-header {
   z-index: 10;
-  border-bottom: 1px solid var(--separator);
-  background: var(--material);
-  -webkit-backdrop-filter: var(--material-blur);
-  backdrop-filter: var(--material-blur);
+  padding-block: var(--space-3);
+  background:
+    var(--jersey-knit),
+    linear-gradient(
+      var(--jersey-gold) 0 var(--space-2),
+      var(--jersey-white) var(--space-2) var(--space-3),
+      var(--brand) var(--space-3) calc(100% - var(--space-3)),
+      var(--jersey-white) calc(100% - var(--space-3))
+        calc(100% - var(--space-2)),
+      var(--jersey-gold) calc(100% - var(--space-2))
+    );
 }
 
 .app-header-inner {
