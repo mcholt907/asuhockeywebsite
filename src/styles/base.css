@@ -1,0 +1,143 @@
+/* Element defaults. Text styles are set here once; pages only place things. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--control-border) transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--label);
+  font: var(--type-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1 {
+  font: var(--type-title-1);
+}
+
+h2 {
+  font: var(--type-title-2);
+}
+
+h3 {
+  font: var(--type-title-3);
+}
+
+h4 {
+  font: var(--type-headline);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+small {
+  font: var(--type-caption);
+}
+
+strong {
+  font-weight: var(--weight-semibold);
+}
+
+a {
+  color: var(--tint);
+  text-underline-offset: 0.15em;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+button,
+select,
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* Press state for everything that responds to a tap */
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--motion-fast);
+}
+
+a:active,
+button:not(:disabled):active,
+summary:active {
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tint);
+  outline-offset: 2px;
+}
+
+:target {
+  scroll-margin-top: var(--space-16);
+}
+
+@media (width >= 840px) {
+  h1 {
+    font: var(--type-display);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,129 @@
+/* Design tokens: the only place raw colors, sizes and radii are defined.
+   Rules and sources: docs/plans/2026-12-26-design-system.md.
+   src/styles/__tests__/design-system.test.js fails on values outside them. */
+
+:root {
+  /* Follow the system appearance. light-dark() resolves against the nearest
+     color-scheme, so .appearance-dark flips every token inside it. */
+  color-scheme: light dark;
+
+  /* Spacing: one scale, 4px steps on an 8px rhythm */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --space-12: 3rem; /* 48 */
+  --space-16: 4rem; /* 64 */
+
+  /* Layout: values change only at 600, 840 and 1200px */
+  --page-width: 75rem;
+  --measure: 52ch; /* running text: about 60 characters a line */
+  --page-margin: var(--space-4);
+  --gutter: var(--space-4);
+  --card-padding: var(--space-4);
+  --section-gap: var(--space-8);
+  --control-size: 2.75rem; /* 44: smallest touch target */
+  --tab-bar-height: 3.75rem; /* 60 */
+
+  /* Text styles: Apple HIG sizes, line heights on the 4px grid */
+  --font-body:
+    "Barlow Condensed", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-body);
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --type-caption: 400 0.8125rem/1rem var(--font-body); /* 13/16 */
+  --type-subhead: 400 0.9375rem/1.25rem var(--font-body); /* 15/20 */
+  --type-body: 400 1.0625rem/1.5rem var(--font-body); /* 17/24 */
+  --type-headline: 600 1.0625rem/1.5rem var(--font-body); /* 17/24 */
+  --type-title-3: 600 1.375rem/1.75rem var(--font-display); /* 22/28 */
+  --type-title-2: 700 1.75rem/2rem var(--font-display); /* 28/32 */
+  --type-title-1: 700 2.125rem/2.5rem var(--font-display); /* 34/40 */
+  --type-display: 700 3rem/3.25rem var(--font-display); /* 48/52 */
+  --type-hero: 700 clamp(3rem, 6vw, 5rem)/1 var(--font-display); /* Home photo only */
+
+  /* Shape */
+  --radius-sm: 4px; /* marks, flags */
+  --radius-md: 8px; /* media and fills inside a card */
+  --radius-lg: 16px; /* cards */
+  --radius-full: 999px; /* controls */
+
+  /* Color: surfaces and labels */
+  --bg: light-dark(#f4f0f1, #120b0d);
+  --surface: light-dark(#ffffff, #211518);
+  --fill: light-dark(#ebe5e7, #3a2a2e);
+  --label: light-dark(#241317, #f7f2f3);
+  --label-secondary: light-dark(#665b60, #b8abaf);
+  --separator: light-dark(#e2dbdd, #3d2e32);
+  --control-border: light-dark(#8f8186, #8f8186);
+
+  /* Color: tint marks what is interactive or selected */
+  --tint: light-dark(#8c2347, #e8a833);
+  --on-tint: light-dark(#ffffff, #241317);
+  --tint-fill: light-dark(#f6e9ed, #3b2b18);
+
+  /* Color: brand surface, always shown in the dark appearance */
+  --brand: #43141a;
+  --brand-separator: #79454e;
+
+  /* Color: data and status. Checked for contrast and color blindness. */
+  --data-asu: light-dark(#8c2347, #c94f76);
+  --data-opponent: light-dark(#b17a1c, #c98f2a);
+  --positive: light-dark(#266549, #7ccca4);
+  --warning-fill: light-dark(#fcf1da, #3a2c14);
+  --warning-label: light-dark(#624719, #f3d08a);
+
+  /* Depth: only layers that float above content cast a shadow */
+  --material: color-mix(in srgb, var(--surface) 82%, transparent);
+  --material-blur: blur(20px) saturate(180%);
+  --shadow-float: 0 8px 32px rgb(18 11 13 / 0.24);
+  /* Fades out over the 64px of padding above the text it protects */
+  --photo-scrim: linear-gradient(
+    to top,
+    rgb(18 11 13 / 0.88),
+    rgb(18 11 13 / 0.72) calc(100% - var(--space-16)),
+    rgb(18 11 13 / 0)
+  );
+
+  /* Motion */
+  --motion-fast: 150ms ease-out;
+  --motion-base: 250ms ease-out;
+}
+
+@media (width >= 600px) {
+  :root {
+    --page-margin: var(--space-6);
+  }
+}
+
+@media (width >= 840px) {
+  :root {
+    --page-margin: var(--space-8);
+    --card-padding: var(--space-6);
+    --section-gap: var(--space-12);
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    --gutter: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --material: var(--surface);
+    --material-blur: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --label-secondary: var(--label);
+    --separator: var(--control-border);
+    --material: var(--surface);
+    --material-blur: none;
+  }
+}

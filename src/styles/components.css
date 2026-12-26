@@ -1,0 +1,656 @@
+/* Shared building blocks. Pages compose these and add layout only. */
+
+/* Page container */
+.page {
+  width: 100%;
+  max-width: calc(var(--page-width) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-block: var(--space-8) var(--space-16);
+  padding-inline: max(var(--page-margin), env(safe-area-inset-left))
+    max(var(--page-margin), env(safe-area-inset-right));
+}
+
+.page > section + section,
+.page-section {
+  margin-top: var(--section-gap);
+}
+
+/* Large title on the leading edge, one control on the trailing edge */
+.page-header,
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.page-header {
+  margin-bottom: var(--space-6);
+}
+
+.page-header-subtitle,
+.section-header p,
+.secondary {
+  color: var(--label-secondary);
+}
+
+.page-header-subtitle {
+  max-width: var(--measure);
+  margin-top: var(--space-1);
+}
+
+.section-header p {
+  margin-top: var(--space-1);
+}
+
+@media (width >= 840px) {
+  .page-header,
+  .section-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--gutter);
+  }
+
+  .page-header {
+    margin-bottom: var(--space-8);
+  }
+
+  /* Keep the title in the same place when the trailing control is taller */
+  .page-header > :first-child {
+    align-self: flex-start;
+  }
+}
+
+/* One column on phones, 24 from 600px up (24 columns of gutters alone are
+   wider than a phone). A child spans every column unless a span class says
+   otherwise; .span-m-* applies from 600px, .span-* from 840px and .span-l-*
+   from 1200px. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gutter);
+}
+
+@media (width >= 600px) {
+  .grid {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+  }
+
+  .grid > * {
+    grid-column: span 24;
+  }
+
+  .grid > .span-m-8 {
+    grid-column: span 8;
+  }
+
+  .grid > .span-m-12 {
+    grid-column: span 12;
+  }
+}
+
+@media (width >= 840px) {
+  .grid > .span-8 {
+    grid-column: span 8;
+  }
+
+  .grid > .span-10 {
+    grid-column: span 10;
+  }
+
+  .grid > .span-12 {
+    grid-column: span 12;
+  }
+
+  .grid > .span-14 {
+    grid-column: span 14;
+  }
+
+  .grid > .span-16 {
+    grid-column: span 16;
+  }
+}
+
+@media (width >= 1200px) {
+  .grid > .span-l-6 {
+    grid-column: span 6;
+  }
+}
+
+/* Cards are quiet surfaces: no border, shadow or hover effect */
+.card {
+  padding: var(--card-padding);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+:where(.card) > h2 {
+  font: var(--type-title-3);
+}
+
+.card--flush {
+  overflow: hidden;
+  padding: 0;
+}
+
+.appearance-dark {
+  color: var(--label);
+  color-scheme: dark;
+}
+
+.card--brand {
+  --separator: var(--brand-separator);
+  --tint-fill: color-mix(in srgb, var(--tint) 16%, var(--brand));
+
+  background: var(--brand);
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* Grouped list with inset separators */
+.list {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.list > li {
+  position: relative;
+}
+
+.list > li + li::before {
+  position: absolute;
+  inset: 0 0 auto var(--card-padding);
+  border-top: 1px solid var(--separator);
+  content: "";
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--control-size);
+  padding: var(--space-3) var(--card-padding);
+  color: var(--label);
+}
+
+a.list-row,
+a.card {
+  color: var(--label);
+  text-decoration: none;
+}
+
+/* Bring the ring inside the clipped edges of the list */
+.list :focus-visible {
+  outline-offset: -4px;
+}
+
+.list-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-title {
+  display: block;
+  font: var(--type-headline);
+}
+
+.row-detail {
+  display: block;
+  color: var(--label-secondary);
+  font: var(--type-subhead);
+}
+
+@media (hover: hover) {
+  a.list-row,
+  a.card {
+    transition:
+      background-color var(--motion-fast),
+      opacity var(--motion-fast);
+  }
+
+  a.list-row:hover,
+  a.card:hover {
+    background: color-mix(in srgb, var(--fill) 50%, var(--surface));
+  }
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--control-size);
+  min-height: var(--control-size);
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--tint-fill);
+  color: var(--tint);
+  font: var(--type-headline);
+  text-decoration: none;
+}
+
+.button--filled {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.button--plain {
+  padding-inline: var(--space-2);
+  background: transparent;
+}
+
+.button:disabled {
+  opacity: 0.4;
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover {
+    background: color-mix(in srgb, var(--tint) 20%, var(--surface));
+  }
+
+  .button--filled:not(:disabled):hover {
+    background: color-mix(in srgb, var(--tint) 88%, var(--label));
+  }
+}
+
+/* Segmented control. Each button is a full 44px target; the capsule inside
+   it is drawn 4px smaller. */
+.segmented {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-full);
+  background: var(--fill);
+  scrollbar-width: none;
+}
+
+.segmented button {
+  position: relative;
+  z-index: 0;
+  min-height: var(--control-size);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--label);
+  font: var(--type-subhead);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.segmented button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  border-radius: var(--radius-full);
+  content: "";
+  transition: background-color var(--motion-fast);
+}
+
+.segmented button[aria-pressed="true"] {
+  color: var(--on-tint);
+}
+
+.segmented button[aria-pressed="true"]::before {
+  background: var(--tint);
+}
+
+.segmented :focus-visible {
+  border-radius: var(--radius-full);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .segmented button[aria-pressed="false"]:hover::before {
+    background: color-mix(in srgb, var(--surface) 60%, transparent);
+  }
+}
+
+@media (width < 600px) {
+  .segmented {
+    width: 100%;
+  }
+
+  .segmented button {
+    padding-inline: var(--space-2);
+  }
+}
+
+/* Labeled menus and text fields */
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--label-secondary);
+  font: var(--type-subhead);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: var(--control-size);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--label);
+  font: var(--type-body);
+}
+
+.field textarea {
+  border-radius: var(--radius-lg);
+}
+
+.field ::placeholder {
+  color: var(--label-secondary);
+  opacity: 1;
+}
+
+/* Status text and notices */
+.tag {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--fill);
+  color: var(--label);
+  font: var(--type-caption);
+  font-weight: var(--weight-semibold);
+}
+
+.eyebrow {
+  color: var(--label-secondary);
+  font: var(--type-subhead);
+  font-weight: var(--weight-semibold);
+}
+
+.footnote {
+  color: var(--label-secondary);
+  font: var(--type-subhead);
+}
+
+/* Keep running text readable however wide its card is */
+:where(.card, .notice, .section-header) :where(p, dd),
+.footnote {
+  max-width: var(--measure);
+}
+
+.loading-message,
+.error-message,
+.empty-message {
+  padding-block: var(--space-12);
+  color: var(--label-secondary);
+  text-align: center;
+}
+
+.notice {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--warning-fill);
+  color: var(--warning-label);
+  font: var(--type-subhead);
+}
+
+.notice a {
+  color: inherit;
+}
+
+.notice svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: currentcolor;
+}
+
+/* Disclosure */
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid var(--tint);
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(-45deg);
+  transition: transform var(--motion-fast);
+}
+
+details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+/* Data tables: text leads, numbers trail, and the row name stays in view
+   when the table scrolls sideways. */
+.table-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+
+.table-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--type-subhead);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  padding: var(--space-3);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table :is(th, td):first-child {
+  padding-left: var(--card-padding);
+}
+
+.data-table :is(th, td):last-child {
+  padding-right: var(--card-padding);
+}
+
+.data-table .numeric {
+  text-align: right;
+}
+
+.data-table thead th {
+  color: var(--label-secondary);
+  font-weight: var(--weight-semibold);
+}
+
+.data-table tbody :is(th, td) {
+  border-top: 1px solid var(--separator);
+}
+
+.data-table tbody th {
+  font-weight: var(--weight-semibold);
+}
+
+.data-table .row-header {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+  background: var(--surface);
+}
+
+/* Links that stand alone in a cell or card don't need an underline; links
+   inside sentences keep it. */
+.data-table a,
+.player-identity a {
+  text-decoration: none;
+}
+
+.data-table abbr {
+  text-decoration: none;
+}
+
+.flag-icon {
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.data-table .is-highlighted > * {
+  background: var(--tint-fill);
+  color: var(--tint);
+  font-weight: var(--weight-semibold);
+}
+
+.data-table thead th:has(.sort-button) {
+  padding: 0;
+}
+
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: var(--control-size);
+  min-height: var(--control-size);
+  padding: var(--space-3);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.numeric .sort-button {
+  justify-content: flex-end;
+}
+
+.data-table th:first-child .sort-button {
+  padding-left: var(--card-padding);
+}
+
+.data-table th:last-child .sort-button {
+  padding-right: var(--card-padding);
+}
+
+.sort-button span {
+  width: 0.75rem;
+  font: var(--type-caption);
+  text-align: center;
+}
+
+[aria-sort="ascending"] .sort-button,
+[aria-sort="descending"] .sort-button {
+  color: var(--label);
+}
+
+.sort-button:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (hover: hover) {
+  .data-table tbody tr:not(.is-highlighted):hover > * {
+    background: color-mix(in srgb, var(--fill) 50%, var(--surface));
+  }
+
+  .sort-button:hover {
+    color: var(--label);
+  }
+
+  .data-table a:hover,
+  .player-identity a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Player portrait, or a position letter when there is no photo */
+.player-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.player-identity > div:last-child {
+  min-width: 0;
+}
+
+.player-identity :is(h3, h4) {
+  font: var(--type-title-3);
+}
+
+.player-photo-frame {
+  display: grid;
+  flex: none;
+  overflow: hidden;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--fill);
+}
+
+.player-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.player-photo-placeholder {
+  color: var(--label-secondary);
+  font: var(--type-title-2);
+}
+
+/* Chart key */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  color: var(--label-secondary);
+  font: var(--type-subhead);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--data-asu);
+}
+
+.legend span + span i {
+  background: var(--data-opponent);
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
