@@ -9,7 +9,7 @@ ASU Hockey fan site (forksuppucks.com): a React frontend (Vite) and an Express b
 
 ### Checking your work
 
-- Run the tests for what you changed, once. Run both Jest suites once at the end. CI repeats them on every PR and adds the build, the server suite on Windows and the Chromium E2E tests. Its `audit` job (`npm audit`) isn't required for merging; if it fails, tell me which advisory and whether a safe fix exists.
+- Run the tests for what you changed, once. Run both Jest suites once at the end. CI repeats them on every PR and adds the build, the server suite on Windows and the Chromium E2E tests. Its `audit` job (`scripts/check-audit.js`, which runs `npm audit`) isn't required for merging; if it fails, tell me which advisory and whether a safe fix exists. The script lists temporary exceptions with end dates: don't add or extend one without asking me, and remove it once the fix is in.
 - Don't benchmark, compare old and new, or re-run passing tests unless I ask. Visual fixes are the exception: they need the before and after screenshots described under Frontend.
 - For content-only changes (articles, line charts, docs), skip the build and full suites; the skill's own check is enough.
 - For a bug that's hard to reproduce, or a risky change (scrapers, caching, data refresh, deployment), check as much as you need to.
