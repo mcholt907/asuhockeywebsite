@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import MobileBottomNav from "../MobileBottomNav";
 
 // jsdom has no layout, so stub the strip's measured widths.
@@ -50,6 +50,22 @@ describe("MobileBottomNav", () => {
     const { container } = render(<MobileBottomNav />);
     expect(container.querySelector(".scroll-hint")).not.toBeNull();
     restore();
+  });
+
+  test("removes the scroll hint once the web font makes every item fit", () => {
+    document.fonts = new EventTarget();
+    let restore = stubStripWidths({ scrollWidth: 404, clientWidth: 354 });
+    const { container } = render(<MobileBottomNav />);
+    expect(container.querySelector(".scroll-hint")).not.toBeNull();
+    restore();
+
+    restore = stubStripWidths({ scrollWidth: 354, clientWidth: 354 });
+    act(() => {
+      document.fonts.dispatchEvent(new Event("loadingdone"));
+    });
+    expect(container.querySelector(".scroll-hint")).toBeNull();
+    restore();
+    delete document.fonts;
   });
 
   test("marks the current route active", () => {
