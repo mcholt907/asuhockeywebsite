@@ -4,6 +4,8 @@ import { SEASON_FULL } from "../../config/season";
 import { useSchedule } from "../../hooks/queries/useSchedule";
 import lineCharts from "../../data/lineCharts.json";
 import { gameSituations, matchBox } from "../../utils/boxScores";
+import ExternalLink from "../../components/ExternalLink";
+import TableScroll from "../../components/TableScroll";
 import BoxBreakdown from "./BoxBreakdown";
 import {
   perGame,
@@ -14,7 +16,6 @@ import {
 } from "../../utils/analytics";
 import {
   Metric,
-  SourceLink,
   QueryMessage,
   SourceNote,
   number,
@@ -91,10 +92,10 @@ function MarginChart({ games, selected, onSelect }) {
   }, [selected.date, games.length]);
 
   return (
-    <section className="analytics-panel analytics-margin-panel">
-      <div className="analytics-panel-heading">
+    <section className="card span-16">
+      <div className="card-header">
         <h3>Goal differential by game</h3>
-        <div className="analytics-legend">
+        <div className="legend">
           <span>
             <i />
             Win
@@ -135,7 +136,7 @@ function MarginChart({ games, selected, onSelect }) {
           </button>
         ))}
       </div>
-      <p className="analytics-footnote">Select a date to explore a game.</p>
+      <p className="footnote">Select a date to explore a game.</p>
       <GameInsight game={selected} />
     </section>
   );
@@ -151,9 +152,13 @@ function GameResult({ games, index, onSelect }) {
     periods.reduce((a, b) => a + b, 0),
   );
   return (
-    <section className="analytics-final" aria-label="Selected game">
+    <section
+      className="card card--brand appearance-dark analytics-final span-8"
+      aria-label="Selected game"
+    >
       <div className="analytics-game-stepper">
         <button
+          className="button"
           aria-label="Previous game"
           disabled={!index}
           onClick={() => onSelect(games[index - 1].date)}
@@ -165,6 +170,7 @@ function GameResult({ games, index, onSelect }) {
           {game.venue === "Unlisted" ? "Venue TBD" : game.venue}
         </span>
         <button
+          className="button"
           aria-label="Next game"
           disabled={index === games.length - 1}
           onClick={() => onSelect(games[index + 1].date)}
@@ -172,7 +178,11 @@ function GameResult({ games, index, onSelect }) {
           ›
         </button>
       </div>
-      <div aria-live="polite" aria-atomic="true">
+      <div
+        className="analytics-final-score"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         <h3>
           ASU {game.venue === "Away" ? "at" : "vs."} {game.opponent}
         </h3>
@@ -190,12 +200,26 @@ function GameResult({ games, index, onSelect }) {
         </div>
       )}
       <div className="analytics-final-links">
-        {box && <SourceLink href={box}>Box score</SourceLink>}
+        {box && (
+          <ExternalLink className="button button--plain" href={box}>
+            Box score
+          </ExternalLink>
+        )}
         {game.metrics_link && (
-          <SourceLink href={game.metrics_link}>Metrics</SourceLink>
+          <ExternalLink
+            className="button button--plain"
+            href={game.metrics_link}
+          >
+            Metrics
+          </ExternalLink>
         )}
         {lineCharts[game.date] && (
-          <SourceLink href={lineCharts[game.date]}>Lines</SourceLink>
+          <ExternalLink
+            className="button button--plain"
+            href={lineCharts[game.date]}
+          >
+            Lines
+          </ExternalLink>
         )}
       </div>
     </section>
@@ -219,8 +243,8 @@ function SeasonSplits({ results, venues }) {
       .map((n) => [`Last ${n} games`, results.slice(-n)]),
   ];
   return (
-    <section className="analytics-splits">
-      <div className="analytics-section-heading">
+    <section className="page-section">
+      <div className="section-header">
         <div>
           <h2>Full-season splits</h2>
           <p>
@@ -231,7 +255,7 @@ function SeasonSplits({ results, venues }) {
           </p>
         </div>
         {covered > 0 && (
-          <label className="analytics-field">
+          <label className="field">
             Break down by
             <select
               value={situations ? "situation" : "standard"}
@@ -243,48 +267,57 @@ function SeasonSplits({ results, venues }) {
           </label>
         )}
       </div>
-      <div className="analytics-panel analytics-player-panel">
-        <div
-          className="analytics-table-scroll"
-          tabIndex="0"
-          role="region"
-          aria-label="Scrollable team splits"
-        >
-          <table className="analytics-table" aria-label="Full-season splits">
-            <thead>
-              <tr>
-                <th scope="col">Split</th>
-                <th scope="col">GP</th>
-                <th scope="col">W–L–T</th>
-                <th scope="col">Goals / game</th>
-                <th scope="col">Allowed / game</th>
-                <th scope="col">Goal diff.</th>
-                <th scope="col">Goal share</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(showSituations ? gameSituations(results) : splits).map(
-                ([label, games]) => {
-                  if (!games.length) return null;
-                  const { record, goals, against, margin } =
-                    summarizeResults(games);
-                  return (
-                    <tr key={label}>
-                      <th scope="row">{label}</th>
-                      <td>{games.length}</td>
-                      <td>{record}</td>
-                      <td>{rate(goals, games.length)}</td>
-                      <td>{rate(against, games.length)}</td>
-                      <td>{marginLabel(margin)}</td>
-                      <td>{pct(share(goals, against))}</td>
-                    </tr>
-                  );
-                },
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <TableScroll label="Scrollable team splits">
+        <table className="data-table" aria-label="Full-season splits">
+          <thead>
+            <tr>
+              <th scope="col" className="row-header">
+                Split
+              </th>
+              <th scope="col" className="numeric">
+                GP
+              </th>
+              <th scope="col" className="numeric">
+                W–L–T
+              </th>
+              <th scope="col" className="numeric">
+                Goals / game
+              </th>
+              <th scope="col" className="numeric">
+                Allowed / game
+              </th>
+              <th scope="col" className="numeric">
+                Goal diff.
+              </th>
+              <th scope="col" className="numeric">
+                Goal share
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {(showSituations ? gameSituations(results) : splits).map(
+              ([label, games]) => {
+                if (!games.length) return null;
+                const { record, goals, against, margin } =
+                  summarizeResults(games);
+                return (
+                  <tr key={label}>
+                    <th scope="row" className="row-header">
+                      {label}
+                    </th>
+                    <td className="numeric">{games.length}</td>
+                    <td className="numeric">{record}</td>
+                    <td className="numeric">{rate(goals, games.length)}</td>
+                    <td className="numeric">{rate(against, games.length)}</td>
+                    <td className="numeric">{marginLabel(margin)}</td>
+                    <td className="numeric">{pct(share(goals, against))}</td>
+                  </tr>
+                );
+              },
+            )}
+          </tbody>
+        </table>
+      </TableScroll>
     </section>
   );
 }
@@ -323,7 +356,7 @@ export default function SeasonTrends() {
 
   return (
     <>
-      <div className="analytics-section-heading analytics-trends-heading">
+      <div className="section-header">
         <div>
           <h2>Scoring trends</h2>
           <p aria-live="polite">
@@ -333,7 +366,7 @@ export default function SeasonTrends() {
           </p>
         </div>
         <div className="analytics-trend-controls">
-          <label className="analytics-field">
+          <label className="field">
             Venue
             <select
               value={currentVenue}
@@ -348,7 +381,7 @@ export default function SeasonTrends() {
               ))}
             </select>
           </label>
-          <label className="analytics-field">
+          <label className="field">
             Games
             <select
               value={count}
@@ -365,7 +398,7 @@ export default function SeasonTrends() {
         </div>
       </div>
       {(skipped > 0 || mismatch) && (
-        <p className="analytics-coverage" role="status">
+        <p className="notice analytics-notice" role="status">
           {skipped > 0 &&
             `${skipped} ${skipped === 1 ? "result was" : "results were"} excluded because the game details could not be verified. `}
           {mismatch &&
@@ -373,7 +406,7 @@ export default function SeasonTrends() {
           <Link to="/schedule">Check schedule</Link>
         </p>
       )}
-      <div className="analytics-metrics">
+      <dl className="card analytics-metrics">
         <Metric label="Record" value={record} note="Wins · Losses · Ties" />
         <Metric
           label="Goals per game"
@@ -390,8 +423,8 @@ export default function SeasonTrends() {
           value={marginLabel(margin)}
           note={`${pct(share(goals, against))} goal share`}
         />
-      </div>
-      <div className="analytics-game-layout">
+      </dl>
+      <div className="grid">
         <MarginChart
           games={games}
           selected={selected}

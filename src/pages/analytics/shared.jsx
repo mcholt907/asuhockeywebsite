@@ -11,20 +11,14 @@ export const iceTime = (seconds) =>
     ? "—"
     : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
-export function SourceLink({ href, children }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children} <span aria-hidden="true">↗</span>
-    </a>
-  );
-}
-
 export function Metric({ label, value, note, testId }) {
   return (
-    <div className="analytics-metric">
-      <span>{label}</span>
-      <strong data-testid={testId}>{value}</strong>
-      <p>{note}</p>
+    <div>
+      <dt>{label}</dt>
+      <dd>
+        <strong data-testid={testId}>{value}</strong>
+        <span>{note}</span>
+      </dd>
     </div>
   );
 }
@@ -42,7 +36,7 @@ export function SourceNote({ dataset, children, failedRefresh }) {
         ? "Could not verify data freshness."
         : null;
   return (
-    <p className="analytics-source-line">
+    <p className="footnote analytics-source">
       {warning && <strong role="status">{warning} </strong>}
       {children}
       {checked && checked <= new Date() && (
@@ -64,15 +58,28 @@ export function SourceNote({ dataset, children, failedRefresh }) {
 }
 
 export function QueryMessage({ query, label, children }) {
-  if (query.isLoading) return <p role="status">Loading {label}…</p>;
+  if (query.isLoading)
+    return (
+      <p className="loading-message" role="status">
+        Loading {label}…
+      </p>
+    );
   if (query.isError)
     return (
-      <div className="analytics-retry" role="alert">
-        Couldn’t load {label}.{" "}
-        <button disabled={query.isFetching} onClick={() => query.refetch()}>
+      <div className="error-message" role="alert">
+        <p>Couldn’t load {label}.</p>
+        <button
+          className="button"
+          disabled={query.isFetching}
+          onClick={() => query.refetch()}
+        >
           {query.isFetching ? "Retrying…" : "Try again"}
         </button>
       </div>
     );
-  return <p role="status">{children}</p>;
+  return (
+    <p className="empty-message" role="status">
+      {children}
+    </p>
+  );
 }

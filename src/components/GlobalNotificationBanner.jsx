@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNotification } from '../context/NotificationContext';
-import './GlobalNotificationBanner.css'; // We will create this CSS file
+import './GlobalNotificationBanner.css';
 
 function GlobalNotificationBanner() {
   const { notification, hideNotification } = useNotification();
@@ -30,16 +30,16 @@ function GlobalNotificationBanner() {
 
 
   return (
-    <div className={`global-notification-banner ${bannerTypeClass}`}>
-      <svg className="banner-icon" viewBox="0 0 24 24">
+    <div className={`global-notification-banner ${bannerTypeClass}`} role={type === 'error' ? 'alert' : 'status'}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d={iconPath} />
       </svg>
       <span className="banner-message">{displayMessage}</span>
-      <button onClick={hideNotification} className="close-banner-button" aria-label="Dismiss notification">
+      <button onClick={hideNotification} className="button button--plain" aria-label="Dismiss notification">
         &times;
       </button>
     </div>
   );
 }
 
-export default GlobalNotificationBanner; 
+export default GlobalNotificationBanner;

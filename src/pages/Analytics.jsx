@@ -4,11 +4,14 @@ import { Link } from "react-router-dom";
 import { SEASON_SHORT } from "../config/season";
 import { snapshot, sources, games } from "../data/analyticsSnapshot";
 import { share, filterGames } from "../utils/analytics";
+import ExternalLink from "../components/ExternalLink";
+import PageHeader from "../components/PageHeader";
+import SegmentedControl from "../components/SegmentedControl";
 import SeasonTrends from "./analytics/SeasonTrends";
 import TeamProfile, { asuStudy } from "./analytics/TeamProfile";
 import Goalies from "./analytics/Goalies";
 import { CurrentPlayers, ArchivePlayers } from "./analytics/PlayerAnalytics";
-import { number, signed, pct, Metric, SourceLink } from "./analytics/shared";
+import { number, signed, pct, Metric } from "./analytics/shared";
 import "./Analytics.css";
 
 function ShareBar({ label, value, detail }) {
@@ -22,7 +25,7 @@ function ShareBar({ label, value, detail }) {
         <span style={{ width: `${value ?? 0}%` }} />
         <i />
       </div>
-      <small>{detail}</small>
+      <p className="footnote">{detail}</p>
     </div>
   );
 }
@@ -34,12 +37,12 @@ function TeamView() {
   const fenwick = share(split.unblocked, split.unblockedAgainst);
   return (
     <>
-      <div className="analytics-section-heading">
+      <div className="section-header">
         <div>
           <h2>The territorial picture</h2>
           <p>Look past the final score. Who is generating the attempts?</p>
         </div>
-        <label className="analytics-field">
+        <label className="field">
           Game situation
           <select
             value={situation}
@@ -53,36 +56,36 @@ function TeamView() {
           </select>
         </label>
       </div>
-      <div className="analytics-metrics">
+      <dl className="card analytics-metrics">
         <Metric
-          label="Corsi • attempt share"
+          label="Corsi · attempt share"
           value={pct(corsi)}
           testId="corsi-value"
           note={`${split.attempts.toLocaleString("en-US")} for / ${split.attemptsAgainst.toLocaleString("en-US")} against`}
         />
         <Metric
-          label="Fenwick • unblocked share"
+          label="Fenwick · unblocked share"
           value={pct(fenwick)}
           note="Removes blocked attempts"
         />
         <Metric
           label="Attempt differential"
           value={String(split.attempts - split.attemptsAgainst)}
-          note={`${split.label} • season total`}
+          note={`${split.label} · season total`}
         />
         <Metric
           label="Games in season"
           value={String(snapshot.gamesPlayed)}
           note="2025–26 completed season"
         />
-      </div>
-      <div className="analytics-team-grid">
-        <section className="analytics-panel">
-          <div className="analytics-panel-heading">
+      </dl>
+      <div className="grid">
+        <section className="card span-14">
+          <div className="card-header">
             <h3>ASU’s share of the play</h3>
-            <span>{split.label}</span>
+            <span className="footnote">{split.label}</span>
           </div>
-          <div className="analytics-chart-key">
+          <div className="analytics-axis">
             <span>ASU share</span>
             <span>50% = equal share</span>
           </div>
@@ -101,18 +104,14 @@ function TeamView() {
             <span>50%</span>
             <span>100%</span>
           </div>
-          <p className="analytics-footnote">
+          <p className="footnote">
             The center line is an equal split of events. These measures describe
             volume, not shot quality or time with the puck.
           </p>
         </section>
-        <aside className="analytics-reading">
-          <span className="analytics-reading-label">Reading the numbers</span>
-          <h3>
-            More defending.
-            <br />
-            Less attacking.
-          </h3>
+        <section className="card span-10 analytics-prose">
+          <p className="eyebrow">Reading the numbers</p>
+          <h3>More defending. Less attacking.</h3>
           <p>
             ASU generated {number(corsi)} of every 100 attempts in this
             situation. Opponents had the larger share of the shot volume.
@@ -121,45 +120,50 @@ function TeamView() {
             Compare this with game-level expected goals to see whether the
             quality of chances tells a different story.
           </p>
-          <div className="analytics-reading-rule" />
-          <p className="analytics-footnote">
+          <p className="footnote">
             {situation === "close"
               ? "Close: within one goal in periods 1–2, or tied in period 3, at even strength."
               : situation === "even"
                 ? "Even strength is the provider’s category; it is not an isolated 5-on-5 sample."
                 : "All situations includes special teams. Use even strength for a more comparable territorial view."}
           </p>
-        </aside>
+        </section>
       </div>
-      <section className="analytics-panel analytics-context">
-        <div>
-          <h3>The scoreboard context</h3>
-          <p>
-            Full season • all situations • unaffected by the situation filter
-          </p>
+      <section className="page-section">
+        <div className="section-header">
+          <div>
+            <h2>The scoreboard context</h2>
+            <p>
+              Full season · all situations · unaffected by the situation filter
+            </p>
+          </div>
         </div>
-        <div>
-          <strong>
-            {snapshot.goals}–{snapshot.goalsAgainst}
-          </strong>
-          <span>Goals for / against</span>
-        </div>
-        <div>
-          <strong>{pct(share(snapshot.shots, snapshot.shotsAgainst))}</strong>
-          <span>Shots on goal share</span>
-        </div>
-        <div>
-          <strong>{pct(snapshot.powerPlay)}</strong>
-          <span>Power play</span>
-        </div>
-        <div>
-          <strong>{pct(snapshot.penaltyKill)}</strong>
-          <span>Penalty kill</span>
-        </div>
+        <dl className="card analytics-metrics">
+          <Metric
+            label="Goals"
+            value={`${snapshot.goals}–${snapshot.goalsAgainst}`}
+            note="Goals for / against"
+          />
+          <Metric
+            label="Shots"
+            value={pct(share(snapshot.shots, snapshot.shotsAgainst))}
+            note="Shots on goal share"
+          />
+          <Metric
+            label="Power play"
+            value={pct(snapshot.powerPlay)}
+            note="Conversion rate"
+          />
+          <Metric
+            label="Penalty kill"
+            value={pct(snapshot.penaltyKill)}
+            note="Success rate"
+          />
+        </dl>
       </section>
-      <p className="analytics-source-line">
+      <p className="footnote analytics-source">
         Snapshot source:{" "}
-        <SourceLink href={sources.team}>CHN team statistics</SourceLink>
+        <ExternalLink href={sources.team}>CHN team statistics</ExternalLink>
       </p>
     </>
   );
@@ -173,7 +177,7 @@ function GameView() {
     filtered.find((game) => game.id === selectedId) || filtered[0];
   return (
     <>
-      <div className="analytics-section-heading">
+      <div className="section-header">
         <div>
           <h2>The result and the chances</h2>
           <p>
@@ -181,7 +185,7 @@ function GameView() {
             teams.
           </p>
         </div>
-        <label className="analytics-field">
+        <label className="field">
           Venue
           <select value={venue} onChange={(e) => setVenue(e.target.value)}>
             <option>All</option>
@@ -190,11 +194,11 @@ function GameView() {
           </select>
         </label>
       </div>
-      <div className="analytics-game-layout">
-        <section className="analytics-panel analytics-game-chart">
-          <div className="analytics-panel-heading">
+      <div className="grid">
+        <section className="card span-16">
+          <div className="card-header">
             <h3>Expected goals by game</h3>
-            <div className="analytics-legend">
+            <div className="legend">
               <span>
                 <i />
                 ASU
@@ -205,7 +209,7 @@ function GameView() {
               </span>
             </div>
           </div>
-          <p className="analytics-footnote">
+          <p className="footnote">
             Select a game to compare its chances with its result. Bar heights
             share a 0–5 xG scale.
           </p>
@@ -233,31 +237,27 @@ function GameView() {
               </button>
             ))}
           </div>
-          <p className="analytics-footnote">
+          <p className="footnote">
             Provider xG estimates the quality of chances. It is not a predicted
             final score.
           </p>
         </section>
         <section
-          className="analytics-game-detail"
+          className="card card--brand appearance-dark analytics-final span-8"
           aria-label="Selected game"
           aria-live="polite"
         >
           <p>
-            {selected.date}, 2026 • {selected.venue}
+            {selected.date}, 2026 · {selected.venue}
           </p>
-          <h3>
-            ASU <span>vs.</span> {selected.opponent}
-          </h3>
-          <div className="analytics-score">
+          <div className="analytics-final-score">
+            <h3>
+              ASU {selected.venue === "Away" ? "at" : "vs."} {selected.opponent}
+            </h3>
             <strong>
-              {selected.goals}
-              <span>–</span>
-              {selected.against}
+              {selected.goals} <span>–</span> {selected.against}
             </strong>
-            <span>
-              {selected.goals > selected.against ? "Win" : "Loss"} • Final
-            </span>
+            <p>{selected.goals > selected.against ? "Win" : "Loss"} · Final</p>
           </div>
           <dl>
             <div>
@@ -281,10 +281,10 @@ function GameView() {
               <dd>{pct(share(selected.shots, selected.shotsAgainst))}</dd>
             </div>
           </dl>
-          <small>Paired values are ASU / opponent.</small>
+          <p className="footnote">Paired values are ASU / opponent.</p>
         </section>
       </div>
-      <div className="analytics-callout">
+      <div className="card analytics-callout">
         <strong>One game is a small sample.</strong>
         <p>
           A team can win while trailing in expected goals. Finishing,
@@ -292,9 +292,11 @@ function GameView() {
           season trend.
         </p>
       </div>
-      <p className="analytics-source-line">
-        8 games in snapshot / {filtered.length} shown •{" "}
-        <SourceLink href={sources.games}>CHN game log & box scores</SourceLink>
+      <p className="footnote analytics-source">
+        8 games in snapshot / {filtered.length} shown ·{" "}
+        <ExternalLink href={sources.games}>
+          CHN game log & box scores
+        </ExternalLink>
       </p>
     </>
   );
@@ -303,15 +305,15 @@ function GameView() {
 function MethodsView() {
   return (
     <>
-      <div className="analytics-section-heading">
+      <div className="section-header">
         <div>
           <h2>Useful numbers. Visible limits.</h2>
           <p>Where the data comes from, what it means, and what comes next.</p>
         </div>
       </div>
-      <div className="analytics-methods-grid">
-        <section className="analytics-panel">
-          <span className="analytics-status">Historical coverage</span>
+      <div className="grid">
+        <section className="card span-12 analytics-prose">
+          <p className="eyebrow">Historical coverage</p>
           <h3>2025–26 season snapshot</h3>
           <p>
             2025–26 season totals for ASU, eight selected skaters and the final
@@ -320,32 +322,32 @@ function MethodsView() {
           </p>
           <ul className="analytics-source-list">
             <li>
-              <SourceLink href={sources.team}>
+              <ExternalLink href={sources.team}>
                 CHN team totals & splits
-              </SourceLink>
+              </ExternalLink>
             </li>
             <li>
-              <SourceLink href={sources.players}>CHN player totals</SourceLink>
+              <ExternalLink href={sources.players}>
+                CHN player totals
+              </ExternalLink>
             </li>
             <li>
-              <SourceLink href={sources.advanced}>
+              <ExternalLink href={sources.advanced}>
                 CHN advanced player metrics
-              </SourceLink>
+              </ExternalLink>
             </li>
             <li>
-              <SourceLink href={sources.games}>CHN game log</SourceLink>
+              <ExternalLink href={sources.games}>CHN game log</ExternalLink>
             </li>
             <li>
-              <SourceLink href={sources.methodology}>
+              <ExternalLink href={sources.methodology}>
                 CHN glossary & coverage
-              </SourceLink>
+              </ExternalLink>
             </li>
           </ul>
         </section>
-        <section className="analytics-panel">
-          <span className="analytics-status analytics-status-muted">
-            Provider model
-          </span>
+        <section className="card span-12 analytics-prose">
+          <p className="eyebrow">Provider model</p>
           <h3>Expected goals, with context</h3>
           <p>
             CHN weights shots using three-year national shooting rates from six
@@ -362,16 +364,14 @@ function MethodsView() {
             complete data.
           </p>
         </section>
-        <section className="analytics-panel">
-          <span className="analytics-status analytics-status-muted">
-            Next data priority
-          </span>
+        <section className="card span-12 analytics-prose">
+          <p className="eyebrow">Next data priority</p>
           <h3>Validate before going live</h3>
           <p>
             Use{" "}
-            <SourceLink href={sources.official}>
+            <ExternalLink href={sources.official}>
               ASU Athletics box scores & season PDFs
-            </SourceLink>{" "}
+            </ExternalLink>{" "}
             to check game totals. Confirm provider access and redistribution
             terms before adding an automated feed; a supported public API was
             not confirmed.
@@ -382,10 +382,8 @@ function MethodsView() {
             views; do not silently combine them.
           </p>
         </section>
-        <section className="analytics-panel">
-          <span className="analytics-status analytics-status-muted">
-            Needs more data
-          </span>
+        <section className="card span-12 analytics-prose">
+          <p className="eyebrow">Needs more data</p>
           <h3>The next layer of analysis</h3>
           <p>
             Goalie goals saved above expected, player on-ice xG share, isolated
@@ -398,7 +396,7 @@ function MethodsView() {
           </p>
         </section>
       </div>
-      <section className="analytics-panel analytics-glossary">
+      <section className="card page-section analytics-glossary">
         <h3>A quick guide to the metrics</h3>
         <dl>
           <div>
@@ -449,7 +447,7 @@ function MethodsView() {
 function CurrentMethods() {
   return (
     <>
-      <div className="analytics-section-heading">
+      <div className="section-header">
         <div>
           <h2>Sources & methods</h2>
           <p>
@@ -458,8 +456,8 @@ function CurrentMethods() {
           </p>
         </div>
       </div>
-      <div className="analytics-methods-grid">
-        <section className="analytics-panel">
+      <div className="grid">
+        <section className="card span-12 analytics-prose">
           <h3>Scoring trends</h3>
           <p>
             We use final scores from the{" "}
@@ -478,13 +476,13 @@ function CurrentMethods() {
             the margin of each game.
           </p>
         </section>
-        <section className="analytics-panel">
+        <section className="card span-12 analytics-prose">
           <h3>Shots and attempts</h3>
           <p>
             We match each{" "}
-            <SourceLink href={sources.official}>ASU Athletics</SourceLink> box
-            score to the date, opponent and final score. Open the list under the
-            period chart for the original reports. Coverage depends on which
+            <ExternalLink href={sources.official}>ASU Athletics</ExternalLink>{" "}
+            box score to the date, opponent and final score. Open the list under
+            the period chart for the original reports. Coverage depends on which
             tables each report includes.
           </p>
           <p>
@@ -499,7 +497,7 @@ function CurrentMethods() {
             excluded.
           </p>
         </section>
-        <section className="analytics-panel">
+        <section className="card span-12 analytics-prose">
           <h3>Special teams and faceoffs</h3>
           <p>
             Power play measures goals per opportunity. Penalty kill measures the
@@ -512,7 +510,7 @@ function CurrentMethods() {
             that calculation.
           </p>
         </section>
-        <section className="analytics-panel">
+        <section className="card span-12 analytics-prose">
           <h3>Skater rates</h3>
           <p>
             Our <Link to="/stats">player stats</Link> come from College Hockey
@@ -530,7 +528,7 @@ function CurrentMethods() {
             data or a zero denominator.
           </p>
         </section>
-        <section className="analytics-panel">
+        <section className="card span-12 analytics-prose">
           <h3>Ice time and per-60 rates</h3>
           <p>
             We multiply time on ice per game (TOI/G) by appearances to estimate
@@ -544,7 +542,7 @@ function CurrentMethods() {
             Players may have different roles even with equal ice time.
           </p>
         </section>
-        <section className="analytics-panel">
+        <section className="card span-12 analytics-prose">
           <h3>Team profile</h3>
           <p>
             Class shares use the sum of reported skater totals. Goalie points
@@ -554,14 +552,14 @@ function CurrentMethods() {
           </p>
           <p>
             See{" "}
-            <SourceLink href={asuStudy}>
+            <ExternalLink href={asuStudy}>
               College Hockey Data’s ASU profile
-            </SourceLink>{" "}
+            </ExternalLink>{" "}
             for roster origins and season history. The NCHC charts are dated
             snapshots. Visit the linked studies for updates.
           </p>
         </section>
-        <section className="analytics-panel">
+        <section className="card span-12 analytics-prose">
           <h3>Goalies</h3>
           <p>
             Shots faced are saves plus goals charged to that goalie. Save
@@ -574,28 +572,28 @@ function CurrentMethods() {
             divides those minutes by appearances, including relief work.
           </p>
         </section>
-        <section className="analytics-panel">
+        <section className="card span-12 analytics-prose">
           <h3>Further reading</h3>
           <ul className="analytics-source-list">
             <li>
-              <SourceLink href="https://collegehockeydata.com/explorers/team-stats/">
+              <ExternalLink href="https://collegehockeydata.com/explorers/team-stats/">
                 College Hockey Data on team comparisons and coverage
-              </SourceLink>
+              </ExternalLink>
             </li>
             <li>
-              <SourceLink href="https://evolving-hockey.com/glossary/general-terms/">
+              <ExternalLink href="https://evolving-hockey.com/glossary/general-terms/">
                 Evolving-Hockey on rates and shot shares
-              </SourceLink>
+              </ExternalLink>
             </li>
             <li>
-              <SourceLink href={sources.methodology}>
+              <ExternalLink href={sources.methodology}>
                 College Hockey News glossary
-              </SourceLink>
+              </ExternalLink>
             </li>
           </ul>
         </section>
       </div>
-      <div className="analytics-callout">
+      <div className="card analytics-callout">
         <strong>Looking for expected goals?</strong>
         <p>
           Select the {snapshot.season} archive to explore game xG, individual
@@ -626,7 +624,7 @@ export default function Analytics() {
   const views = archive ? archiveViews : currentViews;
   const [, View] = views[view];
   return (
-    <div className="analytics-page">
+    <div className="page analytics-page">
       <Helmet>
         <title>ASU Hockey Advanced Analytics | Forks Up Pucks</title>
         <meta
@@ -636,21 +634,15 @@ export default function Analytics() {
         <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href="https://forksuppucks.com/analytics/" />
       </Helmet>
-      <section className="analytics-hero">
-        <div className="analytics-rink" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="analytics-hero-copy">
-          <h1>Advanced Analytics</h1>
-          <p>
-            {archive
-              ? "Shot share, expected goals and individual attempts"
-              : "Sun Devil scoring trends, ice time and NCHC comparisons"}
-          </p>
-        </div>
-        <label className="analytics-season">
+      <PageHeader
+        title="Advanced Analytics"
+        subtitle={
+          archive
+            ? "Shot share, expected goals and individual attempts"
+            : "Sun Devil scoring trends, ice time and NCHC comparisons"
+        }
+      >
+        <label className="field">
           Season
           <select
             value={archive ? "archive" : "current"}
@@ -667,38 +659,30 @@ export default function Analytics() {
             <option value="archive">{snapshot.season} archive</option>
           </select>
         </label>
-      </section>
+      </PageHeader>
       {archive && (
-        <div className="analytics-snapshot-note">
+        <div className="notice analytics-notice">
           <p>
             <strong>Historical snapshot.</strong> Verified {snapshot.verified}.{" "}
-            {snapshot.season} season totals, 8 selected skaters and 8 games.{" "}
-            <button onClick={() => setView("methods")}>
-              See sources & coverage
-            </button>
+            {snapshot.season} season totals, 8 selected skaters and 8 games.
           </p>
+          <button
+            className="button button--plain"
+            onClick={() => setView("methods")}
+          >
+            See sources & coverage
+          </button>
         </div>
       )}
-      <div
-        className="analytics-view-nav"
-        role="group"
-        aria-label="Analytics views"
-      >
-        {Object.entries(views).map(([id, [label]]) => (
-          <button
-            key={id}
-            aria-pressed={view === id}
-            onClick={() => setView(id)}
-          >
-            {label}
-          </button>
-        ))}
+      <div className="analytics-views">
+        <SegmentedControl
+          label="Analytics views"
+          options={Object.entries(views).map(([id, [label]]) => [id, label])}
+          value={view}
+          onChange={setView}
+        />
       </div>
-      <div
-        className={`analytics-view ${archive ? "analytics-archive" : "analytics-current"}`}
-      >
-        <View />
-      </div>
+      <View />
     </div>
   );
 }

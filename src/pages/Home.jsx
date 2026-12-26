@@ -2,6 +2,9 @@
 import React, { useMemo } from "react";
 import { preload } from "react-dom";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import ExternalLink from "../components/ExternalLink";
+import TableScroll from "../components/TableScroll";
 import UpcomingGames from "../components/UpcomingGames";
 import { useSchedule } from "../hooks/queries/useSchedule";
 import { useNews } from "../hooks/queries/useNews";
@@ -17,7 +20,7 @@ const formatSeason = (season) => {
 const HERO_SRC = "/assets/hero-arena-opt.webp";
 const HERO_SRCSET =
   "/assets/hero-arena-mobile-opt.webp 600w, /assets/hero-arena-opt.webp 1400w";
-const HERO_SIZES = "(max-width: 900px) 100vw, 60vw";
+const HERO_SIZES = "(width < 840px) 100vw, 700px";
 
 function Home() {
   // Preload the hero from Home only (it used to sit in index.html, so every
@@ -57,6 +60,8 @@ function Home() {
     );
   }, [games, today]);
 
+  const isGameDay = nextGame?.date === today;
+
   const record = useMemo(() => {
     let wins = 0,
       losses = 0,
@@ -77,11 +82,17 @@ function Home() {
   const loading = scheduleLoading || newsLoading || standingsLoading;
 
   if (loading) {
-    return <div className="home-loading">Loading...</div>;
+    return (
+      <div className="page">
+        <p className="loading-message" role="status">
+          Loading…
+        </p>
+      </div>
+    );
   }
 
   return (
-    <div className="home-page">
+    <div className="page home-page">
       <Helmet>
         <title>Forks Up Pucks | ASU Sun Devils Hockey</title>
         <meta
@@ -149,155 +160,143 @@ function Home() {
         </script>
       </Helmet>
 
-      {/* Single dark floating card — hero + news combined */}
-      <div className="home-card">
-        {/* Zone 1: Hero Grid */}
-        <div className="home-hero-grid">
-          {/* Left Panel — action photo + matchup text */}
-          <div className="hero-left">
-            <img
-              src={HERO_SRC}
-              srcSet={HERO_SRCSET}
-              sizes={HERO_SIZES}
-              alt=""
-              aria-hidden="true"
-              fetchPriority="high"
-              className="hero-left-bg"
-            />
-            <div className="hero-overlay" />
-            <div className="hero-left-content">
-              {nextGame && nextGame.date === today ? (
-                <>
-                  <div className="hero-matchup">
-                    <span className="hero-team">Arizona State</span>
-                    <span className="hero-vs">vs.</span>
-                    <span className="hero-opponent">{nextGame.opponent}</span>
-                  </div>
-                  <div className="hero-game-meta">
-                    <span className="hero-time">{nextGame.time}</span>
-                    <span className="hero-separator">·</span>
-                    <span className="hero-venue">{nextGame.location}</span>
-                  </div>
-                  <div className="hero-actions">
-                    <a href="/schedule" className="btn-hero-primary">
-                      Game Center
-                    </a>
-                    <a
-                      href="https://nchchockey.com/tv/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-hero-secondary"
-                    >
-                      NCHC.TV
-                    </a>
-                  </div>
-                </>
-              ) : (
-                <div className="hero-tagline">
-                  <span className="hero-tagline-line1">Forks Up</span>
-                  <span className="hero-tagline-line2">Pucks</span>
+      <div className="grid">
+        <div className="hero appearance-dark span-14">
+          <img
+            src={HERO_SRC}
+            srcSet={HERO_SRCSET}
+            sizes={HERO_SIZES}
+            alt=""
+            fetchPriority="high"
+          />
+          <div className="hero-content">
+            {isGameDay ? (
+              <>
+                <h1 className="hero-matchup">
+                  Arizona State vs. {nextGame.opponent}
+                </h1>
+                <p>
+                  {[nextGame.time, nextGame.location]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+                <div className="hero-actions">
+                  <Link to="/schedule" className="button button--filled">
+                    Game Center
+                  </Link>
+                  <ExternalLink
+                    href="https://nchchockey.com/tv/"
+                    className="button"
+                  >
+                    NCHC.TV
+                  </ExternalLink>
                 </div>
-              )}
-            </div>
-          </div>
-
-          {/* Right Panel — dark sidebar */}
-          <div className="hero-right">
-            {/* Overall Record */}
-            <div className="right-section">
-              <h3 className="right-section-title">Overall Record</h3>
-              <div className="right-record-card">
-                <div className="right-record-stats">
-                  <div className="right-record-stat">
-                    <span className="right-record-value">{record.wins}</span>
-                    <span className="right-record-label">Wins</span>
-                  </div>
-                  <span className="right-record-sep">—</span>
-                  <div className="right-record-stat">
-                    <span className="right-record-value">{record.losses}</span>
-                    <span className="right-record-label">Losses</span>
-                  </div>
-                  <span className="right-record-sep">—</span>
-                  <div className="right-record-stat">
-                    <span className="right-record-value">{record.ties}</span>
-                    <span className="right-record-label">Ties</span>
-                  </div>
-                </div>
-                {npi !== null && (
-                  <div className="right-record-npi">
-                    <span className="right-record-npi-label">NPI</span>
-                    <span className="right-record-npi-value">#{npi}</span>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* NCHC Conference Standings */}
-            {standings.length > 0 && (
-              <div className="right-section">
-                <h3 className="right-section-title">{standingsTitle}</h3>
-                <div className="right-standings">
-                  <table className="standings-widget-table">
-                    <thead>
-                      <tr>
-                        <th>#</th>
-                        <th>Team</th>
-                        <th>PTS</th>
-                        <th>NCHC</th>
-                        <th>OVR</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {standings.map((team, i) => (
-                        <tr
-                          key={i}
-                          className={team.isASU ? "standings-asu-row" : ""}
-                        >
-                          <td>{team.rank}</td>
-                          <td className="standings-team-name">{team.team}</td>
-                          <td>{team.pts}</td>
-                          <td>{team.confRecord}</td>
-                          <td>{team.overallRecord}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              </>
+            ) : (
+              <h1>Forks Up Pucks</h1>
             )}
-
-            {/* Trending News — 3 cards in a horizontal row */}
-            {news.length > 0 && (
-              <div className="right-section">
-                <h3 className="right-section-title">Trending News</h3>
-                <div className="right-news-cards">
-                  {news.slice(0, 3).map((article, idx) => (
-                    <a
-                      key={article.link || article.title || idx}
-                      href={article.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="right-news-card"
-                    >
-                      <span className="right-news-source">
-                        {getSourceLabel(article.source)}
-                      </span>
-                      <span className="right-news-title">{article.title}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Upcoming Schedule */}
-            <div className="right-section">
-              <h3 className="right-section-title">Schedule</h3>
-              <div className="right-upcoming-games">
-                <UpcomingGames limit={3} />
-              </div>
-            </div>
           </div>
         </div>
+
+        <div className="home-season span-10">
+          <section>
+            <h2>Overall Record</h2>
+            <dl className="card home-record">
+              {[
+                ["Wins", record.wins],
+                ["Losses", record.losses],
+                ["Ties", record.ties],
+                ...(npi !== null ? [["NPI", `#${npi}`]] : []),
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          {standings.length > 0 && (
+            <section>
+              <h2>{standingsTitle}</h2>
+              <TableScroll label={standingsTitle}>
+                <table
+                  className="data-table standings-widget-table"
+                  aria-label={standingsTitle}
+                >
+                  <thead>
+                    <tr>
+                      <th scope="col" className="numeric">
+                        <abbr title="Rank">#</abbr>
+                      </th>
+                      <th scope="col" className="row-header">
+                        Team
+                      </th>
+                      <th scope="col" className="numeric">
+                        Pts
+                      </th>
+                      <th scope="col" className="numeric">
+                        NCHC
+                      </th>
+                      <th scope="col" className="numeric">
+                        Overall
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {standings.map((team, i) => (
+                      <tr
+                        key={i}
+                        className={team.isASU ? "is-highlighted" : undefined}
+                      >
+                        <td className="numeric">{team.rank}</td>
+                        <th scope="row" className="row-header">
+                          {team.team}
+                        </th>
+                        <td className="numeric">{team.pts}</td>
+                        <td className="numeric">{team.confRecord}</td>
+                        <td className="numeric">{team.overallRecord}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableScroll>
+            </section>
+          )}
+        </div>
+
+        {news.length > 0 && (
+          <section className="span-14">
+            <h2>Trending News</h2>
+            <ul className="list">
+              {news.slice(0, 3).map((article, idx) => (
+                <li key={article.link || article.title || idx}>
+                  <a
+                    href={article.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="list-row"
+                  >
+                    <span className="list-row-main">
+                      <span className="row-title">{article.title}</span>
+                      <span className="row-detail">
+                        {getSourceLabel(article.source)}
+                      </span>
+                    </span>
+                    <span className="secondary" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className="span-10">
+          <h2>Schedule</h2>
+          <UpcomingGames limit={3} />
+        </section>
       </div>
     </div>
   );

@@ -1,12 +1,14 @@
 // App.jsx
 import { Suspense } from 'react';
-import { BrowserRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { queryClient } from './hooks/queries/queryClient';
 import GlobalNotificationBanner from './components/GlobalNotificationBanner';
 import MobileBottomNav from './components/MobileBottomNav';
 import DataFreshnessBanner from './components/DataFreshnessBanner';
+import { navigation } from './config/navigation';
+import { socialLinks } from './config/socialLinks';
 import { lazyRoute } from './utils/lazyRoute';
 import './App.css';
 
@@ -40,24 +42,20 @@ function AppInner() {
         }}
       />
       <div className="app">
-        <a href="#main-content" className="skip-to-main">Skip to main content</a>
+        <a href="#main-content" className="button button--filled skip-to-main">Skip to main content</a>
 
-        <header>
-          <div className="header-container">
-            <div className="logo">
+        <header className="app-header">
+          <div className="page app-header-inner">
+            <Link to="/" className="brand">
               <img src="/assets/asu-hockey-logo.webp" alt="ASU Hockey" width="67" height="130" />
-            </div>
+              <span>Forks Up Pucks</span>
+            </Link>
 
-            <nav className="main-nav">
+            <nav className="main-nav" aria-label="Main">
               <ul>
-                <li><NavLink to="/">Home</NavLink></li>
-                <li><NavLink to="/news">News</NavLink></li>
-                <li><NavLink to="/schedule">Schedule</NavLink></li>
-                <li><NavLink to="/roster">Roster</NavLink></li>
-                <li><NavLink to="/stats">Stats</NavLink></li>
-                <li><NavLink to="/analytics">Analytics</NavLink></li>
-                <li><NavLink to="/recruiting">Recruiting</NavLink></li>
-                <li><NavLink to="/alumni">Where Are They Now?</NavLink></li>
+                {navigation.map(({ path, label }) => (
+                  <li key={path}><NavLink to={path}>{label}</NavLink></li>
+                ))}
               </ul>
             </nav>
           </div>
@@ -65,7 +63,7 @@ function AppInner() {
 
         <main id="main-content">
           <DataFreshnessBanner />
-          <Suspense fallback={<div className="page-container"><p className="loading-message">Loading...</p></div>}>
+          <Suspense fallback={<div className="page"><p className="loading-message" role="status">Loading…</p></div>}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/news" element={<News />} />
@@ -83,37 +81,25 @@ function AppInner() {
           </Suspense>
         </main>
 
-        {!isHome && <footer>
-          <div className="footer-container">
-            <div className="footer-logo">
-              <img src="/assets/asu-hockey-logo-small.png" alt="ASU Hockey" width="108" height="108" />
-            </div>
-            <div className="footer-links">
-              <h3>Quick Links</h3>
-              <nav className="footer-nav">
-                <ul>
-                  <li><NavLink to="/">Home</NavLink></li>
-                  <li><NavLink to="/news">News</NavLink></li>
-                  <li><NavLink to="/schedule">Schedule</NavLink></li>
-                  <li><NavLink to="/roster">Roster</NavLink></li>
-                  <li><NavLink to="/stats">Stats</NavLink></li>
-                  <li><NavLink to="/analytics">Analytics</NavLink></li>
-                  <li><NavLink to="/recruiting">Recruiting</NavLink></li>
-                  <li><NavLink to="/alumni">Where Are They Now?</NavLink></li>
-                </ul>
-              </nav>
-            </div>
-            <div className="footer-social">
-              <h3>Follow</h3>
-              <div className="social-icons">
-                <a href="https://twitter.com/SunDevilHockey" target="_blank" rel="noopener noreferrer"><i className="fa fa-twitter"></i></a>
-                <a href="https://www.instagram.com/sundevilhockey/" target="_blank" rel="noopener noreferrer"><i className="fa fa-instagram"></i></a>
-                <a href="https://www.facebook.com/SunDevilHockey/" target="_blank" rel="noopener noreferrer"><i className="fa fa-facebook"></i></a>
-              </div>
-            </div>
-          </div>
-          <div className="copyright">
-            <p>© {new Date().getFullYear()} ASU Hockey Fan Site.</p>
+        {!isHome && <footer className="app-footer">
+          <div className="page app-footer-inner">
+            <nav className="footer-nav" aria-label="Footer">
+              <ul>
+                {navigation.map(({ path, label }) => (
+                  <li key={path}><NavLink to={path}>{label}</NavLink></li>
+                ))}
+              </ul>
+            </nav>
+            <ul className="social-links">
+              {socialLinks.map(({ name, href, icon }) => (
+                <li key={name}>
+                  <a className="button" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Sun Devil Hockey on ${name}`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="footnote">© {new Date().getFullYear()} ASU Hockey Fan Site.</p>
           </div>
         </footer>}
 

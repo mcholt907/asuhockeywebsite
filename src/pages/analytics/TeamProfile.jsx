@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import { SEASON_SHORT } from "../../config/season";
 import { useStats } from "../../hooks/queries/useStats";
 import { currentSkaters, classBreakdown } from "../../utils/analytics";
-import { iceTime, pct, QueryMessage, SourceLink, SourceNote } from "./shared";
+import ExternalLink from "../../components/ExternalLink";
+import SegmentedControl from "../../components/SegmentedControl";
+import { iceTime, pct, QueryMessage, SourceNote } from "./shared";
 
 export const asuStudy =
   "https://collegehockeydata.com/teams/arizona-state/?year=2026&years=10&built=goals&styleStrength=total";
@@ -30,39 +32,30 @@ function ClassProduction() {
   const format = (value) => (isTime ? iceTime(value) : (value ?? "—"));
   return (
     <>
-      <div className="analytics-section-heading">
+      <div className="section-header">
         <div>
           <h2>Production by class</h2>
           <p>Who gets the minutes, and who puts the puck in the net?</p>
         </div>
-        <div
-          role="group"
-          aria-label="Production by class"
-          className="analytics-periods analytics-options"
-        >
-          {Object.entries(metrics).map(([key, label]) => (
-            <button
-              key={key}
-              aria-pressed={metric === key}
-              onClick={() => setMetric(key)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="Production by class"
+          options={Object.entries(metrics)}
+          value={metric}
+          onChange={setMetric}
+        />
       </div>
       <section
-        className="analytics-panel analytics-classes"
+        className="card analytics-classes"
         aria-label="Skater shares by class"
       >
-        <div className="analytics-panel-heading">
+        <div className="card-header">
           <h3 aria-live="polite">
             {format(total)}{" "}
             {isTime
               ? "estimated minutes (min:sec)"
               : metrics[metric].toLowerCase()}
           </h3>
-          <div className="analytics-legend">
+          <div className="legend">
             <span>
               <i />
               Share of {metrics[metric].toLowerCase()}
@@ -114,7 +107,7 @@ function ClassProduction() {
             </ul>
           </details>
         ))}
-        <p className="analytics-footnote">
+        <p className="footnote">
           Open a class to see its skaters. Shares use reported skater totals
           across all situations. We estimate time on ice (TOI) from average ice
           time × games played. {timed} of {skaters.length} skaters have positive
@@ -181,29 +174,20 @@ function ConferenceStudies() {
   const [study, setStudy] = useState(studies[0]);
   const image = `/assets/analytics/chd-2026-12-14/${study.id}.png`;
   return (
-    <section className="analytics-conference">
-      <div className="analytics-section-heading">
+    <section className="page-section">
+      <div className="section-header">
         <div>
           <h2>ASU in the NCHC</h2>
           <p>2026–27 · Ten NCHC programs · Snapshots from Dec. 14, 2026</p>
         </div>
-        <div
-          className="analytics-periods analytics-options"
-          role="group"
-          aria-label="NCHC studies"
-        >
-          {studies.map((item) => (
-            <button
-              key={item.id}
-              aria-pressed={item === study}
-              onClick={() => setStudy(item)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="NCHC studies"
+          options={studies.map((item) => [item, item.label])}
+          value={study}
+          onChange={setStudy}
+        />
       </div>
-      <figure className="analytics-study">
+      <figure className="card analytics-study">
         <figcaption>
           <div aria-live="polite">
             <h3>{study.title}</h3>
@@ -212,12 +196,12 @@ function ConferenceStudies() {
           <div className="analytics-study-links">
             <span>
               Chart by{" "}
-              <SourceLink href={study.url}>College Hockey Data</SourceLink>
+              <ExternalLink href={study.url}>College Hockey Data</ExternalLink>
             </span>
-            <SourceLink href={image}>Open full-size chart</SourceLink>
+            <ExternalLink href={image}>Open full-size chart</ExternalLink>
           </div>
         </figcaption>
-        <p className="analytics-scroll-hint">
+        <p className="footnote analytics-scroll-hint">
           Scroll sideways to see the whole chart ↔
         </p>
         <div
@@ -230,10 +214,13 @@ function ConferenceStudies() {
           <img src={image} width="1600" height={study.height} alt={study.alt} />
         </div>
       </figure>
-      <p className="analytics-source-line">
+      <p className="footnote analytics-source">
         Game comparisons include nonconference opponents. Explore the{" "}
-        <SourceLink href={asuStudy}>Arizona State team profile</SourceLink> or{" "}
-        <SourceLink href={asuStudy + "#history"}>ten-year history</SourceLink>{" "}
+        <ExternalLink href={asuStudy}>Arizona State team profile</ExternalLink>{" "}
+        or{" "}
+        <ExternalLink href={asuStudy + "#history"}>
+          ten-year history
+        </ExternalLink>{" "}
         at College Hockey Data.
       </p>
     </section>

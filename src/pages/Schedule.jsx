@@ -1,5 +1,7 @@
 import React, { useMemo } from "react";
 import { Helmet } from "react-helmet-async";
+import ExternalLink from "../components/ExternalLink";
+import PageHeader from "../components/PageHeader";
 import { useSchedule } from "../hooks/queries/useSchedule";
 // Game date (YYYY-MM-DD) -> public path of that game's line chart image.
 // Maintained by `npm run add-line-chart`; see scripts/add-line-chart.js.
@@ -10,6 +12,61 @@ import {
   PRIOR_SEASON_SHORT,
 } from "../config/season";
 import "./Schedule.css";
+
+function Game({ game, date }) {
+  // Line charts are posted on game day, so they can appear before a result
+  // exists.
+  const lineChart = lineCharts[game.date];
+  const links =
+    game.result || lineChart
+      ? [
+          ["Box", game.box_link],
+          ["Metrics", game.metrics_link],
+          ["Lines", lineChart],
+        ].filter(([, href]) => href)
+      : [];
+
+  return (
+    <li className="list-row schedule-item">
+      <div className="game-date">
+        <span className="row-title">{date}</span>
+        <span className="row-detail">{game.status}</span>
+      </div>
+      <div className="list-row-main">
+        <span className="row-title">
+          {game.status === "Home" ? "vs." : "at"} {game.opponent}
+        </span>
+        <span className="row-detail">{game.location}</span>
+        {game.notes && <span className="row-detail">{game.notes}</span>}
+      </div>
+      {links.length > 0 && (
+        <div className="game-links">
+          {links.map(([label, href]) => (
+            <ExternalLink
+              key={label}
+              href={href}
+              className="button button--plain"
+              aria-label={`${label}, ${game.opponent}, ${date}`}
+            >
+              {label}
+            </ExternalLink>
+          ))}
+        </div>
+      )}
+      {game.result ? (
+        <div
+          className={`result-badge result-badge-${game.result.charAt(0).toLowerCase()}`}
+        >
+          <span>{game.result.charAt(0)}</span>
+          <span>{game.result.slice(2)}</span>
+        </div>
+      ) : (
+        game.time &&
+        game.time !== "TBD" && <span className="game-time">{game.time}</span>
+      )}
+    </li>
+  );
+}
 
 function Schedule() {
   const { data, isLoading: loading, isError } = useSchedule();
@@ -50,6 +107,15 @@ function Schedule() {
     return date.toLocaleDateString("en-US", options);
   };
 
+  const formatMonth = (dateString) =>
+    /^\d{4}-\d{2}/.test(dateString || "")
+      ? new Date(dateString.slice(0, 7)).toLocaleDateString("en-US", {
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC",
+        })
+      : "Date TBD";
+
   const formatRecord = (r) =>
     r.ties > 0 ? `${r.wins}-${r.losses}-${r.ties}` : `${r.wins}-${r.losses}`;
 
@@ -84,24 +150,44 @@ function Schedule() {
     return { wins, losses, ties };
   };
 
+  const recordStats = teamRecord
+    ? [
+        ["Overall", teamRecord.overall],
+        ["NCHC", teamRecord.conf],
+        ["Home", teamRecord.home],
+        ["Away", teamRecord.away],
+      ].filter(([, record]) => record)
+    : [["Overall", calculateRecord()]];
+
+  // Games are already in date order, so months come out in order too.
+  const months = new Map();
+  games.forEach((game) => {
+    const month = formatMonth(game.date);
+    months.set(month, [...(months.get(month) || []), game]);
+  });
+
   if (loading) {
     return (
-      <div className="page-container">
-        <p>Loading schedule...</p>
+      <div className="page">
+        <p className="loading-message" role="status">
+          Loading schedule…
+        </p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="page-container">
-        <p className="error-message">{error}</p>
+      <div className="page">
+        <p className="error-message" role="alert">
+          {error}
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="page-container schedule-page">
+    <div className="page schedule-page">
       <Helmet>
         <title>{`ASU Hockey Schedule & Scores (${SEASON_FULL}) | Forks Up Pucks`}</title>
         <meta
@@ -210,156 +296,41 @@ function Schedule() {
           </script>
         )}
       </Helmet>
-      <h1>ASU Hockey Schedule & Results</h1>
-
-      {/* Team Record Display */}
-      <div className="team-record">
-        <div className="record-card">
-          <div className="record-label">
+      <PageHeader title="ASU Hockey Schedule & Results">
+        <section className="card team-record">
+          <h2 className="eyebrow">
             {showingPriorSeason
               ? `Team Record (${PRIOR_SEASON_SHORT} Final)`
               : "Team Record"}
-          </div>
-          {teamRecord ? (
-            <div className="record-grid">
-              <div className="record-stat featured">
-                <span className="record-stat-value">
-                  {formatRecord(teamRecord.overall)}
-                </span>
-                <span className="record-stat-label">Overall</span>
+          </h2>
+          <dl>
+            {recordStats.map(([label, record]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{formatRecord(record)}</dd>
               </div>
-              {teamRecord.conf && (
-                <div className="record-stat sub">
-                  <span className="record-stat-value">
-                    {formatRecord(teamRecord.conf)}
-                  </span>
-                  <span className="record-stat-label">NCHC</span>
-                </div>
-              )}
-              {teamRecord.home && (
-                <div className="record-stat sub">
-                  <span className="record-stat-value">
-                    {formatRecord(teamRecord.home)}
-                  </span>
-                  <span className="record-stat-label">Home</span>
-                </div>
-              )}
-              {teamRecord.away && (
-                <div className="record-stat sub">
-                  <span className="record-stat-value">
-                    {formatRecord(teamRecord.away)}
-                  </span>
-                  <span className="record-stat-label">Away</span>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="record-grid">
-              <div className="record-stat featured">
-                <span className="record-stat-value">
-                  {formatRecord(calculateRecord())}
-                </span>
-                <span className="record-stat-label">Overall</span>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+            ))}
+          </dl>
+        </section>
+      </PageHeader>
 
       {games.length === 0 ? (
-        <p>No schedule data found at the moment.</p>
+        <p className="empty-message">No schedule data found at the moment.</p>
       ) : (
-        <ul className="schedule-list">
-          {games.map((game, index) => {
-            // Line charts are posted on game day, so they can appear before
-            // a result exists.
-            const lineChart = lineCharts[game.date];
-            const hasLinks = game.box_link || game.metrics_link || lineChart;
-            return (
-              <li
-                key={`${game.date}-${game.opponent}-${index}`}
-                className={`schedule-item ${game.status ? game.status.toLowerCase() : ""}`}
-              >
-                <div className="game-date-time">
-                  <span className="game-date">{formatDate(game.date)}</span>
-                  {game.time && game.time !== "TBD" && !game.result && (
-                    <span className="game-time">{game.time}</span>
-                  )}
-                  {game.status && (
-                    <span
-                      className={`game-venue-tag ${game.status.toLowerCase()}`}
-                    >
-                      {game.status}
-                    </span>
-                  )}
-                </div>
-                <div className="game-details">
-                  <span className="game-opponent">
-                    <span className="game-venue-vs">
-                      {game.status === "Home" ? "vs" : "@"}
-                    </span>{" "}
-                    {game.opponent}
-                  </span>
-                  {game.notes && (
-                    <span className="game-notes">({game.notes})</span>
-                  )}
-                </div>
-                <div className="game-location">{game.location}</div>
-                {(game.result || lineChart) && (
-                  <div className="game-result-col">
-                    {game.result && (
-                      <div
-                        className={`result-badge result-badge-${game.result.charAt(0).toLowerCase()}`}
-                      >
-                        <span className="result-badge-letter">
-                          {game.result.charAt(0)}
-                        </span>
-                        <span className="result-badge-score">
-                          {game.result.slice(2)}
-                        </span>
-                      </div>
-                    )}
-                    {hasLinks && (
-                      <div className="game-links">
-                        {game.box_link && (
-                          <a
-                            href={game.box_link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="game-link-pill"
-                          >
-                            Box
-                          </a>
-                        )}
-                        {game.metrics_link && (
-                          <a
-                            href={game.metrics_link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="game-link-pill"
-                          >
-                            Metrics
-                          </a>
-                        )}
-                        {lineChart && (
-                          <a
-                            href={lineChart}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="game-link-pill"
-                            title="Game-day line chart"
-                          >
-                            Lines
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        [...months].map(([month, monthGames]) => (
+          <section key={month}>
+            <h2>{month}</h2>
+            <ul className="list schedule-list">
+              {monthGames.map((game, index) => (
+                <Game
+                  key={`${game.date}-${game.opponent}-${index}`}
+                  game={game}
+                  date={formatDate(game.date)}
+                />
+              ))}
+            </ul>
+          </section>
+        ))
       )}
     </div>
   );

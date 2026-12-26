@@ -3,6 +3,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useRecruits } from '../hooks/queries/useRecruits';
 import { useTransfers } from '../hooks/queries/useTransfers';
+import PageHeader from '../components/PageHeader';
+import SegmentedControl from '../components/SegmentedControl';
 import TransferCard from '../components/recruiting/TransferCard';
 import RecruitCard from '../components/recruiting/RecruitCard';
 import { isWithinDays } from '../utils/dateHelpers';
@@ -15,6 +17,13 @@ const POSITION_SECTIONS = [
   { key: 'forwards', label: 'Forwards' },
   { key: 'defense',  label: 'Defensemen' },
   { key: 'goalies',  label: 'Goalies' },
+];
+
+const POSITION_FILTERS = [
+  ['all', 'All'],
+  ['forwards', 'Forwards'],
+  ['defense', 'Defense'],
+  ['goalies', 'Goalies'],
 ];
 
 // Group recruits by position; sort each group alphabetically by last name.
@@ -100,8 +109,8 @@ function Recruiting() {
     return filteredRecruits.length > 0 ? groupRecruits(filteredRecruits) : null;
   }, [filteredRecruits]);
 
-  if (loading) return <div className="recruiting-page recruiting-status"><p className="loading-message">Scouting the future...</p></div>;
-  if (error) return <div className="recruiting-page recruiting-status"><p className="error-message">{error}</p></div>;
+  if (loading) return <div className="page"><p className="loading-message" role="status">Scouting the future…</p></div>;
+  if (error) return <div className="page"><p className="error-message" role="alert">{error}</p></div>;
 
   const hasIncoming = transfers.incoming?.length > 0;
   const hasOutgoing = transfers.outgoing?.length > 0;
@@ -112,7 +121,7 @@ function Recruiting() {
   });
 
   return (
-    <div className="recruiting-page">
+    <div className="page">
       <Helmet>
         <title>ASU Hockey Recruiting & Commits | Forks Up Pucks</title>
         <meta name="description" content="ASU Sun Devils Hockey recruiting commitments, future players, and transfer portal updates for upcoming seasons." />
@@ -134,124 +143,83 @@ function Recruiting() {
         </script>
       </Helmet>
 
-      {/* Simplified Clean Header Section */}
-      <div className="recruiting-header">
-        <p className="subtitle">The Next Generation of Sun Devil Hockey</p>
-        <h1>ASU Hockey Recruiting & Future Commits</h1>
-      </div>
+      <PageHeader
+        title="ASU Hockey Recruiting & Future Commits"
+        subtitle="The next generation of Sun Devil hockey"
+      />
 
       {hasIncoming && (
-        <>
-          <section className="transfers-section">
-            <div className="section-header">
-              <h2>Transfer Portal Activity</h2>
+        <section>
+          <div className="section-header">
+            <div>
+              <h2>Recent Incoming Commits</h2>
+              <p>Transfer portal activity</p>
             </div>
-
-            <div className="transfer-sub-section">
-              <h3 className="transfer-sub-title incoming-title">Recent Incoming Commits</h3>
-              <div className="transfers-grid">
-                {transfers.incoming.map((transfer, idx) => (
-                  <TransferCard key={`in-${idx}`} transfer={transfer} direction="incoming" />
-                ))}
-              </div>
-            </div>
-          </section>
-          <div className="section-divider" />
-        </>
-      )}
-
-      <section className="recruits-section">
-        <h2>Projected Future Teams</h2>
-
-        {/* Controls Bar: Team-Season Tabs and Position Filters */}
-        <div className="controls-bar">
-          {/* Team-season selector tabs */}
-          <div className="class-tabs">
-            {sortedSeasons.map(season => (
-              <button
-                key={season}
-                className={`tab-btn ${activeSeason === season ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveSeason(season);
-                  setPositionFilter('all'); // Reset filter when switching team seasons
-                }}
-              >
-                {season} Team
-              </button>
+          </div>
+          <div className="grid">
+            {transfers.incoming.map((transfer, idx) => (
+              <TransferCard key={`in-${idx}`} transfer={transfer} direction="incoming" />
             ))}
           </div>
+        </section>
+      )}
 
-          {/* Position Filter Pills */}
-          <div className="pos-filter-group">
-            <button
-              className={`filter-btn ${positionFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setPositionFilter('all')}
-            >
-              All
-            </button>
-            <button
-              className={`filter-btn ${positionFilter === 'forwards' ? 'active' : ''}`}
-              onClick={() => setPositionFilter('forwards')}
-            >
-              Forwards
-            </button>
-            <button
-              className={`filter-btn ${positionFilter === 'defense' ? 'active' : ''}`}
-              onClick={() => setPositionFilter('defense')}
-            >
-              Defense
-            </button>
-            <button
-              className={`filter-btn ${positionFilter === 'goalies' ? 'active' : ''}`}
-              onClick={() => setPositionFilter('goalies')}
-            >
-              Goalies
-            </button>
+      <section>
+        <div className="section-header">
+          <h2>Projected Future Teams</h2>
+          <div className="recruiting-filters">
+            <SegmentedControl
+              label="Season"
+              options={sortedSeasons.map(season => [season, `${season} Team`])}
+              value={activeSeason}
+              onChange={(season) => {
+                setActiveSeason(season);
+                setPositionFilter('all'); // Reset filter when switching team seasons
+              }}
+            />
+            <SegmentedControl
+              label="Position"
+              options={POSITION_FILTERS}
+              value={positionFilter}
+              onChange={setPositionFilter}
+            />
           </div>
         </div>
 
-        {/* Recruits Grid grouped by Position */}
         {!groups || visibleSections.length === 0 ? (
-          <div className="no-recruits-panel">
-            <p>
-              {isFiltered
-                ? 'No commitments match the selected position filter.'
-                : `No players listed for the ${activeSeason} team yet.`}
-            </p>
-          </div>
+          <p className="card empty-message">
+            {isFiltered
+              ? 'No commitments match the selected position filter.'
+              : `No players listed for the ${activeSeason} team yet.`}
+          </p>
         ) : (
-          <div className="recruits-groups">
-            {visibleSections.map(s => (
-              <div key={s.key} className="recruit-position-group">
-                <div className="position-group-title">
-                  <h3>{s.label}</h3>
-                  <div className="position-group-line" />
-                </div>
-                <div className="recruits-grid">
-                  {groups[s.key].map((recruit, idx) => (
-                    <RecruitCard key={`${s.key}-${idx}`} recruit={recruit} />
-                  ))}
-                </div>
+          visibleSections.map(s => (
+            <div key={s.key} className="recruit-group">
+              <h3>{s.label}</h3>
+              <div className="grid">
+                {groups[s.key].map((recruit, idx) => (
+                  <RecruitCard key={`${s.key}-${idx}`} recruit={recruit} />
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))
         )}
       </section>
 
       {hasOutgoing && (
-        <>
-          <div className="section-divider" />
-          <section className="transfers-section">
-            <div className="transfer-sub-section">
-              <h3 className="transfer-sub-title outgoing-title">Outgoing Departures</h3>
-              <div className="transfers-grid">
-                {transfers.outgoing.map((transfer, idx) => (
-                  <TransferCard key={`out-${idx}`} transfer={transfer} direction="outgoing" />
-                ))}
-              </div>
+        <section>
+          <div className="section-header">
+            <div>
+              <h2>Outgoing Departures</h2>
+              <p>Transfer portal activity</p>
             </div>
-          </section>
-        </>
+          </div>
+          <div className="grid">
+            {transfers.outgoing.map((transfer, idx) => (
+              <TransferCard key={`out-${idx}`} transfer={transfer} direction="outgoing" />
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

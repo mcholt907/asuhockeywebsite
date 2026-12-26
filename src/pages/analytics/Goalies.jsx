@@ -23,7 +23,7 @@ export default function Goalies() {
   );
   return (
     <>
-      <div className="analytics-section-heading">
+      <div className="section-header">
         <div>
           <h2>Workload in net</h2>
           <p>
@@ -31,7 +31,7 @@ export default function Goalies() {
             time?
           </p>
         </div>
-        <label className="analytics-field">
+        <label className="field">
           Compare
           <select
             value={rates ? "rates" : "totals"}
@@ -42,13 +42,10 @@ export default function Goalies() {
           </select>
         </label>
       </div>
-      <section
-        className="analytics-panel analytics-goalies"
-        aria-label="Goalie workload"
-      >
-        <div className="analytics-panel-heading">
+      <section className="card" aria-label="Goalie workload">
+        <div className="card-header">
           <h3>Shots faced {rates ? "per 60 minutes" : "this season"}</h3>
-          <div className="analytics-legend">
+          <div className="legend">
             <span>
               <i />
               Saves
@@ -72,12 +69,12 @@ export default function Goalies() {
                 aria-label={goalie.name}
               >
                 <div>
-                  <h3>{goalie.name}</h3>
-                  <p>
+                  <h4>{goalie.name}</h4>
+                  <p className="footnote">
                     {goalie.minutes} minutes · {goalie.faced} shots faced
                   </p>
                   {goalie.averageSeconds != null && (
-                    <p>
+                    <p className="footnote">
                       {goalie.gp} GP · ~{iceTime(goalie.averageSeconds)} per
                       appearance
                     </p>
@@ -86,7 +83,7 @@ export default function Goalies() {
                 <div className="analytics-workload">
                   <div>
                     <strong>{number(faced, digits)} shots</strong>
-                    <span>
+                    <span className="footnote">
                       {number(saves, digits)} saves · {number(goals, digits)}{" "}
                       allowed
                     </span>
@@ -100,13 +97,13 @@ export default function Goalies() {
                   <strong>
                     {number(goalie.saveRate, 3).replace(/^0\./, ".")}
                   </strong>
-                  <p>Save percentage</p>
+                  <p className="footnote">Save percentage</p>
                 </div>
               </section>
             );
           })}
         </div>
-        <p className="analytics-footnote">
+        <p className="footnote">
           The whole bar represents shots faced. Save percentage always uses
           season totals. Average ice time and rates use reported whole minutes.
           Shot difficulty varies.

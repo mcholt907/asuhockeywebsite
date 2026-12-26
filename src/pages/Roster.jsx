@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { useRoster } from "../hooks/queries/useRoster";
-import PositionFilter from "../components/roster/PositionFilter";
+import PageHeader from "../components/PageHeader";
+import SegmentedControl from "../components/SegmentedControl";
 import RosterPositionGroup from "../components/roster/RosterPositionGroup";
 import {
   getPlayerName,
@@ -10,7 +11,13 @@ import {
   isDefenseman,
 } from "../utils/playerHelpers";
 import { SEASON_FULL, SEASON_SHORT } from "../config/season";
-import "./Roster.css";
+
+const POSITIONS = [
+  ["all", "All"],
+  ["g", "Goaltenders"],
+  ["d", "Defensemen"],
+  ["f", "Forwards"],
+];
 
 const EMPTY_GROUPS = { goaltenders: [], defensemen: [], forwards: [] };
 
@@ -50,16 +57,18 @@ function Roster() {
 
   if (loading) {
     return (
-      <div className="page-container">
-        <p>Loading roster...</p>
+      <div className="page">
+        <p className="loading-message" role="status">
+          Loading roster…
+        </p>
       </div>
     );
   }
 
   if (isError) {
     return (
-      <div className="page-container">
-        <p className="error-message">
+      <div className="page">
+        <p className="error-message" role="alert">
           Failed to load roster data. Please try again later.
         </p>
       </div>
@@ -67,7 +76,7 @@ function Roster() {
   }
 
   return (
-    <div className="page-container roster-page">
+    <div className="page">
       <Helmet>
         <title>{`ASU Hockey Team Roster ${SEASON_FULL} | Forks Up Pucks`}</title>
         <meta
@@ -132,37 +141,40 @@ function Roster() {
         )}
       </Helmet>
 
-      <div className="page-header">
-        <h1>{`ASU Hockey Roster (${SEASON_FULL} Season)`}</h1>
-        <PositionFilter
+      <PageHeader title="ASU Hockey Roster" subtitle={`${SEASON_FULL} season`}>
+        <SegmentedControl
+          label="Position"
+          options={POSITIONS}
           value={selectedPosition}
           onChange={setSelectedPosition}
         />
-      </div>
+      </PageHeader>
 
-      <div className="roster-content">
-        <RosterPositionGroup
-          title="Goaltenders"
-          players={filteredPlayers.goaltenders}
-          keyPrefix="g"
-        />
-        <RosterPositionGroup
-          title="Defensemen"
-          players={filteredPlayers.defensemen}
-          keyPrefix="d"
-        />
-        <RosterPositionGroup
-          title="Forwards"
-          players={filteredPlayers.forwards}
-          keyPrefix="f"
-        />
+      {players.length === 0 ? (
+        <p className="empty-message">
+          No player data found for the current roster.
+        </p>
+      ) : (
+        <>
+          <RosterPositionGroup
+            title="Goaltenders"
+            players={filteredPlayers.goaltenders}
+            keyPrefix="g"
+          />
+          <RosterPositionGroup
+            title="Defensemen"
+            players={filteredPlayers.defensemen}
+            keyPrefix="d"
+          />
+          <RosterPositionGroup
+            title="Forwards"
+            players={filteredPlayers.forwards}
+            keyPrefix="f"
+          />
+        </>
+      )}
 
-        {players.length === 0 && (
-          <p>No player data found for the current roster.</p>
-        )}
-      </div>
-
-      <p className="roster-source">
+      <p className="footnote page-section">
         Roster data sourced from{" "}
         <a
           href="https://www.collegehockeynews.com/reports/roster/Arizona-State/61"

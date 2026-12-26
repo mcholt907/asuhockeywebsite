@@ -1,92 +1,56 @@
-import React, { useState } from 'react';
+import React from "react";
+import ExternalLink from "../ExternalLink";
+import PlayerPhoto from "./PlayerPhoto";
+
+const positionLetter = (position) => {
+  const p = (position || "").toUpperCase();
+  if (p === "G" || p.includes("GOAL")) return "G";
+  if (p === "D" || p.includes("DEF") || p.includes("BACK")) return "D";
+  return "F";
+};
 
 function RecruitCard({ recruit }) {
-  // Determine watermark character
-  const getWatermark = (pos) => {
-    const p = (pos || '').toUpperCase();
-    if (p === 'G' || p.includes('GOAL')) return 'G';
-    if (p === 'D' || p.includes('DEF') || p.includes('BACK')) return 'D';
-    return 'F';
-  };
-
-  const watermark = getWatermark(recruit.position);
-  const [photoFailed, setPhotoFailed] = useState(false);
-  const showPhoto = recruit.player_photo && !photoFailed;
+  const details = [
+    ["Birth year", recruit.birth_year],
+    ["Ht / Wt", [recruit.height, recruit.weight].filter(Boolean).join(" / ")],
+    ["Hometown", recruit.birthplace],
+    ["Current team", recruit.current_team || recruit.last_team],
+  ];
 
   return (
-    <div className="recruit-card-glass holo-shine">
-      <div className="card-scouting-body">
-        {/* Large watermark in background */}
-        <div className="position-watermark">{watermark}</div>
-
-        <div className="card-scouting-header">
-          <div className="player-photo-frame">
-            {showPhoto ? (
-              <img
-                src={recruit.player_photo}
-                alt={recruit.name}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                onError={() => setPhotoFailed(true)}
-              />
-            ) : (
-              <span className="player-photo-placeholder" aria-hidden="true">
-                {watermark}
-              </span>
-            )}
-          </div>
-
-          <div className="card-scouting-title">
-            <h4>{recruit.name}</h4>
-            {recruit.position && (
-              <span className="card-scouting-pos-badge">{recruit.position}</span>
-            )}
-          </div>
-        </div>
-
-        <div className="recruit-details-grid">
-          <div className="detail-item">
-            <span className="detail-label">Birth Year</span>
-            <span className="detail-val">{recruit.birth_year || 'N/A'}</span>
-          </div>
-
-          <div className="detail-item">
-            <span className="detail-label">Ht / Wt</span>
-            <span className="detail-val">
-              {recruit.height && recruit.weight
-                ? `${recruit.height} / ${recruit.weight}`
-                : recruit.height || recruit.weight || 'N/A'}
-            </span>
-          </div>
-
-          <div className="detail-item col-span-2">
-            <span className="detail-label">Hometown</span>
-            <span className="detail-val">{recruit.birthplace || 'N/A'}</span>
-          </div>
-
-          <div className="detail-item col-span-2">
-            <span className="detail-label">Current Team</span>
-            <span className="detail-val">
-              {recruit.current_team || recruit.last_team || 'N/A'}
-            </span>
-          </div>
+    <article className="card recruit-card span-m-12 span-8 span-l-6">
+      <div className="player-identity">
+        <PlayerPhoto
+          key={recruit.player_photo}
+          src={recruit.player_photo}
+          name={recruit.name}
+          placeholder={positionLetter(recruit.position)}
+        />
+        <div>
+          <h4>{recruit.name}</h4>
+          {recruit.position && <span className="tag">{recruit.position}</span>}
         </div>
       </div>
 
+      <dl>
+        {details.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value || "N/A"}</dd>
+          </div>
+        ))}
+      </dl>
+
       {recruit.player_link && (
-        <div className="card-scouting-cta">
-          <a
-            href={recruit.player_link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="scouting-btn"
-          >
-            Elite Prospects Profile
-            <span className="btn-icon">↗</span>
-          </a>
-        </div>
+        <ExternalLink
+          href={recruit.player_link}
+          className="button"
+          aria-label={`Elite Prospects profile, ${recruit.name}`}
+        >
+          Elite Prospects profile
+        </ExternalLink>
       )}
-    </div>
+    </article>
   );
 }
 

@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { periodSummary, specialTeams } from "../../utils/boxScores";
-import { SourceLink, pct } from "./shared";
+import ExternalLink from "../../components/ExternalLink";
+import SegmentedControl from "../../components/SegmentedControl";
+import { pct } from "./shared";
 
 function sampleSize(count) {
   return `${count} ${count === 1 ? "game" : "games"}`;
@@ -12,7 +14,7 @@ function TerritoryRow({ label, tally }) {
     <div className="analytics-territory-row">
       <div>
         <span>
-          {label} <small>· {sampleSize(count)}</small>
+          {label} <span className="footnote">· {sampleSize(count)}</span>
         </span>
         <strong>{pct(percent)}</strong>
       </div>
@@ -32,8 +34,8 @@ function Conversion({ label, tally }) {
   return (
     <div className="analytics-conversion">
       <div>
-        <h3>{label}</h3>
-        <span>
+        <h4>{label}</h4>
+        <span className="footnote">
           {count ? `${made} of ${total}` : "No data"} · {sampleSize(count)}
         </span>
       </div>
@@ -48,7 +50,7 @@ export default function BoxBreakdown({ games, selected, dateLabel }) {
   const reviewed = games.filter((g) => g.box);
   if (!reviewed.length)
     return (
-      <p className="analytics-coverage">
+      <p className="notice analytics-notice">
         Period stats will appear once ASU’s box scores for these games have been
         checked.
       </p>
@@ -60,10 +62,16 @@ export default function BoxBreakdown({ games, selected, dateLabel }) {
   const activePeriod = period === 3 && !hasOT ? null : period;
   const stats = periodSummary(boxes, activePeriod);
   const teams = specialTeams(boxes);
-  const periods = ["1st", "2nd", "3rd", ...(hasOT ? ["OT"] : [])];
+  const periods = [
+    [null, "All"],
+    [0, "1st"],
+    [1, "2nd"],
+    [2, "3rd"],
+    ...(hasOT ? [[3, "OT"]] : []),
+  ];
   return (
-    <section className="analytics-box-breakdown">
-      <div className="analytics-section-heading">
+    <section className="page-section">
+      <div className="section-header">
         <div>
           <h2>Inside the box score</h2>
           <p>
@@ -71,7 +79,7 @@ export default function BoxBreakdown({ games, selected, dateLabel }) {
             {games.length === 1 ? "game" : "games"}. Coverage varies by stat.
           </p>
         </div>
-        <label className="analytics-field">
+        <label className="field">
           Show stats for
           <select
             value={showSelected ? "game" : "window"}
@@ -84,27 +92,16 @@ export default function BoxBreakdown({ games, selected, dateLabel }) {
           </select>
         </label>
       </div>
-      <div className="analytics-team-grid">
-        <section className="analytics-panel analytics-territory">
-          <div className="analytics-panel-heading">
+      <div className="grid">
+        <section className="card span-14">
+          <div className="card-header">
             <h3>ASU’s share by period</h3>
-            <div className="analytics-periods" role="group" aria-label="Period">
-              <button
-                aria-pressed={activePeriod === null}
-                onClick={() => setPeriod(null)}
-              >
-                All
-              </button>
-              {periods.map((label, i) => (
-                <button
-                  key={i}
-                  aria-pressed={activePeriod === i}
-                  onClick={() => setPeriod(i)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              label="Period"
+              options={periods}
+              value={activePeriod}
+              onChange={setPeriod}
+            />
           </div>
           <div className="analytics-territory-key">
             <span>ASU</span>
@@ -121,9 +118,9 @@ export default function BoxBreakdown({ games, selected, dateLabel }) {
             <TerritoryRow label="Goals" tally={stats.goals} />
           </div>
         </section>
-        <section className="analytics-panel analytics-special">
+        <section className="card span-10">
           <h3>Special teams and faceoffs</h3>
-          <p>Full games, including overtime</p>
+          <p className="footnote">Full games, including overtime</p>
           <Conversion label="Power play" tally={teams.powerPlay} />
           <Conversion label="Penalty kill" tally={teams.penaltyKill} />
           <Conversion label="Faceoffs won" tally={teams.faceoffs} />
@@ -134,9 +131,9 @@ export default function BoxBreakdown({ games, selected, dateLabel }) {
         <ul>
           {sample.map((g) => (
             <li key={g.date}>
-              <SourceLink href={g.box.source}>
+              <ExternalLink href={g.box.source}>
                 {dateLabel(g.date)} · {g.opponent}
-              </SourceLink>
+              </ExternalLink>
               {!g.box.attempts && " · No attempt totals"}
               {!g.box.faceoffs && " · No faceoff totals"}
             </li>

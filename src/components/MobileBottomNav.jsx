@@ -1,9 +1,9 @@
 // src/components/MobileBottomNav.jsx
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
+import { navigation } from '../config/navigation';
 import './MobileBottomNav.css';
 
-// Simple SVG icons matching mockup style
 const icons = {
     home: (
         <svg viewBox="0 0 24 24" fill="currentColor">
@@ -30,6 +30,11 @@ const icons = {
             <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
         </svg>
     ),
+    analytics: (
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z" />
+        </svg>
+    ),
     recruiting: (
         <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
@@ -41,17 +46,6 @@ const icons = {
         </svg>
     ),
 };
-
-const navItems = [
-    { path: '/', label: 'Home', icon: icons.home },
-    { path: '/news', label: 'News', icon: icons.news },
-    { path: '/schedule', label: 'Schedule', icon: icons.schedule },
-    { path: '/roster', label: 'Roster', icon: icons.roster },
-    { path: '/stats', label: 'Stats', icon: icons.stats },
-    { path: '/analytics', label: 'Analytics', icon: icons.stats },
-    { path: '/recruiting', label: 'Recruiting', icon: icons.recruiting },
-    { path: '/alumni', label: 'Alumni', icon: icons.alumni },
-];
 
 function MobileBottomNav() {
     const location = useLocation();
@@ -74,25 +68,25 @@ function MobileBottomNav() {
     }, [updateScrollHint]);
 
     return (
-        <nav className="mobile-bottom-nav">
+        <nav className="mobile-bottom-nav" aria-label="Main">
             <div
                 className="bottom-nav-scroll"
                 ref={scrollRef}
                 onScroll={updateScrollHint}
             >
-                {navItems.map((item) => (
+                {navigation.map((item) => (
                     <NavLink
                         key={item.path}
                         to={item.path}
                         className={`bottom-nav-item ${location.pathname === item.path ? 'active' : ''}`}
                     >
-                        <span className="nav-icon">{item.icon}</span>
+                        <span className="nav-icon" aria-hidden="true">{icons[item.icon]}</span>
                         <span className="nav-label">{item.label}</span>
                     </NavLink>
                 ))}
             </div>
             {showScrollHint && (
-                <div className="scroll-hint">
+                <div className="scroll-hint" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                         <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
                     </svg>
