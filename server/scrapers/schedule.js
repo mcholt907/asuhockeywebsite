@@ -4,6 +4,7 @@ const config = require("../../config/scraper-config");
 const { requestWithRetry } = require("../lib/request-helper");
 const { createCachedScraper } = require("./create-cached-scraper");
 const { shouldSkipLiveUSCHO } = require("../lib/uscho-mode");
+const scheduleCorrections = require("../../config/schedule-corrections");
 
 const JSON_REQUEST_OPTIONS = { headers: { Accept: "application/json" } };
 
@@ -77,6 +78,35 @@ function mapScheduleEvent(event) {
   const result = formatGameResult(event.schedule_event_result);
   if (result) game.result = result;
   return game;
+}
+
+// Apply hand corrections (config/schedule-corrections.js) to the scraped
+// games: change fields of matching games, then add a missing game when the
+// schedule lists the games it goes with (same opponent) and not its date.
+// Returns a new array sorted by date.
+function applyScheduleCorrections(
+  games,
+  { corrections = [], additions = [] } = {},
+) {
+  const corrected = games.map((game) => {
+    const match = corrections.find(
+      (c) => c.date === game.date && game.opponent.includes(c.opponent),
+    );
+    return match ? { ...game, ...match.set } : game;
+  });
+  const takenDates = new Set(corrected.map((game) => game.date));
+  for (const addition of additions) {
+    // Only next to the games it belongs with (same opponent), and never over
+    // a date the API already lists.
+    const belongs = corrected.some((game) =>
+      game.opponent.includes(addition.opponent),
+    );
+    if (belongs && !takenDates.has(addition.date)) {
+      corrected.push({ ...addition });
+    }
+  }
+  // Stable sort: same-date games keep their API order.
+  return corrected.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 async function scrapeSunDevilsSchedule(year) {
@@ -240,7 +270,15 @@ async function scrapeScheduleWithExtras() {
   // even if the required schedule fails before they do.
   const failedSource = sources.find((source) => source.status === "rejected");
   if (failedSource) throw failedSource.reason;
-  const [games, chnLinks, teamRecord] = sources.map((source) => source.value);
+  const [scrapedGames, chnLinks, teamRecord] = sources.map(
+    (source) => source.value,
+  );
+  const games =
+    scrapedGames &&
+    scrapedGames.length > 0 &&
+    scheduleCorrections.season === config.seasons.current
+      ? applyScheduleCorrections(scrapedGames, scheduleCorrections)
+      : scrapedGames;
   if (!games || games.length === 0) {
     return { games: games || [], team_record: null };
   }
@@ -271,6 +309,7 @@ async function fetchScheduleData(forceRefresh = false) {
 module.exports = {
   fetchScheduleData,
   scrapeSunDevilsSchedule,
+  applyScheduleCorrections,
   scrapeCHNScheduleLinks,
   scrapeUSCHORecord,
 };
