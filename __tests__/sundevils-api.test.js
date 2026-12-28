@@ -24,7 +24,12 @@ const eventsFixture = require("./fixtures/sundevils-schedule-events.json");
 
 const { requestWithRetry } = require("../server/lib/request-helper");
 const { scrapeSunDevilsNewsList } = require("../server/scrapers/news");
-const { scrapeSunDevilsSchedule } = require("../server/scrapers/schedule");
+const {
+  scrapeSunDevilsSchedule,
+  applyScheduleCorrections,
+} = require("../server/scrapers/schedule");
+const scheduleCorrections = require("../config/schedule-corrections");
+const config = require("../config/scraper-config");
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -191,5 +196,80 @@ describe("scrapeSunDevilsSchedule â€” schedules + schedule-events API", () 
     await expect(scrapeSunDevilsSchedule(2030)).rejects.toThrow(
       /no schedule for season 2030-31/,
     );
+  });
+});
+
+describe("applyScheduleCorrections", () => {
+  const games = [
+    {
+      date: "2027-01-22",
+      time: "6:00 PM",
+      opponent: "Miami",
+      location: "Goggin Ice Center, Oxford, Ohio",
+    },
+    {
+      date: "2027-02-19",
+      time: "6:00 PM",
+      opponent: "St. Thomas",
+      location: "Lee & Penny Anderson Arena, St. Thomas, Minn.",
+    },
+    {
+      date: "2027-03-05",
+      time: "TBA",
+      opponent: "NCHC First Round",
+      location: "TBD",
+    },
+  ];
+  const fixes = {
+    corrections: [
+      { date: "2027-01-22", opponent: "Miami", set: { time: "5:05 PM" } },
+      { date: "2027-02-19", opponent: "Miami", set: { time: "1:00 PM" } },
+    ],
+    additions: [
+      { date: "2027-03-07", time: "TBA", opponent: "NCHC First Round" },
+      { date: "2027-03-05", time: "TBA", opponent: "NCHC First Round" },
+      { date: "2027-03-20", time: "TBA", opponent: "NCHC Championship" },
+    ],
+  };
+
+  test("changes only the fields of the game matching date and opponent", () => {
+    const result = applyScheduleCorrections(games, fixes);
+
+    expect(result[0]).toEqual({ ...games[0], time: "5:05 PM" });
+    // Same date, other opponent: untouched
+    expect(result[1]).toEqual(games[1]);
+    expect(games[0].time).toBe("6:00 PM"); // input not mutated
+  });
+
+  test("adds a missing game in date order, only beside its own games and on a free date", () => {
+    const result = applyScheduleCorrections(games, fixes);
+
+    expect(result.map((g) => g.date)).toEqual([
+      "2027-01-22",
+      "2027-02-19",
+      "2027-03-05",
+      "2027-03-07",
+    ]);
+    // No NCHC Championship games are listed, so that addition is skipped
+    expect(
+      result.find((g) => g.opponent === "NCHC Championship"),
+    ).toBeUndefined();
+  });
+
+  test("leaves games alone with no corrections", () => {
+    expect(applyScheduleCorrections(games)).toEqual(games);
+  });
+
+  test("the corrections file targets the current season with valid entries", () => {
+    expect(scheduleCorrections.season).toBe(config.seasons.current);
+    for (const c of scheduleCorrections.corrections) {
+      expect(c.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(typeof c.opponent).toBe("string");
+      expect(Object.keys(c.set).length).toBeGreaterThan(0);
+    }
+    for (const a of scheduleCorrections.additions) {
+      expect(a.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(a.opponent).toBeTruthy();
+    }
   });
 });

@@ -78,6 +78,7 @@ npx playwright test tests/api.spec.ts  # One E2E file
 - `/recruiting` — in production and prerender builds, the validated `data/asu_recruiting_fallback.json` snapshot only. A local `node server.js` scrapes EliteProspects and falls back to the snapshot.
 - `/news` — scraped articles plus `manual_news` from `asu_hockey_data.json`.
 - `/schedule` — **Lines** links come from `src/data/lineCharts.json`, which maps a game date to an image under `public/assets/line-charts/`.
+- `/schedule` — `config/schedule-corrections.js` patches known mistakes in ASU's own schedule listing (times, venues, a missing game) for the current season; its header explains the rules.
 - `/analytics` — the schedule and stats queries plus hand-checked files: `src/data/boxScores.js` (current season; its header explains how to add a game) and `src/data/analyticsSnapshot.js` (2025–26 archive).
 
 ### Static data file
