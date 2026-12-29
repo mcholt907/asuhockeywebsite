@@ -138,10 +138,10 @@
       "league": "NHL",
       "leagueUrl": "https://www.eliteprospects.com/league/nhl/stats",
       "isTotals": false,
-      "gp": "38",
+      "gp": "39",
       "g": "10",
-      "a": "9",
-      "tp": "19",
+      "a": "10",
+      "tp": "20",
       "pim": "16"
     },
     {
@@ -234,7 +234,7 @@
       "league": "AHL",
       "leagueUrl": "https://www.eliteprospects.com/league/ahl/stats",
       "isTotals": false,
-      "gp": "32",
+      "gp": "33",
       "g": "4",
       "a": "10",
       "tp": "14",
@@ -362,11 +362,11 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "25",
+      "gp": "26",
       "g": "0",
       "a": "11",
       "tp": "11",
-      "pim": "14"
+      "pim": "16"
     },
     {
       "name": "Tyler Busch",
@@ -586,7 +586,7 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "17",
+      "gp": "18",
       "g": "3",
       "a": "4",
       "tp": "7",
@@ -618,7 +618,7 @@
       "league": "WJC-20",
       "leagueUrl": "https://www.eliteprospects.com/league/wjc-20/stats",
       "isTotals": false,
-      "gp": "1",
+      "gp": "2",
       "g": "0",
       "a": "0",
       "tp": "0",
@@ -913,6 +913,22 @@
       "pim": "10"
     },
     {
+      "name": "Blake Dangos",
+      "position": "D",
+      "playerUrl": "https://www.eliteprospects.com/player/526365/blake-dangos",
+      "playerId": "526365",
+      "team": "Savannah Ghost Pirates",
+      "teamUrl": "https://www.eliteprospects.com/team/34592/savannah-ghost-pirates",
+      "league": "ECHL",
+      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
+      "isTotals": false,
+      "gp": "10",
+      "g": "1",
+      "a": "1",
+      "tp": "2",
+      "pim": "14"
+    },
+    {
       "name": "Austin Zemlak",
       "position": "D",
       "playerUrl": "https://www.eliteprospects.com/player/506860/austin-zemlak",
@@ -922,7 +938,7 @@
       "league": "NCAA",
       "leagueUrl": "https://www.eliteprospects.com/league/ncaa/stats",
       "isTotals": false,
-      "gp": "12",
+      "gp": "13",
       "g": "0",
       "a": "2",
       "tp": "2",
@@ -959,22 +975,6 @@
       "a": "0",
       "tp": "1",
       "pim": "2"
-    },
-    {
-      "name": "Blake Dangos",
-      "position": "D",
-      "playerUrl": "https://www.eliteprospects.com/player/526365/blake-dangos",
-      "playerId": "526365",
-      "team": "Savannah Ghost Pirates",
-      "teamUrl": "https://www.eliteprospects.com/team/34592/savannah-ghost-pirates",
-      "league": "ECHL",
-      "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
-      "isTotals": false,
-      "gp": "9",
-      "g": "1",
-      "a": "0",
-      "tp": "1",
-      "pim": "12"
     },
     {
       "name": "Cole Helm",
@@ -1052,9 +1052,9 @@
       "league": "totals",
       "leagueUrl": "",
       "isTotals": true,
-      "gp": "15",
-      "gaa": "1.80",
-      "svPct": ".933"
+      "gp": "16",
+      "gaa": "1.88",
+      "svPct": ".934"
     },
     {
       "name": "Ben Kraws",
@@ -1066,8 +1066,8 @@
       "league": "ECHL",
       "leagueUrl": "https://www.eliteprospects.com/league/echl/stats",
       "isTotals": false,
-      "gp": "14",
-      "gaa": "1.78",
+      "gp": "15",
+      "gaa": "1.87",
       "svPct": ".934"
     },
     {
@@ -1253,5 +1253,5 @@
       "svPct": "-"
     }
   ],
-  "lastUpdated": "2026-12-28T21:48:11.032Z"
+  "lastUpdated": "2026-12-29T13:01:11.501Z"
 }
