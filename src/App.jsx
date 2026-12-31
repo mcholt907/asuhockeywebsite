@@ -6,7 +6,6 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { queryClient } from './hooks/queries/queryClient';
 import GlobalNotificationBanner from './components/GlobalNotificationBanner';
 import MobileBottomNav from './components/MobileBottomNav';
-import DataFreshnessBanner from './components/DataFreshnessBanner';
 import { navigation } from './config/navigation';
 import { socialLinks } from './config/socialLinks';
 import { lazyRoute } from './utils/lazyRoute';
@@ -62,7 +61,6 @@ function AppInner() {
         </header>
 
         <main id="main-content">
-          <DataFreshnessBanner />
           <Suspense fallback={<div className="page"><p className="loading-message" role="status">Loading…</p></div>}>
             <Routes>
               <Route path="/" element={<Home />} />

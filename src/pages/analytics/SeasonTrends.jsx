@@ -436,7 +436,7 @@ export default function SeasonTrends() {
           onSelect={setSelectedDate}
         />
       </div>
-      <SourceNote dataset="schedule" failedRefresh={query.isError}>
+      <SourceNote dataset="schedule">
         Scores from the <Link to="/schedule">ASU schedule</Link>
       </SourceNote>
       <BoxBreakdown games={games} selected={selected} dateLabel={dateLabel} />

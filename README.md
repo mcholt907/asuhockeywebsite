@@ -121,7 +121,7 @@ In Sentry, verify that both monitor incidents are connected to an enabled alert 
 
 Daily roster/alumni/transfers/recruiting datasets become stale after 48 hours; news/schedule/stats/standings retain their stricter 24-hour limit. `/api/status` disables HTTP caching, follows the source actually served, and treats unverified timestamps as unknown. Recruiting fallback files persist `{lastUpdated, recruiting}`; the API still returns the original season map. Checkout/deployment file times never count as proof of a scrape.
 
-Affected pages display a warning with the actual last-checked time while retaining the last good data. A failed freshness request shows that verification is unavailable. Healthy pages show no warning, and neither does `/analytics`, which isn't connected to this check.
+Visitors never see a stale-data warning: pages keep showing the last good data. To find out which dataset is behind, open the failed workflow run, which names it, or `/api/status`. The server also sends Sentry a warning naming each stale dataset at its daily 04:30 UTC cache maintenance (`server/cache/cache-maintenance.js`).
 
 ## Season rollover
 

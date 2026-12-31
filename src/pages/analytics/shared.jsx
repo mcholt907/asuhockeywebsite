@@ -23,21 +23,14 @@ export function Metric({ label, value, note, testId }) {
   );
 }
 
-// Use the cache check time, not the API response time. Keep warnings local
-// to this dataset so they never appear on the historical season.
-export function SourceNote({ dataset, children, failedRefresh }) {
-  const { data, isError } = useDataStatus();
+// Use the cache check time, not the API response time. Stale data is reported
+// to Sentry (README, "Production freshness monitoring"), never to visitors.
+export function SourceNote({ dataset, children }) {
+  const { data } = useDataStatus();
   const source = data?.datasets.find((item) => item.name === dataset);
   const checked = source?.timestamp && new Date(source.timestamp);
-  const warning =
-    failedRefresh || source?.status === "stale"
-      ? "These results may be out of date."
-      : isError || (data && source?.status !== "ok")
-        ? "Could not verify data freshness."
-        : null;
   return (
     <p className="footnote analytics-source">
-      {warning && <strong role="status">{warning} </strong>}
       {children}
       {checked && checked <= new Date() && (
         <>

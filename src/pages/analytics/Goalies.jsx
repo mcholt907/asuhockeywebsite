@@ -109,7 +109,7 @@ export default function Goalies() {
           Shot difficulty varies.
         </p>
       </section>
-      <SourceNote dataset="stats" failedRefresh={query.isError}>
+      <SourceNote dataset="stats">
         College Hockey News via <Link to="/stats">ASU player stats</Link>
       </SourceNote>
     </>
