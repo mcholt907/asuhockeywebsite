@@ -116,7 +116,7 @@ function ClassProduction() {
             ` ${reported} of ${skaters.length} have a reported value for this metric.`}
         </p>
       </section>
-      <SourceNote dataset="stats" failedRefresh={query.isError}>
+      <SourceNote dataset="stats">
         College Hockey News via <Link to="/stats">ASU player stats</Link>
       </SourceNote>
     </>

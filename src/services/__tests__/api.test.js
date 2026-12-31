@@ -3,7 +3,7 @@
 jest.mock('axios');
 
 import axios from 'axios';
-import { getNews, getRoster, getRecruits, getSchedule, getStandings, getTransfers, getAlumni, getStats } from '../api';
+import { getNews, getRoster, getRecruits, getSchedule, getStandings, getTransfers, getAlumni, getStats, getDataStatus } from '../api';
 
 const endpoints = [
   ['getNews', getNews, '/api/news', {
@@ -20,6 +20,7 @@ const endpoints = [
   ['getStandings', getStandings, '/api/standings', { data: [{ team: 'ASU', rank: 1 }] }],
   ['getAlumni', getAlumni, '/api/alumni', { skaters: [], goalies: [], lastUpdated: '2024-01-01' }],
   ['getStats', getStats, '/api/stats', { skaters: [], goalies: [] }],
+  ['getDataStatus', getDataStatus, '/api/status', { datasets: [{ name: 'news', status: 'stale' }] }],
 ];
 
 describe('API Service', () => {
@@ -44,6 +45,7 @@ describe('API Service', () => {
   it.each([
     ['getNews', getNews],
     ['getSchedule', getSchedule],
+    ['getDataStatus', getDataStatus],
   ])('%s rejects an invalid response shape', async (_name, getData) => {
     axios.get.mockResolvedValue({ data: { invalid: 'format' } });
 

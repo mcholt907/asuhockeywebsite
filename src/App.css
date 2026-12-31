@@ -169,7 +169,3 @@
     color: var(--on-tint);
   }
 }
-
-.freshness-banner {
-  padding-block: var(--space-4) 0;
-}

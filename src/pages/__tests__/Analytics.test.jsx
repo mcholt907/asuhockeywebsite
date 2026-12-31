@@ -157,7 +157,7 @@ test("defaults to the latest final and updates box coverage, period and window",
   ).toHaveTextContent("2–0–1");
 });
 
-test("warns on stale scores and missing results, without warnings in the archive", () => {
+test("reports missing results but never tells visitors the scores are stale", () => {
   useSchedule.mockReturnValue({
     data: { data: [...finals, { ...finals[0], result: "W" }] },
   });
@@ -173,10 +173,10 @@ test("warns on stale scores and missing results, without warnings in the archive
     },
   });
   showCurrent();
-  expect(screen.getByText(/out of date/)).toBeInTheDocument();
+  expect(screen.getByText(/Last checked/)).toBeInTheDocument();
+  expect(screen.queryByText(/out of date|freshness/i)).not.toBeInTheDocument();
   expect(screen.getByText(/1 result was excluded/)).toBeInTheDocument();
   change("Season", "archive");
-  expect(screen.queryByText(/out of date/)).not.toBeInTheDocument();
   click("Games");
   change("Season", "current");
   expect(screen.getByText("Scoring trends")).toBeInTheDocument();

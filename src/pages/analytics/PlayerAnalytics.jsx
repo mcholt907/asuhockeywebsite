@@ -351,7 +351,7 @@ export function CurrentPlayers() {
         estimate season TOI from the reported average × games played. Per-60
         rates require positive ice time.
       </p>
-      <SourceNote dataset="stats" failedRefresh={query.isError}>
+      <SourceNote dataset="stats">
         College Hockey News via <Link to="/stats">ASU player stats</Link>
       </SourceNote>
       <div className="section-header page-section">
