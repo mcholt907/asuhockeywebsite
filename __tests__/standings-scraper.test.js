@@ -13,9 +13,18 @@ jest.mock("../server/services/standings-snapshot", () => {
   return { ...actual, readStandingsFallback: jest.fn() };
 });
 
+function uschoPage(rows) {
+  return JSON.stringify({ props: { content: { data: { nt: rows } } } });
+}
+
+// USCHO's layout since December 30, 2026: the JSON has its own script tag.
 function uschoHtml(rows) {
-  const page = { props: { content: { data: { nt: rows } } } };
-  const encoded = JSON.stringify(page)
+  return `<script data-page="app" type="application/json">${uschoPage(rows)}</script><div id="app"></div>`;
+}
+
+// The layout before that: the JSON was an attribute of #app.
+function uschoAttributeHtml(rows) {
+  const encoded = uschoPage(rows)
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;");
   return `<div id="app" data-page="${encoded}"></div>`;
@@ -92,8 +101,11 @@ beforeEach(() => {
   readStandingsFallback.mockReturnValue(fallbackSnapshot);
 });
 
-test("parses a complete NCHC table without treating all-zero rows as played", () => {
-  const teams = parseUSCHOStandings(uschoHtml(validRows("0-0-0")));
+test.each([
+  ["script tag", uschoHtml],
+  ["#app attribute", uschoAttributeHtml],
+])("parses a complete NCHC table from the %s layout", (_layout, toHtml) => {
+  const teams = parseUSCHOStandings(toHtml(validRows("0-0-0")));
   expect(teams).toHaveLength(10);
   expect(teams[8]).toEqual(
     expect.objectContaining({
@@ -101,6 +113,12 @@ test("parses a complete NCHC table without treating all-zero rows as played", ()
       overallRecord: "0-0-0",
       isASU: true,
     }),
+  );
+});
+
+test("names the problem when the page data is not where USCHO puts it", () => {
+  expect(() => parseUSCHOStandings('<div id="app"></div>')).toThrow(
+    "No page data found in USCHO response",
   );
 });
 

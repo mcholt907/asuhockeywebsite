@@ -284,7 +284,7 @@ describe("scrapeCHNStats — empty season vs scrape failure", () => {
 describe("scrapeUSCHORecord", () => {
   const makeInertiaHtml = (record) => {
     const page = { props: { content: { record } } };
-    return `<html><body><div id="app" data-page='${JSON.stringify(page)}'></div></body></html>`;
+    return `<html><body><script data-page="app" type="application/json">${JSON.stringify(page)}</script><div id="app"></div></body></html>`;
   };
 
   test("returns overall, conf, home, and away records from Inertia JSON", async () => {

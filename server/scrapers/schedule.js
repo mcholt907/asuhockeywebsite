@@ -4,6 +4,7 @@ const config = require("../../config/scraper-config");
 const { requestWithRetry } = require("../lib/request-helper");
 const { createCachedScraper } = require("./create-cached-scraper");
 const { shouldSkipLiveUSCHO } = require("../lib/uscho-mode");
+const { parseUSCHOPage } = require("../lib/uscho-page");
 const scheduleCorrections = require("../../config/schedule-corrections");
 
 const JSON_REQUEST_OPTIONS = { headers: { Accept: "application/json" } };
@@ -224,11 +225,7 @@ async function scrapeUSCHORecord() {
   console.log(`[USCHO Record] Fetching from: ${url}`);
   try {
     const { data } = await requestWithRetry(url);
-    const $ = cheerio.load(data);
-    const raw = $("#app").attr("data-page");
-    if (!raw) throw new Error("No data-page attribute found");
-    const page = JSON.parse(raw);
-    const r = page.props.content.record;
+    const r = parseUSCHOPage(data).props.content.record;
     return {
       overall: {
         wins: r.total.wins,
