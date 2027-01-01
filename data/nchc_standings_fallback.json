@@ -1,21 +1,21 @@
 {
   "season": "2026-2027",
-  "lastUpdated": "2026-12-30T16:20:01.975Z",
+  "lastUpdated": "2027-01-01T18:12:32.275Z",
   "teams": [
     {
       "rank": "1",
-      "team": "Denver",
-      "pts": "21",
-      "confRecord": "6-2-2",
-      "overallRecord": "12-5-3",
-      "isASU": false
-    },
-    {
-      "rank": "2",
       "team": "North Dakota",
       "pts": "21",
       "confRecord": "6-2-2",
       "overallRecord": "11-6-2",
+      "isASU": false
+    },
+    {
+      "rank": "2",
+      "team": "Denver",
+      "pts": "21",
+      "confRecord": "6-2-2",
+      "overallRecord": "12-5-3",
       "isASU": false
     },
     {
@@ -47,7 +47,7 @@
       "team": "Western Michigan",
       "pts": "14",
       "confRecord": "4-4-2",
-      "overallRecord": "10-5-2",
+      "overallRecord": "11-6-2",
       "isASU": false
     },
     {
@@ -55,7 +55,7 @@
       "team": "Colorado College",
       "pts": "13",
       "confRecord": "4-6-0",
-      "overallRecord": "11-8-1",
+      "overallRecord": "11-8-2",
       "isASU": false
     },
     {
@@ -71,7 +71,7 @@
       "team": "Arizona State",
       "pts": "9",
       "confRecord": "2-7-1",
-      "overallRecord": "8-9-1",
+      "overallRecord": "10-9-1",
       "isASU": true
     },
     {
