@@ -1,7 +1,7 @@
 // standings.js — NCHC conference standings from USCHO's inertia data blob
-const cheerio = require("cheerio");
 const config = require("../../config/scraper-config");
 const { requestWithRetry } = require("../lib/request-helper");
+const { parseUSCHOPage } = require("../lib/uscho-page");
 const {
   validateStandingsSnapshot,
   readStandingsFallback,
@@ -18,10 +18,7 @@ class StandingsNotPublishedError extends Error {
 }
 
 function parseUSCHOStandings(html) {
-  const $ = cheerio.load(html);
-  const raw = $("#app").attr("data-page");
-  if (!raw) throw new Error("No data-page attribute found on #app");
-  const page = JSON.parse(raw);
+  const page = parseUSCHOPage(html);
   const nchcRows = page?.props?.content?.data?.nt;
   if (!Array.isArray(nchcRows) || nchcRows.length === 0) {
     throw new StandingsNotPublishedError();
