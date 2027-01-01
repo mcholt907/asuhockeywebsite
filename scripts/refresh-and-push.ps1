@@ -221,7 +221,16 @@ try {
 
   Invoke-Native 'node.exe' @('scripts/verify-node-runtime.js') | Out-Null
   Invoke-Native 'npm.cmd' @('ci') | Out-Null
-  Invoke-Native 'npm.cmd' @('run', 'refresh-data') | Out-Null
+
+  # refresh-data tries every dataset and fails if any of them did. A failed one
+  # leaves its file unchanged, so publish the rest first and report it after.
+  $refreshError = $null
+  try {
+    Invoke-Native 'npm.cmd' @('run', 'refresh-data') | Out-Null
+  } catch {
+    $refreshError = $_.Exception.Message
+    Write-RefreshLog 'Some datasets failed to refresh; continuing with the rest'
+  }
 
   Invoke-Native 'npx.cmd' @(
     'jest'
@@ -237,9 +246,18 @@ try {
   Assert-AllowedChanges $workingPaths
 
   if ($workingPaths.Count -eq 0) {
+    if ($null -ne $refreshError) {
+      throw "Nothing to publish after a failed refresh: $refreshError"
+    }
     Write-RefreshLog 'No data changes'
     Send-MonitorStatus 'ok'
     exit 0
+  }
+
+  $prBody = 'Automated hockey data refresh from the dedicated Windows runner.'
+  $notUpdated = @($AllowedPaths | Where-Object { $workingPaths -notcontains $_ })
+  if ($null -ne $refreshError) {
+    $prBody += " Part of this run failed. Not updated: $($notUpdated -join ', ')."
   }
 
   $addArguments = @('add', '--') + $AllowedPaths
@@ -292,7 +310,7 @@ try {
         '--title'
         'data: refresh hockey datasets (automated)'
         '--body'
-        'Automated hockey data refresh from the dedicated Windows runner.'
+        $prBody
       ) | Where-Object { $_ -match '^https://' }
     ) | Select-Object -Last 1
   }
@@ -306,6 +324,9 @@ try {
     Out-Null
 
   Write-RefreshLog 'Refresh published and auto-merge enabled'
+  if ($null -ne $refreshError) {
+    throw "Published only part of the data. Not updated: $($notUpdated -join ', ')"
+  }
   Send-MonitorStatus 'ok'
   exit 0
 } catch {

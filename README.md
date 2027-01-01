@@ -72,6 +72,8 @@ A dedicated Windows clone refreshes these four files every day at 06:00 local ti
 
 Each run executes `npm run refresh-data` and permits commits containing exactly those files. When validated data is unchanged, the run exits successfully without a commit or pull request.
 
+Every dataset is tried even if an earlier one fails. The run publishes the ones that worked, lists the files it didn't update in the pull request and `.refresh-log.txt`, then reports an error to Sentry and exits with code 1. When nothing was refreshed, it opens no pull request.
+
 ### Refreshing manually
 
 Run these from a machine on a residential connection:
