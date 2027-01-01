@@ -104,6 +104,7 @@ npm run refresh-recruiting  # Or -alumni, -transfers, -standings
 ```
 
 - The scripts validate the result before atomically replacing a file. An empty, malformed or partial scrape exits non-zero and leaves the existing JSON untouched.
+- One failing dataset doesn't hold back the others: the runner publishes those that worked, then reports the run as failed to Sentry. The PR body lists the files it didn't update.
 - EliteProspects also blocks plain axios from residential IPs, so its three refresh scripts enable `SCRAPER_PUPPETEER_FALLBACK` by default to retry through headless Chrome.
 - Production scrapes USCHO live and serves the standings fallback until the new season has a played game. Prerender builds and E2E runs (`IS_PRERENDER=true`) skip it and use the standings fallback; `USCHO_SCRAPE_LIVE=true` forces it (`server/lib/uscho-mode.js`).
 - Never point the refresh runner at the working repository, inside it, or at one of its parent directories.

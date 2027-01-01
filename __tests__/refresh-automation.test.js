@@ -481,6 +481,7 @@ if (args[0] === "run" && args[1] === "refresh-data") {
       throw new Error("allowlisted leftover reached refresh-data: " + fallbackPath);
     }
   }
+  if (process.env.REFRESH_TEST_FAILURE === "all") process.exit(1);
   const statePath = process.env.REFRESH_TEST_STATE;
   const count = fs.existsSync(statePath)
     ? Number(fs.readFileSync(statePath, "utf8")) + 1
@@ -490,6 +491,7 @@ if (args[0] === "run" && args[1] === "refresh-data") {
     path.join(process.cwd(), "data", "nchc_standings_fallback.json"),
     JSON.stringify({ refresh_test_run: count }, null, 2),
   );
+  if (process.env.REFRESH_TEST_FAILURE === "some") process.exit(1);
 }
 `,
   );
@@ -532,7 +534,8 @@ if (args[0] === "run" && args[1] === "refresh-data") {
     remote,
     runner,
     tracePath,
-    run() {
+    // failure: "some" updates only the standings file, "all" updates nothing.
+    run({ failure = "" } = {}) {
       return spawnSync(
         "powershell.exe",
         [
@@ -542,7 +545,11 @@ if (args[0] === "run" && args[1] === "refresh-data") {
           "-File",
           path.join(runner, "scripts", "refresh-and-push.ps1"),
         ],
-        { cwd: runner, encoding: "utf8", env: environment },
+        {
+          cwd: runner,
+          encoding: "utf8",
+          env: { ...environment, REFRESH_TEST_FAILURE: failure },
+        },
       );
     },
     remoteRefreshOid() {
@@ -819,6 +826,41 @@ describe("daily refresh runner integration", () => {
       }
     },
   );
+});
+
+describe("daily refresh runner with failing datasets", () => {
+  windowsTest("publishes the datasets that worked, then reports failure", () => {
+    const fixture = createRefreshRunnerFixture();
+    try {
+      const nothingWorked = fixture.run({ failure: "all" });
+      expect(nothingWorked.status).toBe(1);
+      expect(nothingWorked.stdout).toContain(
+        "Refresh failed: Nothing to publish after a failed refresh",
+      );
+      expect(() => fixture.remoteRefreshOid()).toThrow();
+
+      const someWorked = fixture.run({ failure: "some" });
+      expect(someWorked.status).toBe(1);
+      expect(someWorked.stdout).toContain(
+        "Refresh published and auto-merge enabled",
+      );
+      expect(someWorked.stdout).toContain(
+        "Refresh failed: Published only part of the data. Not updated: data/asu_alumni_fallback.json, data/asu_transfers_fallback.json, data/asu_recruiting_fallback.json",
+      );
+      expect(
+        runGit([
+          "--git-dir",
+          fixture.remote,
+          "diff",
+          "--name-only",
+          "refs/heads/main",
+          fixture.remoteRefreshOid(),
+        ]).stdout.trim(),
+      ).toBe("data/nchc_standings_fallback.json");
+    } finally {
+      fixture.cleanup();
+    }
+  });
 });
 
 describe("isolated refresh runner installer", () => {
